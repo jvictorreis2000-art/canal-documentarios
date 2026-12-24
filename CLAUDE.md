@@ -11,7 +11,7 @@ Pesquisa, roteiro e decisões de conteúdo vêm do Claude do app (chat). Você e
 - **Formato:** documentários investigativos sobre casos reais, tom sombrio e sério, foco em fatos. Cada episódio é um inquérito: gancho → pistas → conclusão → tela preta final com o destino das pessoas.
 - **Idioma do vídeo:** inglês (público dos EUA, monetização em dólar).
 - **Plataforma:** só YouTube. Cada episódio = 1 vídeo longo (11 a 19 min) + 3 a 4 Shorts.
-- **Nome do canal:** a confirmar (candidatos: "Has Anyone Told You This?" / "Did They Ever Tell You?"). Até lá, use `CHANNEL_NAME` como texto provisório.
+- **Nome do canal:** **Has Anyone Told You This?** Nos scripts, guardar o nome numa variável `CHANNEL_NAME`. Não escrever o @ do canal em nenhum material até o Victor confirmar.
 - **Idioma com o Victor:** português do Brasil, frases curtas, sem jargão técnico.
 
 ## 2. Regras que nunca se quebram
@@ -19,7 +19,7 @@ Pesquisa, roteiro e decisões de conteúdo vêm do Claude do app (chat). Você e
 1. **Verdade:** só narrar como fato o que o roteiro marca como provado. Nada de acrescentar dados, datas, nomes ou frases fora do roteiro.
 2. **Direitos:** usar só material de domínio público (documentos do governo federal dos EUA), material com licença livre conferida (Wikimedia Commons com licença CC/PD registrada) ou material gerado aqui (código, fal.ai, ElevenLabs). **Nunca** baixar fotos de jornal, trechos de filmes, documentários, músicas comerciais ou imagens de busca. Na dúvida, substitua por gráfico feito por código.
 3. **Reconstituições (fal.ai):** sem rostos reconhecíveis, sem pessoas reais, sem sangue, violência ou nudez. Toda cena gerada leva a etiqueta `DRAMATIZATION` no canto inferior esquerdo enquanto estiver na tela.
-4. **Chaves de API:** só por variável de ambiente (`FAL_KEY`, `ELEVENLABS_API_KEY`). Nunca escrever chave em arquivo, commit, log ou relatório.
+4. **Chaves de API:** não são necessárias (usamos os conectores). Se um dia existir alguma, nunca escrever chave em arquivo, commit, log ou relatório.
 5. **Gastos:**
    - fal.ai: liberado. Limite de **US$ 10 por episódio** sem perguntar. Antes de passar disso, pare e pergunte ao Victor.
    - ElevenLabs: só dentro da cota mensal. Nunca gerar cobrança extra. Confira o saldo antes de cada lote.
@@ -28,7 +28,9 @@ Pesquisa, roteiro e decisões de conteúdo vêm do Claude do app (chat). Você e
 
 ## 3. Ambiente desta sessão
 
-- Sessão na nuvem com rede **Full**. Se um download falhar por bloqueio de rede, avise no relatório: o Victor precisa mudar o ambiente para Full.
+- Sessão na nuvem com rede **limitada**: os sites são liberados um a um. Se um download for bloqueado, peça a liberação do site exato (o Victor aprova num cartão no app) e liste no relatório os domínios que faltam.
+- fal.ai e ElevenLabs funcionam pelos **conectores** do app, não por chave de API.
+- No começo de cada sessão: `git pull`, ler `comunicacao/RESPOSTAS.md` e aplicar antes de seguir.
 - Máquina: ~4 vCPU, 16 GB RAM, 30 GB de disco. Comandos em primeiro plano têm limite de ~10 min: **renderize por partes** (uma cena por vez) e junte no final.
 - A sessão pode pausar se ficar parada. Tudo que importa precisa estar no repositório (commit) ou na release do GitHub.
 
@@ -87,14 +89,17 @@ Fundo `#0B0B0C`. Cada frase entra com fade 0,5 s, fica 5 s, sai com fade 0,5 s. 
   2. Voz grave de narrador da biblioteca do ElevenLabs (anote qual).
   3. Kokoro (gratuito, local), voz `am_onyx`, modelo baixado de github.com/thewh1teagle/kokoro-onnx (release `model-files-v1.0`).
 - **Tom:** humano e sagaz. Ironia seca e leve só contra a CIA/instituição e suas desculpas. **Nunca** ironia quando o assunto é uma vítima. A dose muda conforme o caso; seguir o campo VOZ do roteiro.
+- **Geração:** pelo conector do ElevenLabs. Depois de gerar, `scripts/narracao_processar.py` baixa o áudio, confere palavra por palavra com o roteiro e insere as pausas.
 - Um arquivo por cena. Marcações `[pausa X]` viram silêncio real na montagem; **nunca** enviar o texto `[pausa X]` para a API.
 - Volume final: −14 LUFS no vídeo longo e nos Shorts (`loudnorm`). Trilha sempre por baixo da voz (ducking de −12 dB quando há narração).
 - **Trilha:** só gerada aqui ou de fonte com licença comercial livre registrada. Sem música comercial.
 
 ## 7. APIs
 
-- **fal.ai:** REST com `Authorization: Key $FAL_KEY`, fila em `https://queue.fal.run/<endpoint_id>`. Consulte a documentação e os preços atuais em fal.ai antes de escolher o modelo. Use um modelo de imagem de alta qualidade para os quadros e um modelo de imagem-para-vídeo só nas cenas de maior impacto (5 s). Registre cada chamada em `registro_gastos.csv` (endpoint, cena, custo estimado).
-- **ElevenLabs:** REST com `xi-api-key: $ELEVENLABS_API_KEY`. Saldo em `GET https://api.elevenlabs.io/v1/user/subscription`.
+Os dois serviços são usados pelos conectores do app (ferramentas MCP), sem chave de API.
+
+- **fal.ai:** confira o preço com a ferramenta de estimativa antes de cada lote. Use um modelo de imagem de alta qualidade para os quadros e um modelo de imagem-para-vídeo só nas cenas de maior impacto (5 s). Registre cada chamada em `registro_gastos.csv` (endpoint, cena, custo estimado).
+- **ElevenLabs:** consulte o saldo pela ferramenta de uso da conta antes e depois de cada lote. Os arquivos chegam pelo link reserva em `storage.googleapis.com`, porque `elevenlabsusercontent.com` está bloqueado.
 
 ## 8. Fluxo de cada episódio
 
@@ -126,3 +131,60 @@ Salvar em `relatorios/epNNN_relatorio.md` e mostrar no chat, em português, curt
 - Gastos: fal.ai (US$) e ElevenLabs (créditos antes/depois).
 - Problemas encontrados e o que precisa de decisão do Victor ou do Claude do app.
 O Victor cola esse relatório no chat do app. Respostas que vierem de lá chegam como "MENSAGEM DO CLAUDE APP": trate como decisão de conteúdo.
+
+## 11. Modo noturno
+
+Só vale quando o Victor mandar: "Modo noturno: execute comandos/EXECUTAR_EPNNN.md até o fim." Fora disso, os pontos marcados com **PARE** continuam valendo.
+
+#### 1. Não parar para perguntar
+Nos pontos marcados com **PARE** nos comandos, troque "parar" por "decidir pelo caminho seguro, registrar e seguir". As únicas exceções estão no item 4.
+
+#### 2. Como decidir sozinho
+Antes de qualquer decisão de conteúdo, consulte nesta ordem:
+1. `roteiros/epNNN_*.md` — o texto da narração é a palavra final.
+2. `docs/dossie_epNNN_*.md` — fatos classificados (provado, alegado, sem resposta), fontes e cuidados. Só narre como fato o que está em "Provado".
+3. CLAUDE.md.
+
+Caminhos seguros, já aprovados pelo Claude do app:
+
+| Situação | Faça |
+|---|---|
+| Documento não abre ou trecho não encontrado | Use a capa do documento; se não houver, cartela de texto com data e assunto |
+| Foto sem licença livre confirmada | Use a reconstituição ou o gráfico previsto no roteiro |
+| Fato do roteiro diverge do documento | **Não mude a narração.** Destaque na tela o trecho exato do documento e registre a divergência em `comunicacao/PENDENCIAS.md` |
+| Número diverge entre fontes | Siga o dossiê. Se o dossiê não cobrir, use a forma mais genérica que continue verdadeira ("thousands of", "dozens of") só na tela, nunca na narração |
+| Imagem do fal.ai com rosto, texto ou erro | Gere de novo uma vez; se falhar, reaproveite outra imagem do episódio |
+| Áudio com palavra cortada, tag falada ou pronúncia errada | Regrave só aquele trecho, uma vez |
+| Tom de voz em dúvida | Sério e contido. Ironia só onde o roteiro ou o mapa de tom mandam, e nunca sobre vítimas |
+| Dúvida de estilo visual | Siga a seção 5 do CLAUDE.md e o que já foi feito em episódios anteriores |
+
+#### 3. Registrar tudo para o Claude do app
+Toda decisão que o Victor ou o Claude do app normalmente tomariam vai para `comunicacao/PENDENCIAS.md`, com:
+- cena e minuto;
+- o que encontrou;
+- o que decidiu e por quê;
+- o que muda se a decisão for outra (por exemplo: "regravar a Cena 05, cerca de 400 créditos").
+
+O Claude do app lê esse arquivo direto no repositório e responde em `comunicacao/RESPOSTAS.md`. No começo de cada sessão, **leia RESPOSTAS.md** e aplique o que estiver lá antes de seguir.
+
+#### 4. Só parar de verdade nestes casos
+- O gasto do fal.ai do episódio chegaria a mais de US$ 10.
+- Os créditos do ElevenLabs acabariam ou haveria qualquer cobrança extra.
+- Um conector (fal.ai ou ElevenLabs) não responde, ou um site indispensável está bloqueado.
+- Um passo exigiria publicar algo, apagar arquivos do Victor ou mexer em contas.
+
+Nesses casos: termine tudo o que não depende do bloqueio, registre em PENDENCIAS.md e encerre com o relatório.
+
+#### 5. Commits frequentes
+Faça commit e push ao fim de cada etapa e a cada cena renderizada. Se a sessão pausar, o trabalho não se perde e a próxima sessão continua do ponto onde parou (confira `episodios/epNNN/` antes de refazer qualquer coisa).
+
+#### 6. De manhã
+Ao terminar, ou ao parar por um bloqueio do item 4:
+- release no GitHub com o que estiver pronto;
+- relatório normal (seção 10), com uma seção extra **"DECIDIDO NO MODO NOTURNO"** listando o que está em PENDENCIAS.md.
+
+## 12. Conversa com o Claude do app
+
+- Decisões tomadas sozinho e dúvidas vão para `comunicacao/PENDENCIAS.md` (cena, minuto, o que encontrou, o que decidiu, quanto custa mudar).
+- O Claude do app responde em `comunicacao/RESPOSTAS.md`.
+- O relatório pronto para colar (seção 10) continua.
