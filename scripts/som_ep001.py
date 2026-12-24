@@ -80,6 +80,8 @@ def cena_som(n, dur):
         x = sfx('vinheta_base_1'); soma(fx, borda(x*(db(-7)/np.abs(x).max()), 0, .3), 0)
         x = ler(RAIZ+'/assets/marca/voz/vinheta_voz_grave.mp3'); x = x*(db(-19)/rms(x)); soma(v, borda(x, .02, .1), 2.3)
         x = sfx('papel_estalo_2'); soma(fx, x*(db(-12)/np.abs(x).max()), 3.32)
+    if n == 20:
+        d = laco(sfx('drone_grave_1', .8), N); tr += borda(d*(db(-39)/rms(d)), 2.0, .5)
     if n == 21:
         d = laco(sfx('drone_grave_1'), N); tr += borda(d*(db(-27)/rms(d)), 1.0, 4.0)
     return v, tr, fx

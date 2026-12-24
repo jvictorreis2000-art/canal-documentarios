@@ -22,3 +22,4 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 | Shorts | As cenas inteiras passam de 60 s nos Shorts 1, 2, 3 e 4 | Cortei trechos e abri com os ganchos gravados | Minutos |
 
 **Nota sobre "burned":** procurei burn, shred, pulp e incinerate no texto dos 6 PDFs que usamos. Nenhum diz que os arquivos do MKUltra foram queimados. Eles dizem "destroyed". A leitura automática de páginas antigas pode falhar, então isso indica, mas não prova.
+- **Créditos do ElevenLabs:** sobraram 19.634, que expiram em 10/01. O COMANDO_UNICO, Etapa 6, manda gastar em mais variações de efeitos. Não gastei, porque o episódio não precisa. Ele fica aberto até você decidir.

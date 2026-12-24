@@ -192,7 +192,7 @@ def c18(): return [
 def c19(): return [
     (0, Vd(17, vel=.95)),
     (4.45, textos([('May 2026', .15, 0, dict(tam=100))])),
-    (7.0, textos([('“40 boxes”', 2.3, -50, dict(tam=120, cor=AMBAR)), ('claim denied by the CIA', 7.9, 90, dict(tam=52))])),
+    (7.0, textos([('A whistleblower’s claim:', .15, -170, dict(tam=52)), ('“40 boxes”', 2.3, -50, dict(tam=120, cor=AMBAR)), ('claim denied by the CIA', 7.9, 90, dict(tam=52))])),
     (16.5, textos([('It has not been proven.', .05, 0, dict(tam=78))])),
     (20.55, I(12, z0=1.1, z1=1.2)), (23.85, I(6, z0=1.1, z1=1.2, foco=(.5, .35))), (25.85, I(14, z0=1.12, z1=1.05)),
     (28.8, Vd(17, vel=.68)),
