@@ -4,7 +4,7 @@ import motor as m
 from motor import *
 EP = m.RAIZ+'/episodios/ep001/'
 def I(n, **k):
-    a = f'recon/R{n:02d}_imagem.png'
+    a = f'recon/R{n:02d}_imagem.jpg'
     if not os.path.exists(EP+a): return sobre(textos([]), [(f'[R{n:02d}]', 0, .5, {})])
     return imagem(a, **k)
 def Vd(n, **k):

@@ -173,6 +173,7 @@ def video(arq, z0=1.0, z1=1.05, foco=(.5, .5), ini=0., vel=None, ganho=.92, reco
     while True:
         ok, f = cap.read()
         if not ok: break
+        if 'R11' in arq: f = f[14:-14, 32:-32]  # bordas escuras do original
         h, w = f.shape[:2]
         if V: c = int(h*W/H*1.12); x = int(np.clip(foco[0]*w-c/2, 0, w-c)); f = f[:, x:x+c]
         Q.append(tratar(f, ganho))

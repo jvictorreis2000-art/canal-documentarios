@@ -11,7 +11,7 @@ Pesquisa, roteiro e decisões de conteúdo vêm do Claude do app (chat). Você e
 - **Formato:** documentários investigativos sobre casos reais, tom sombrio e sério, foco em fatos. Cada episódio é um inquérito: gancho → pistas → conclusão → tela preta final com o destino das pessoas.
 - **Idioma do vídeo:** inglês (público dos EUA, monetização em dólar).
 - **Plataforma:** só YouTube. Cada episódio = 1 vídeo longo (11 a 19 min) + 3 a 4 Shorts.
-- **Nome do canal:** **Has Anyone Told You This?** Nos scripts, guardar o nome numa variável `CHANNEL_NAME`. Não escrever o @ do canal em nenhum material até o Victor confirmar.
+- **Nome do canal:** **Has Anyone Told You This?** Nos scripts, guardar o nome numa variável `CHANNEL_NAME`. Handle: **@HasAnyoneToldYouThis**, liberado para tela final, descrição e Shorts (RESPOSTAS.md, 24/12/2026).
 - **Idioma com o Victor:** português do Brasil, frases curtas, sem jargão técnico.
 
 ## 2. Regras que nunca se quebram
