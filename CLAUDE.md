@@ -118,6 +118,7 @@ Os dois serviços são usados pelos conectores do app (ferramentas MCP), sem cha
 ## 9. Entrega para o celular
 
 - Criar uma **release** no GitHub: tag `epNNN-vX`, com o vídeo longo, os Shorts, a miniatura, o `.srt` e a `descricao.txt` como anexos (`gh release create` / `gh release upload`). O Victor baixa pelo celular.
+- **Aviso (24/12/2026):** a sessão na nuvem não tem permissão para criar release (erro 403). Enviar o vídeo e os Shorts pelo app com SendUserFile e guardar a cópia 720p no repositório.
 - Se a release falhar, gerar uma versão 720p abaixo de 95 MB, fazer commit em `episodios/epNNN/saida/` e avisar.
 
 ## 10. Relatório (sempre)

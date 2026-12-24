@@ -2,7 +2,10 @@ RELATÓRIO DO CLAUDE CODE: EP001 (MKUltra), nº 5, 24/12/2026
 
 SITUAÇÃO
 Vídeo, 4 Shorts, 3 miniaturas, legendas e descrição prontos.
-Release (repositório privado, abrir logado): https://github.com/jvictorreis2000-art/canal-documentarios/releases/tag/ep001-v1
+A release NÃO foi criada: o GitHub recusa criar release a partir deste tipo de sessão (erro 403). O que fiz no lugar:
+- Vídeo em 1080p (395 MB) e os 4 Shorts enviados ao Victor direto no app do Claude Code. São esses que vão para o YouTube.
+- Cópia de segurança em 720p (90 MB), miniaturas, legenda e descrição no repositório, em episodios/ep001/saida/.
+- A cópia de 993 MB, com menos compressão, só existe nesta sessão e se perde quando ela fechar. Dá para gerar de novo pelos scripts.
 Nada foi publicado no YouTube.
 
 DURAÇÕES
