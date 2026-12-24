@@ -31,7 +31,7 @@ Regra geral de movimento: nada fica parado mais de 4 segundos. Fotos e documento
 
 ### CENA 01 — A ordem
 - **TEMPO**: 0:00–0:35
-- **VISUAL**: tela preta → `TEXTO: "January 1973"` → `RECON:` corredor de arquivo à noite, luz fluorescente, caixas de papelão numa prateleira → `RECON:` mãos de luva carregando caixas (sem rosto) → `DOC:` relatório da CIA sobre a destruição, aproximar em "may have been destroyed on 30 January 1973".
+- **VISUAL**: tela preta → `TEXTO: "January 1973"` → `RECON:` corredor de arquivo à noite, luz fluorescente, caixas de papelão numa prateleira → `RECON:` mãos de luva carregando caixas (sem rosto) → `DOC:` relatório da CIA sobre a destruição, aproximar em "destroyed on 30 January 1973".
 - **VOZ**: baixa, próxima, como quem conta um segredo. Ritmo normal, não lento.
 - **NARRAÇÃO**:
   In January 1973, inside a CIA records center, boxes of files were pulled from the shelves. [pausa 0.5]
@@ -75,12 +75,12 @@ Regra geral de movimento: nada fica parado mais de 4 segundos. Fotos e documento
 
 ### CENA 05 — Gottlieb
 - **TEMPO**: 2:05–2:50
-- **VISUAL**: `TEXTO: "Sidney Gottlieb — CIA chemist"` → `DOC:` memorando de Gottlieb de 9 de junho de 1953 aprovando o Subprojeto 8, aproximar na data e na assinatura → `TEXTO: "150+ subprojects"` com contador.
+- **VISUAL**: `TEXTO: "Sidney Gottlieb — CIA chemist"` → `DOC:` memorando de Gottlieb de 9 de junho de 1953 aprovando o Subprojeto 8, aproximar na data e na assinatura → `TEXTO: "149 subprojects"` com contador.
 - **VOZ**: firme.
 - **NARRAÇÃO**:
   The program was run by a CIA chemist named Sidney Gottlieb. [pausa 0.4]
   MKUltra was not one experiment. It was an umbrella, a way to fund research quietly, without the normal contracts and paperwork. [pausa 0.6]
-  Under it, the agency paid for more than a hundred and fifty subprojects. Universities. Hospitals. Prisons. Many of the researchers never knew the money came from the CIA. [pausa 0.8]
+  Under it, the agency paid for a hundred and forty-nine subprojects. Universities. Hospitals. Prisons. Many of the researchers never knew the money came from the CIA. [pausa 0.8]
   One of the first things they wanted to test was a new and little-understood drug. [pausa 0.4]
   LSD. [pausa 1.0]
 - **SOM**: batida seca no "LSD".

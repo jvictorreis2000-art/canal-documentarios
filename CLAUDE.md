@@ -83,9 +83,10 @@ Fundo `#0B0B0C`. Cada frase entra com fade 0,5 s, fica 5 s, sai com fade 0,5 s. 
 ## 6. Áudio
 
 - **Narração, em ordem de preferência:**
-  1. Voz clonada do Victor no ElevenLabs (nome `Victor - Narrator EN`), se existir na conta.
+  1. Voz oficial do canal: clone do Victor no ElevenLabs, nome `VictorCD1`, modelo `eleven_v4`, com tags de direção entre colchetes.
   2. Voz grave de narrador da biblioteca do ElevenLabs (anote qual).
   3. Kokoro (gratuito, local), voz `am_onyx`, modelo baixado de github.com/thewh1teagle/kokoro-onnx (release `model-files-v1.0`).
+- **Tom:** humano e sagaz. Ironia seca e leve só contra a CIA/instituição e suas desculpas. **Nunca** ironia quando o assunto é uma vítima. A dose muda conforme o caso; seguir o campo VOZ do roteiro.
 - Um arquivo por cena. Marcações `[pausa X]` viram silêncio real na montagem; **nunca** enviar o texto `[pausa X]` para a API.
 - Volume final: −14 LUFS no vídeo longo e nos Shorts (`loudnorm`). Trilha sempre por baixo da voz (ducking de −12 dB quando há narração).
 - **Trilha:** só gerada aqui ou de fonte com licença comercial livre registrada. Sem música comercial.

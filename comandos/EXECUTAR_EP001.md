@@ -57,7 +57,7 @@ Estilo comum a TODOS os prompts (adicionar ao fim de cada um):
 ## Etapa 4 — Gráficos por código
 - Mapas: mundo (EUA × URSS), Maryland/Deep Creek, Maryland → Nova York, Nova York e San Francisco, Montreal.
 - Linha do tempo única, reaproveitada em várias cenas (1953 → 1963 → 1964 → 1973 → 1975 → 1977 → 2026).
-- Contadores: "150+ subprojects", "30 → 86 institutions".
+- Contadores: "149 subprojects", "30 → 86 institutions".
 - Cartelas de texto de todas as cenas (`TEXTO:` no roteiro).
 - Vinheta do canal (seção 5 do CLAUDE.md), salva em `assets/marca/` para os próximos episódios.
 
