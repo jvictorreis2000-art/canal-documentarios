@@ -34,8 +34,8 @@ PONTOS = {
  20: [(6.2*i+.15,'piano_nota_grave_1',-20) for i in range(6)],
 }
 # ambientes em laço: cena -> (arquivo, rms dB, ini, fim)
-AMB = {1:[('corredor_hospital_1',-45,2.4,11.7)], 6:[('floresta_noite_1',-42,0,31.2)], 7:[('cidade_noite_1950_1',-39,33,65.17)], 10:[('cidade_noite_1950_2',-44,0,29)],
- 11:[('cidade_noite_1950_2',-43,0,16)], 12:[('corredor_hospital_2',-45,12,23)], 13:[('corredor_hospital_1',-42,5,22.4)], 14:[('fita_chiado_1',-40,0,47.95)], 19:[('corredor_hospital_1',-45,0,34.2)]}
+AMB = {1:[('corredor_hospital_1',-45,2.4,11.7)], 6:[('floresta_noite_1',-42,0,31.2)], 7:[('cidade_noite_1950_1',-39,33,65.17)], 10:[('cidade_noite_1950_2',-46,0,29),('jazz_abafado_1',-37,0,29.3)],
+ 11:[('jazz_abafado_1',-37,0,16.6)], 12:[('corredor_hospital_2',-45,12,23)], 13:[('corredor_hospital_1',-42,5,22.4)], 14:[('fita_chiado_1',-40,0,47.95)], 19:[('corredor_hospital_1',-45,0,34.2)]}
 # trilha: cena -> (velocidade do drone, ganho dB). velocidade menor = mais grave
 DRONE = {1:(1,0),2:(1,1),4:(1,0),5:(1,0),6:(.9,-3),7:(.9,-2),8:(.8,1),9:(.75,0),10:(1,-1),11:(.8,0),12:(.9,2),13:(.9,-2),14:(.9,-3),15:(1,0),16:(1,0),17:(1.06,2),18:(1,1),19:(1,0)}
 # trechos sem trilha (s, dentro da cena)

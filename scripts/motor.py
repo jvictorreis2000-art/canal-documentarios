@@ -15,7 +15,7 @@ W, H, V, S = 1920, 1080, False, 1.0
 def config(w, h):
     global W, H, V, S
     W, H, V = w, h, h > w
-    S = 0.72 if V else 1.0
+    S = 0.84 if V else 1.0
     for f in (_vinh, _graos, fundo_base, fonte): f.cache_clear()
 
 @functools.lru_cache(None)
