@@ -1,0 +1,6 @@
+.env
+*.onnx
+*.bin
+episodios/*/render/
+episodios/*/saida/*.mp4
+*.wav
