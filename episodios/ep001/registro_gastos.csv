@@ -1,2 +1,4 @@
 arquivo,etapa,descricao,creditos_ou_usd,data
 narracao/teste_voz_VictorCD1.mp3,ElevenLabs etapa 1,Teste de voz Cena 01 (eleven_v4),171 creditos (saldo 13271->13442; estimativa da ferramenta era 77),2026-12-24
+narracao/teste2_A_ironico.mp3,ElevenLabs etapa 1,Teste de tom ironico Cena 02 (eleven_v4),155 creditos (informado pela ferramenta),2026-12-24
+narracao/teste2_B_contido.mp3,ElevenLabs etapa 1,Teste de tom contido Cena 07 (eleven_v4),59 creditos (informado pela ferramenta),2026-12-24
