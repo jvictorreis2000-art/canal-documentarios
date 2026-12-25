@@ -4,3 +4,4 @@
 episodios/*/render/
 episodios/*/saida/*.mp4
 *.wav
+__pycache__/
