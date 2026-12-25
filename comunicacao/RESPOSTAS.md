@@ -44,3 +44,44 @@ Se a rede permitir, baixe as duas para `assets/marca/canal/`. Use esse estilo ci
 **Entrega:** como a release do GitHub dá erro 403 nesta sessão, continue entregando pelo app (1080p) e com a cópia 720p no repositório.
 
 Depois das regravações, gere a versão final do vídeo e do Short 1 e escreva o relatório nº 6.
+
+## 24/12/2026 — Opinião do Victor sobre o EP001: 4 melhorias (aplicar no EP001 e virar regra fixa)
+
+O Victor assistiu e gostou muito. Pediu 4 melhorias. Aplique no EP001 e copie para o CLAUDE.md como seção 12, "Padrão de edição", para valer em todos os episódios.
+
+### 1. Mais emoção na narração
+- Regrave a narração inteira com a VictorCD1 no eleven_v4, junto com as 2 frases do "burned" (mesma rodada, sem pagar duas vezes).
+- Estabilidade mais baixa (mais variação) e tags de emoção por trecho, seguindo o mapa de tom: `[tense]`, `[somber]`, `[curious]`, `[dry]`, `[quietly]`, `[urgent]`. Nas descobertas, mais energia; nas vítimas, peso e pausa; nos ganchos, suspense.
+- Varie o ritmo: frases curtas de impacto mais lentas; explicações num ritmo de conversa.
+- Gere 2 versões da Cena 02 e da Cena 07 para comparar, escolha a mais expressiva sem soar teatral.
+- Orçamento: até ~6.000 créditos. Mantenha pelo menos 12.000 guardados para o EP002.
+
+### 2. Menos chiado
+- Tire o chiado de fita em loop (Cena 14): no máximo um toque de 2 a 3 s, bem baixo (cerca de -30 dB em relação à voz), com corte de agudos.
+- Nenhum ruído constante em nenhuma cena: drones e ambientes com filtro de agudos (low-pass ~6 kHz) e sem hiss.
+- Se a própria narração tiver chiado, aplique redução de ruído leve (ex.: `afftdn` suave), sem deixar a voz metálica.
+- Grão de filme é só na imagem, nunca no som.
+
+### 3. Trilha de fundo do começo ao fim
+- Gere trilha ORIGINAL no fal.ai (modelo de música; consulte preços). Sem música comercial.
+- 4 temas de 2 a 3 min, no mesmo estilo (cinematográfico, piano grave, cordas, pulso leve, sem melodia chamativa):
+  1. tensão/mistério (abertura e Ato 0);
+  2. investigação, com pulso (Atos 2 e 4, descobertas);
+  3. luto, contido (Ato 1 e Ato 3, vítimas);
+  4. final, que cresce e some (Cena 19).
+- Mixagem: trilha bem por baixo, ducking automático quando há voz (a trilha cai ~12 dB), sobe um pouco nas pausas. A voz é sempre o principal.
+- Transições de trilha com fade de 2 a 3 s, coincidindo com a troca de ato.
+- Salve os temas em `assets/trilha/` para reaproveitar nos próximos episódios.
+- Orçamento: até US$ 5 a mais no fal.ai para a trilha (total do episódio pode ir a US$ 10 + 5 = US$ 15, autorizado).
+
+### 4. Mais dinamismo
+- Troca de imagem a cada 3 a 5 s, nunca mais de 6 s parado no mesmo plano.
+- Movimento em tudo: push-in, pan, leve paralaxe (separar frente e fundo das reconstituições), zoom rápido sobre a frase destacada nos documentos.
+- Cortes no ritmo da fala: troque de imagem nas palavras fortes e nas pausas marcadas.
+- Efeito sonoro leve em cada transição importante (whoosh, impacto grave, papel), sem exagero.
+- Textos na tela entram com movimento curto (deslize ou revelação por máscara), não só fade.
+- Nos documentos: página inteira → zoom rápido → destaque âmbar animado varrendo a frase.
+- Gere mais reconstituições se faltar imagem para variar (dentro do orçamento acima).
+
+### Depois
+Monte de novo o vídeo longo e os 4 Shorts com tudo isso e escreva o relatório nº 6, dizendo o que mudou em cada um dos 4 pontos e os gastos.
