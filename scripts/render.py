@@ -9,7 +9,7 @@ def um(n):
     import motor as m, cenas_ep001 as E
     t0 = time.time(); c = E.cena(n); N = round(c.dur*30); d = m.RAIZ+'/episodios/ep001/render'; os.makedirs(d, exist_ok=True)
     p = ffw(f'{d}/_c{n:02d}.mp4', m.W, m.H)
-    for i in range(N): p.stdin.write(m.acabamento(c.quadro(i/30), i).tobytes())
+    for i in range(N): p.stdin.write(c.quadro(i/30).tobytes())
     p.stdin.close()
     if p.wait(): raise SystemExit(f'erro na cena {n}')
     os.replace(f'{d}/_c{n:02d}.mp4', f'{d}/c{n:02d}.mp4')

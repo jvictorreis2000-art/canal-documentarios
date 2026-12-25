@@ -75,10 +75,10 @@ recon/R38_imagem.jpg,fal.ai versao 2,nano-banana-3 2K,US$ 0.0692,2026-12-25
 recon/R39_imagem.jpg,fal.ai versao 2,nano-banana-3 2K,US$ 0.0898,2026-12-25
 recon/R40_imagem.jpg,fal.ai versao 2,nano-banana-3 2K,US$ 0.0768,2026-12-25
 recon/R41_imagem.jpg,fal.ai versao 2,nano-banana-3 2K,US$ 0.0659,2026-12-25
-../../assets/trilha/t1_tensao_a.mp3 e _b.mp3,fal.ai trilha,google/lyria-3.5 (2 versoes),US$ 0.2000,2026-12-25
-../../assets/trilha/t2_investigacao_a.mp3 e _b.mp3,fal.ai trilha,google/lyria-3.5 (2 versoes),US$ 0.2000,2026-12-25
-../../assets/trilha/t3_luto_a.mp3 e _b.mp3,fal.ai trilha,google/lyria-3.5 (2 versoes),US$ 0.2000,2026-12-25
-../../assets/trilha/t4_final_a.mp3 e _b.mp3,fal.ai trilha,google/lyria-3.5 (2 versoes),US$ 0.2000,2026-12-25
+../../assets/trilha/reserva_piano/t1_tensao_a.mp3 e _b.mp3,fal.ai trilha,google/lyria-3.5 (2 versoes),US$ 0.2000,2026-12-25
+../../assets/trilha/reserva_piano/t2_investigacao_a.mp3 e _b.mp3,fal.ai trilha,google/lyria-3.5 (2 versoes),US$ 0.2000,2026-12-25
+../../assets/trilha/reserva_piano/t3_luto_a.mp3 e _b.mp3,fal.ai trilha,google/lyria-3.5 (2 versoes),US$ 0.2000,2026-12-25
+../../assets/trilha/reserva_piano/t4_final_a.mp3 e _b.mp3,fal.ai trilha,google/lyria-3.5 (2 versoes),US$ 0.2000,2026-12-25
 narracao (18 cenas + 2a versao da 02 e da 07),ElevenLabs narracao v2,eleven_v4 VictorCD1,6168 creditos (informado pela ferramenta),2026-12-25
 recon/R27_video.mp4,fal.ai versao 2,minimax/h3-max 5s 768P,US$ 0.4000,2026-12-25
 recon/R30_video.mp4,fal.ai versao 2,minimax/h3-max 5s 768P,US$ 0.4000,2026-12-25
@@ -87,3 +87,7 @@ recon/R33_video.mp4,fal.ai versao 2,minimax/h3-max 5s 768P,US$ 0.4000,2026-12-25
 recon/R35_video.mp4,fal.ai versao 2,minimax/h3-max 5s 768P,US$ 0.4000,2026-12-25
 recon/R36_video.mp4,fal.ai versao 2,minimax/h3-max 5s 768P,US$ 0.4000,2026-12-25
 recon/R38_video.mp4,fal.ai versao 2,minimax/h3-max 5s 768P,US$ 0.4000,2026-12-25
+../../assets/trilha/t1_tensao.mp3,fal.ai trilha sintetizador,google/lyria-3.5,US$ 0.1000,2026-12-25
+../../assets/trilha/t2_investigacao.mp3,fal.ai trilha sintetizador,google/lyria-3.5,US$ 0.1000,2026-12-25
+../../assets/trilha/t3_luto.mp3,fal.ai trilha sintetizador,google/lyria-3.5,US$ 0.1000,2026-12-25
+../../assets/trilha/t4_final.mp3,fal.ai trilha sintetizador,google/lyria-3.5,US$ 0.1000,2026-12-25

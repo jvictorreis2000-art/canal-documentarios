@@ -11,12 +11,16 @@ FPS = 30
 hexbgr = lambda s: tuple(int(s[i:i+2], 16) for i in (5, 3, 1))
 PRETO, PAPEL, BRANCO, AMBAR, VERM = map(hexbgr, ('#0B0B0C', '#D9D3C7', '#F2F0EB', '#C8962E', '#8E2B23'))
 W, H, V, S = 1920, 1080, False, 1.0
+TOM = None   # 'frio' = verde-azulado nos trechos de suspense
+def tom(t):
+    global TOM
+    TOM = t; fundo_base.cache_clear()
 
 def config(w, h):
     global W, H, V, S
     W, H, V = w, h, h > w
     S = 0.84 if V else 1.0
-    for f in (_vinh, _graos, fundo_base, fonte): f.cache_clear()
+    for f in (_vinh, _graos, _vhs, fundo_base, fonte, _img, _vid): f.cache_clear()
 
 @functools.lru_cache(None)
 def fonte(nome, tam):
@@ -48,18 +52,31 @@ def _graos():
         n = r.normal(0, 4.0, (H, W)).astype(np.float32); n = cv2.GaussianBlur(n, (0, 0), .7)*1.7
         o.append((cv2.merge([np.clip(n, 0, 40).astype(np.uint8)]*3), cv2.merge([np.clip(-n, 0, 40).astype(np.uint8)]*3)))
     return o
+@functools.lru_cache(None)
+def _vhs():
+    """linhas de VHS bem leves"""
+    y = np.arange(H); l = np.where(y % 4 < 2, 255, 238).astype(np.uint8)
+    return cv2.merge([np.repeat(l[:, None], W, 1)]*3)
 def acabamento(f, n):
+    """só para imagem de arquivo e reconstituição: vinheta escura, grão e linhas de VHS"""
+    f = cv2.multiply(f, _vhs(), scale=1/255); yb = int((n*5.3) % (H*2.2))
+    if yb < H-14: z = f[yb:yb+12]; z[:] = cv2.add(np.roll(z, 3, 1), np.full_like(z, 7))
     f = cv2.multiply(f, _vinh(), scale=1/255)
     p, m = _graos()[(n//2) % 6]
     return cv2.subtract(cv2.add(f, p), m)
 
-def tratar(img, ganho=.92):
+def tratar(img, ganho=1.1):
     """dessatura ~70%, contraste suave"""
     g = cv2.cvtColor(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
     f = cv2.addWeighted(img, .38, g, .62, 0)
     x = np.arange(256)/255.
     lut = np.clip((x*.82 + .18*(3*x*x-2*x**3))*ganho*255 + 3, 0, 255).astype(np.uint8)
-    return cv2.LUT(f, lut)
+    f = cv2.LUT(f, lut)
+    return frio(f) if TOM == 'frio' else f
+def frio(f):
+    x = np.arange(256, dtype=np.float32); som = 1-x/255
+    b = np.clip(x*1.03+7*som, 0, 255); g = np.clip(x*1.01+4*som, 0, 255); r = np.clip(x*.88, 0, 255)
+    return cv2.LUT(f, np.stack([b, g, r], -1).astype(np.uint8)[None])
 
 @functools.lru_cache(None)
 def fundo_base():
@@ -69,7 +86,8 @@ def fundo_base():
     a = cv2.GaussianBlur(a, (0, 0), 9).astype(np.float32); g = a.mean(2, keepdims=True); a = (g+(a-g)*.55)*.27
     yy, xx = np.mgrid[:h, :w].astype(np.float32); c = np.exp(-(((xx/w-.5)/.34)**2+((yy/h-.47)/.26)**2))[..., None]
     r = np.random.default_rng(3).normal(0, .6, (h, w, 1))
-    return np.clip(a*(1-.55*c)+4+r, 2, 62).astype(np.uint8)
+    b = np.clip(a*(1-.55*c)+4+r, 2, 62).astype(np.uint8)
+    return frio(b) if TOM == 'frio' else b
 def fundo(t):
     b = fundo_base(); dx = (b.shape[1]-W); dy = b.shape[0]-H
     x, y = dx*(.5+.45*np.sin(t*.11)), dy*(.5+.45*np.cos(t*.09))
@@ -139,45 +157,64 @@ def etiqueta(q, op=1.):
     return e.por(q, x+4+e.w/2, y, .95*op)
 
 # ---------- planos ----------
-def imagem(arq, z0=1.02, z1=1.09, foco=(.5, .5), foco2=None, recon=True, ganho=.92, escuro=0, flip=False):
-    """Ken Burns. foco = ponto da imagem (0-1) no centro do zoom."""
+@functools.lru_cache(8)
+def _img(arq, ganho, flip, tm):
     im = cv2.imread(arq if arq.startswith('/') else f'{RAIZ}/episodios/ep001/{arq}')
     if im is None: raise FileNotFoundError(arq)
-    if flip: im = im[:, ::-1]
-    im = tratar(im, ganho*(1-escuro)); h, w = im.shape[:2]; cob = max(W/w, H/h)
-    esc = cob*max(z0, z1)
-    if esc < .8: im = cv2.resize(im, None, fx=esc, fy=esc, interpolation=cv2.INTER_AREA); h, w = im.shape[:2]; cob = max(W/w, H/h)
-    f2 = foco2 or foco
+    pd = f'{RAIZ}/episodios/ep001/recon/profundidade/{os.path.basename(arq)[:3]}.png'; dp = cv2.imread(pd, 0)
+    if flip: im = im[:, ::-1]; dp = dp[:, ::-1] if dp is not None else None
+    return tratar(im, ganho), (dp.astype(np.float32)/255 if dp is not None else None)
+VAR = [(1.0, 0, 0), (1.32, .10, .02), (1.16, -.10, .03), (1.5, .03, -.04)]   # reenquadres nos cortes automáticos
+def imagem(arq, z0=1.02, z1=1.12, foco=(.5, .5), foco2=None, recon=True, ganho=1.1, escuro=0, flip=False, par=1.0, fundo_de=False, var=0):
+    """Ken Burns com paralaxe (frente e fundo se movem diferente). var = reenquadre para corte na mesma imagem."""
+    im, dp = _img(arq, round(ganho*(1-escuro), 3), flip, TOM); h, w = im.shape[:2]; cob = max(W/w, H/h)
+    mz, dx, dy = VAR[var % 4]; z0, z1 = z0*mz, z1*mz; f2 = foco2 or foco
+    if var % 2: z0, z1 = z1, z0
+    f0 = (np.clip(foco[0]+dx, 0, 1), np.clip(foco[1]+dy, 0, 1)); f2 = (np.clip(f2[0]+dx, 0, 1), np.clip(f2[1]+dy, 0, 1))
+    if cob*max(z0, z1) < .8: k = cob*max(z0, z1); im = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA); h, w = im.shape[:2]; cob = max(W/w, H/h)
+    gx, gy = np.meshgrid(np.linspace(0, W-1, W//4, dtype=np.float32), np.linspace(0, H-1, H//4, dtype=np.float32)); sent = 1 if var % 2 == 0 else -1
     def p(t, d):
-        k = t/d; k = .15*ease(k)+.85*k; e = cob*(z0+(z1-z0)*k)
-        fx, fy = foco[0]+(f2[0]-foco[0])*k, foco[1]+(f2[1]-foco[1])*k
+        k = lin(t/d); e = cob*(z0+(z1-z0)*k); fx, fy = f0[0]+(f2[0]-f0[0])*k, f0[1]+(f2[1]-f0[1])*k
         tx = np.clip(W/2-fx*w*e, W-w*e, 0); ty = np.clip(H/2-fy*h*e, H-h*e, 0)
-        q = cv2.warpAffine(im, np.float32([[e, 0, tx], [0, e, ty]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-        return etiqueta(q) if recon else q
+        if dp is None or not par: q = cv2.warpAffine(im, np.float32([[e, 0, tx], [0, e, ty]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        else:
+            mx, my = np.float32((gx-tx)/e), np.float32((gy-ty)/e); D = cv2.remap(dp, np.float32(mx*dp.shape[1]/w), np.float32(my*dp.shape[0]/h), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)-.5
+            a = (k-.5)*W*.022*par/e*max(.6, min(1.3, d/2.5)); mx = mx+D*a*sent-D*(mx-w/2)*.035*(k-.5); my = my-D*(my-h/2)*.035*(k-.5)
+            q = cv2.remap(im, cv2.resize(np.float32(mx), (W, H)), cv2.resize(np.float32(my), (W, H)), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        q = acabamento(q, int(t*30)+var*17)
+        return etiqueta(q) if recon and not fundo_de else q
+    p.tipo = 'img'; p.variar = lambda v, ini: imagem(arq, z0/mz if not var else 1.02, z1/mz if not var else 1.12, foco, foco2, recon, ganho, escuro, flip, par, fundo_de, var+v)
+    p.eh_recon = recon
     return p
 
-def video(arq, z0=1.0, z1=1.05, foco=(.5, .5), ini=0., vel=None, ganho=.92, recon=True):
-    """Vídeo de reconstituição esticado para caber no plano (mistura de quadros vizinhos)."""
+@functools.lru_cache(3)
+def _vid(arq, ganho, fx0, tm):
     cap = cv2.VideoCapture(f'{RAIZ}/episodios/ep001/{arq}'); fps = cap.get(5) or 24; Q = []
     while True:
         ok, f = cap.read()
         if not ok: break
         if 'R11' in arq: f = f[14:-14, 32:-32]  # bordas escuras do original
         h, w = f.shape[:2]
-        if V: c = int(h*W/H*1.12); x = int(np.clip(foco[0]*w-c/2, 0, w-c)); f = f[:, x:x+c]
+        if V: c = int(h*W/H*1.12); x = int(np.clip(fx0*w-c/2, 0, w-c)); f = f[:, x:x+c]
         Q.append(tratar(f, ganho))
     if not Q: raise FileNotFoundError(arq)
-    h, w = Q[0].shape[:2]; cob = max(W/w, H/h); util = len(Q)/fps-ini-.08
+    return Q, fps
+def video(arq, z0=1.0, z1=1.08, foco=(.5, .5), ini=0., vel=.8, ganho=1.1, recon=True, var=0, fundo_de=False):
+    """Vídeo de reconstituição; nos cortes automáticos continua de onde parou, com outro enquadramento."""
+    mz = (1, 1.28, 1.12, 1.4)[var % 4]; est = {}
     def p(t, d):
-        v = vel or min(1., util/d); i = min(len(Q)-1.001, (ini+t*v)*fps); a = int(i); fr = i-a
+        Q, fps = _vid(arq, ganho, foco[0], tm); h, w = Q[0].shape[:2]; cob = max(W/w, H/h); util = len(Q)/fps-ini-.08
+        v = min(vel, util/d); i = min(len(Q)-1.001, (ini+t*v)*fps); a = int(i); fr = i-a
         im = Q[a] if fr < .04 else cv2.addWeighted(Q[a], 1-fr, Q[a+1], fr, 0)
-        e = cob*(z0+(z1-z0)*t/d); fx = .5 if V else foco[0]
+        e = cob*mz*(z0+(z1-z0)*t/d); fx = .5 if V else foco[0]
         tx = np.clip(W/2-fx*w*e, W-w*e, 0); ty = np.clip(H/2-foco[1]*h*e, H-h*e, 0)
         q = cv2.warpAffine(im, np.float32([[e, 0, tx], [0, e, ty]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-        return etiqueta(q) if recon else q
+        q = acabamento(q, int(t*30))
+        return etiqueta(q) if recon and not fundo_de else q
+    tm = TOM; p.tipo = 'vid'; p.eh_recon = recon; p.variar = lambda v, dt: video(arq, z0, z1, foco, ini+min(dt*vel, 3.6), vel, ganho, recon, var+v, fundo_de)
     return p
 
-def documento(arq, rets, legenda=None, t_zoom=None, t_luz=None, pagina=None, ocup=.62, dur_zoom=1.6):
+def documento(arq, rets, legenda=None, t_zoom=None, t_luz=None, pagina=None, ocup=.62, dur_zoom=.55, t_soco=None):
     """Página inteira -> aproxima -> destaque âmbar varrendo as linhas. rets em px da página."""
     im = cv2.imread(f'{RAIZ}/episodios/ep001/fontes/paginas/{arq}.png', 0)
     if pagina: x0, y0, x1, y1 = pagina; im = im[y0:y1, x0:x1]; rets = [(a-x0, b-y0, c-x0, d-y0) for a, b, c, d in rets]
@@ -197,8 +234,8 @@ def documento(arq, rets, legenda=None, t_zoom=None, t_luz=None, pagina=None, ocu
     e0 = min(H*(.80 if V else .92)/h, W*.92/w)
     leg = Texto(legenda, 30 if not V else 36, PAPEL, 'mono', larg=.9, esp=1.4) if legenda else None
     def p(t, d):
-        tz = t_zoom if t_zoom is not None else min(2.2, d*.3); tl = t_luz if t_luz is not None else tz+dur_zoom-.2
-        k = ease((t-tz)/dur_zoom); drift = 1+.012*t
+        tz = t_zoom if t_zoom is not None else min(.9, d*.25); tl = t_luz if t_luz is not None else tz+dur_zoom-.1
+        k = ease((t-tz)/dur_zoom); ts = tl+max(.7, .4*len(R))+.9; drift = 1+.05*t/d*1.6+(.10*ease((t-ts)/.12) if ts < d-.9 and not V else 0)
         e = np.exp(np.log(e0)*(1-k)+np.log(e1)*k)*drift
         px = (w/2+B)*(1-k)+cx*k; py = (h/2+B)*(1-k)+cy*k
         n = 0
@@ -207,7 +244,7 @@ def documento(arq, rets, legenda=None, t_zoom=None, t_luz=None, pagina=None, ocu
         oy = H/2-(20 if leg and not V else 0)
         M = np.float32([[e/sx, 0, W/2-px*e], [0, e/sy, oy-py*e]])
         q = cv2.warpAffine(pir[n], M, (W, H), flags=cv2.INTER_LINEAR, borderValue=(12, 11, 11))
-        tot = sum(a[2]-a[0] for a in R); ac = 0; av = ease((t-tl)/max(.9, .5*len(R)))*tot
+        tot = sum(a[2]-a[0] for a in R); ac = 0; av = ease((t-tl)/max(.7, .4*len(R)))*tot
         for a in R:
             c = min(1, max(0, (av-ac)/(a[2]-a[0]))); ac += a[2]-a[0]
             if c <= 0: continue
@@ -222,37 +259,75 @@ def documento(arq, rets, legenda=None, t_zoom=None, t_luz=None, pagina=None, ocu
             ys = (min(a[1] for a in R)-py)*e+oy-20*S; ye = (max(a[3] for a in R)-py)*e+oy+20*S
             rampa = np.clip(np.maximum(ys-np.arange(H), np.arange(H)-ye)/(90*S), 0, 1)
             q = (q*(1-f*rampa)[:, None, None]).astype(np.uint8)
-        q = cv2.convertScaleAbs(q, alpha=.90)
+        q = acabamento(cv2.convertScaleAbs(q, alpha=.94), int(t*30))
         if leg:
-            y = H-58 if not V else 1500; o = fade(t, .5)
+            y = H-58 if not V else 1500; o = fade(t, .15, .2)
             ret(q, W/2-leg.w/2-10, y-leg.h*.55, W/2+leg.w/2+10, y+leg.h*.5, PRETO, .78*o); leg.por(q, W/2, y, o)
         return q
+    p.sons = lambda d: [(0, 'papel'), ((t_zoom if t_zoom is not None else min(.9, d*.25)), 'zoom')]
     return p
 
-def textos(itens, zoom=.02, linha=None):
-    """itens: (txt, t_ini, dy, {opções de Texto}, {'fim':t, 'letra':bool}). dy em px (1080) a partir do centro."""
+def entra(tx, q, cx, cy, t, ti, fim=None, e=1., de='b'):
+    """entrada rápida: desliza e revela por máscara; sai com fade"""
+    if t < ti: return q
+    k = 1-(1-lin((t-ti)/.28))**3; o = (1-ease((t-fim)/.25)) if fim is not None else 1.
+    if de == 'b': return tx.por(q, cx, cy+46*S*(1-k), o*min(1, k*1.4), e*(1+.05*(1-k)))
+    return tx.por(q, cx-120*S*(1-k), cy, o*min(1, k*1.4), e, recorte=min(1, .15+.85*k) if k < 1 else None)
+def planos_fundo(bg, passo=2.6, escuro=.34):
+    """fundo de imagens escurecidas (60-70%) que trocam por corte seco"""
+    if not bg: return lambda t, d: fundo(t)
+    bg = bg if isinstance(bg, (list, tuple)) else [bg]
+    def f(t, d):
+        n = max(len(bg) if d >= 1.3*len(bg) else 1, int(np.ceil(d/3.0))); L = d/n; i = min(n-1, int(t/L)); b = bg[i % len(bg)]
+        if i >= len(bg): b = _varia(b, i//len(bg), i*L)
+        q = b(t-i*L, L); q = cv2.GaussianBlur(cv2.convertScaleAbs(q, alpha=escuro), (0, 0), 1.6)
+        return etiqueta(q, .8) if getattr(b, 'eh_recon', False) else q
+    return f
+_vc = {}
+def _varia(b, v, ini):
+    k = (id(b), v)
+    if k not in _vc: _vc[k] = (b, b.variar(v, ini) if hasattr(b, 'variar') else b)
+    return _vc[k][1]
+def textos(itens, zoom=.05, linha=None, bg=None, som='clique'):
+    """itens: (txt, t_ini, dy, {opções de Texto}, {'fim':t, 'letra':bool}). dy em px (1080) a partir do centro. bg: imagem(ns) escurecida(s) atrás."""
     pr = [(Texto(i[0], **(i[3] if len(i) > 3 else {})), i[1], i[2]*S*(1.15 if V else 1), i[4] if len(i) > 4 else {}) for i in itens]
-    cy = H/2 if not V else H*.42
+    cy = H/2 if not V else H*.42; fd = planos_fundo(bg)
     def p(t, d):
-        q = fundo(t); e = 1+zoom*t/d
+        q = fd(t, d); e = 1+zoom*t/d
         for tx, ti, dy, o in pr:
-            a = fade(t, ti, .4, o.get('fim'))
             if o.get('letra'): tx.por(q, W/2, cy+dy*e, 1. if t > ti else 0, e, recorte=lin((t-ti)/o['letra']))
-            else: tx.por(q, W/2, cy+dy*e+10*(1-ease((t-ti)/.6)), a, e)
-        if linha: lt, ldy, lw = linha; l = lw*S*ease((t-lt)/.8); ret(q, W/2-l, cy+ldy*S*e-1.5, W/2+l, cy+ldy*S*e+1.5, AMBAR, .9)
+            else: entra(tx, q, W/2, cy+dy*e, t, ti, o.get('fim'), e)
+        if linha: lt, ldy, lw = linha; l = lw*S*ease((t-lt)/.35); ret(q, W/2-l, cy+ldy*S*e-1.5, W/2+l, cy+ldy*S*e+1.5, AMBAR, .9)
         return q
+    p.sons = lambda d: [(max(0, x[1]), som) for x in itens if som and x[1] >= 0]
+    return p
+def nome(plano, n, sub=None, ti=.2, fim=None):
+    """etiqueta de nome no canto inferior (primeira vez que a pessoa aparece)"""
+    a = Texto(n, 58, BRANCO, 'serif', esp=1.2); b = Texto(sub, 30, PAPEL, 'mono', esp=1.2) if sub else None
+    def p(t, d):
+        q = plano(t, d); k = 1-(1-lin((t-ti)/.3))**3
+        if fim is not None: k *= 1-ease((t-fim)/.2)
+        if k <= 0: return q
+        x = 48 if not V else 40; y1 = H-108 if not V else 1200; hh = (a.h*.9+(b.h if b else 0)); L = max(a.w, b.w if b else 0)+34
+        ret(q, x, y1-hh, x+L*k, y1, PRETO, .74); ret(q, x, y1-hh, x+6, y1, AMBAR, min(1, k*2))
+        if k > .35: o = lin((k-.35)/.5); a.por(q, x+16+a.w/2-30*(1-k), y1-hh+a.h*.46, o); b and b.por(q, x+16+b.w/2-30*(1-k), y1-b.h*.55, o)
+        return q
+    p.tipo = getattr(plano, 'tipo', None); p.eh_recon = getattr(plano, 'eh_recon', False); s0 = getattr(plano, 'sons', None)
+    if hasattr(plano, 'variar'): p.variar = lambda v, dt: nome(plano.variar(v, dt), n, sub, ti-dt, None if fim is None else fim-dt)
+    p.sons = lambda d: (s0(d) if s0 else [])+([(ti, 'clique')] if ti >= 0 else [])
     return p
 
-def contador(v0, v1, rot, t0, dc, ap=None, sub=None, t_sub=0, pref='', fmt='{:,}'):
+def contador(v0, v1, rot, t0, dc, ap=None, sub=None, t_sub=0, pref='', fmt='{:,}', bg=None):
     r = Texto(rot, 46, PAPEL, 'serif'); s2 = Texto(sub, 34, PAPEL, 'mono') if sub else None
-    ns = {}
+    ns = {}; fd = planos_fundo(bg)
     def p(t, d):
-        q = fundo(t); k = 1-(1-lin((t-t0)/dc))**3; n = int(round(v0+(v1-v0)*k))
+        q = fd(t, d); k = 1-(1-lin((t-t0)/dc))**3; n = int(round(v0+(v1-v0)*k))
         if n not in ns: ns[n] = Texto(pref+fmt.format(n), 230, AMBAR, 'serif', larg=.95, esp=1.2)
-        e = 1+.025*t/d; cy = (H/2 if not V else H*.42)
+        e = 1+.07*t/d+.06*np.exp(-((t-t0-dc)/.12)**2); cy = (H/2 if not V else H*.42)
         ns[n].por(q, W/2, cy-60*S, fade(t, max(0, t0-.5) if ap is None else ap), e); r.por(q, W/2, cy+(115*S)*e, fade(t, max(0, t0-.2) if ap is None else ap+.2), e)
         if s2: s2.por(q, W/2, cy+(210*S)*e, fade(t, t_sub), e)
         return q
+    p.sons = lambda d: [(t0, 'contagem'), (t0+dc-.1, 'impacto_leve')]
     return p
 
 # ---------- mapas ----------
@@ -299,7 +374,7 @@ def mapa(cam, pontos=(), acende=(), rota=None, estados=False, titulo=None):
                 k = ease((t-a[0])/(b[0]-a[0])); return (a[1]+(b[1]-a[1])*k, a[2]+(b[2]-a[2])*k, np.exp(np.log(a[3])*(1-k)+np.log(b[3])*k))
         return c[-1][1:]
     def p(t, d):
-        lo, la, larg = camera(t); larg = larg*(1-.03*t/d); e = (W if not V else W*1.45)/larg; my = merc(la)
+        lo, la, larg = camera(t); larg = larg*(1-.10*t/d); e = (W if not V else W*1.45)/larg; my = merc(la)
         q = np.empty((H, W, 3), np.uint8); q[:] = (17, 14, 12)
         cyy = H/2 if not V else H*.42
         def tela(x, y): return (x-lo)*e+W/2, cyy-(y-my)*e
@@ -342,8 +417,9 @@ def mapa(cam, pontos=(), acende=(), rota=None, estados=False, titulo=None):
             cv2.circle(q, (int(x), int(y)), int(10+55*an), tuple(int(c*(1-an)*.7+20*an) for c in AMBAR), 1, cv2.LINE_AA)
             ponto(q, x, y, 9, o); X = x+pp[4]*S; Y = y+pp[5]*S
             X = np.clip(X, r.w/2+20, W-r.w/2-20); ret(q, X-r.w/2+6, Y-r.h*.4, X+r.w/2-6, Y+r.h*.42, PRETO, .55*o); r.por(q, X, Y, o)
-        if tit: tit.por(q, W/2, H-90 if not V else H*.72, fade(t, titulo[1]))
+        if tit: tit.por(q, W/2, H-90 if not V else H*.72, fade(t, titulo[1], .25))
         return q
+    p.sons = lambda d: [(x[3], 'clique') for x in pontos if x[3] >= 0]+[(x[1], 'clique') for x in acende if x[1] > 0]
     return p
 
 # ---------- linha do tempo ----------
@@ -367,13 +443,14 @@ def linha_tempo(marcos, cam, extra=None, passo=1, larg_ano=150):
                 if a not in anos: anos[a] = Texto(str(a), 26, PAPEL, 'mono')
                 anos[a].por(q, x, y+44*S, .55)
         for m, (a, b) in zip(marcos, tm):
-            o = fade(t, m[3], .5); x = X(m[0])
+            o = fade(t, m[3], .25); x = X(m[0])
             if o <= 0 or x < -500 or x > W+500: continue
-            s = m[4]*S; h = 150*S*ease((t-m[3])/.6)
+            s = m[4]*S; h = 150*S*ease((t-m[3])/.3)
             ret(q, x-1, y-h if m[4] < 0 else y, x+1, y if m[4] < 0 else y+h, AMBAR, .9); ponto(q, x, y, 10, o)
             yy = y-h-(b.h+a.h)/2-8 if m[4] < 0 else y+h+(b.h+a.h)/2+8
             a.por(q, x, yy-b.h/2, o); b.por(q, x, yy+a.h/2, o)
         return q
+    p.sons = lambda d: [(m[3], 'clique') for m in marcos if 0 <= m[3] < d]
     return p
 
 def sobre(plano, itens, faixa=None, zoom=0):
@@ -382,25 +459,53 @@ def sobre(plano, itens, faixa=None, zoom=0):
     def p(t, d):
         q = plano(t, d)
         for tx, ti, y, o in pr:
-            a = fade(t, ti, .4, o.get('fim')); Y = H*y
-            if a > 0: sombra(q, Y-tx.h*1.1, Y+tx.h*1.1, .62*a); tx.por(q, W/2, Y, a)
+            a = fade(t, ti, .2, o.get('fim'), .2); Y = H*y
+            if a > 0: sombra(q, Y-tx.h*1.1, Y+tx.h*1.1, .66*a); entra(tx, q, W/2, Y, t, ti, o.get('fim'))
         return q
+    p.tipo = getattr(plano, 'tipo', None); s0 = getattr(plano, 'sons', None)
+    if hasattr(plano, 'variar'): p.variar = lambda v, dt: sobre(plano.variar(v, dt), [(i[0], i[1]-dt, i[2], i[3] if len(i) > 3 else {}, {k: x-dt for k, x in (i[4] if len(i) > 4 else {}).items()}) for i in itens])
+    p.sons = lambda d: (s0(d) if s0 else [])+[(i[1], 'clique') for i in itens if i[1] >= 0]
     return p
 
 def preto(t, d): return np.full((H, W, 3), PRETO, np.uint8)
 
 class Cena:
-    """planos: [(t_inicio, plano, {'corte':True})] — transição curta de 0,3 s, exceto corte seco"""
-    def __init__(s, planos, dur): s.p = planos; s.dur = dur
+    """planos: [(t_inicio, plano, {opções})]. Corte seco é o padrão; {'w':1} transição rápida lateral (whoosh); {'x':1} fusão curta; {'som':[...]} efeitos.
+    Imagens e vídeos com mais de MAXP segundos são recortados sozinhos no início de palavra mais próximo."""
+    MAXP = 3.0
+    def __init__(s, planos, dur, palavras=()):
+        s.dur = dur; s.p = []; s.eventos = []; pl = [w[1] for w in palavras]
+        for i, x in enumerate(planos):
+            t0, p, o = x[0], x[1], (x[2] if len(x) > 2 else {}); t1 = planos[i+1][0] if i+1 < len(planos) else dur; L = t1-t0
+            assert L > .25, f'plano {i} com {L:.2f}s em {t0}'
+            if o.get('w'): s.eventos.append((t0-.08, 'whoosh'))
+            for e in o.get('som', []): s.eventos.append((t0+(e[1] if isinstance(e, tuple) else 0), e[0] if isinstance(e, tuple) else e))
+            for dt, e in (p.sons(L) if hasattr(p, 'sons') else []):
+                if dt < L-.1: s.eventos.append((t0+dt, e))
+            s.p.append((t0, p, o))
+            if hasattr(p, 'variar') and L > s.MAXP and not o.get('inteiro'):
+                n = int(np.ceil(L/s.MAXP)); c = t0
+                for k in range(1, n):
+                    al = c+(t1-c)/(n-k+1); cand = [w-.03 for w in pl if abs(w-al) < .55 and w-c <= s.MAXP+.25 and t1-w > .6]
+                    c = min(cand, key=lambda w: abs(w-al)) if cand else al
+                    s.p.append((c, p.variar(k, c-t0), {'auto': 1}))
+        s.eventos.sort()
     def quadro(s, t):
-        i = max(k for k, x in enumerate(s.p) if x[0] <= t+1e-6); X = .3
-        def um(k):
-            t0 = s.p[k][0]; t1 = s.p[k+1][0]+X if k+1 < len(s.p) else s.dur
-            return s.p[k][1](t-t0, t1-t0)
-        q = um(i); dt = t-s.p[i][0]
-        if i and dt < X and not (len(s.p[i]) > 2 and s.p[i][2].get('corte')):
-            k = ease(dt/X); q = cv2.addWeighted(um(i-1), 1-k, q, k, 0)
+        i = max([k for k, x in enumerate(s.p) if x[0] <= t+1e-6] or [0]); X = .3
+        def um(k, t=t):
+            t0 = s.p[k][0]; t1 = s.p[k+1][0] if k+1 < len(s.p) else s.dur
+            return s.p[k][1](min(t-t0, t1-t0), t1-t0)
+        q = um(i); dt = t-s.p[i][0]; o = s.p[i][2]
+        if i and o.get('x') and dt < X: k = ease(dt/X); q = cv2.addWeighted(um(i-1), 1-k, q, k, 0)
+        # chicote: sai para a esquerda, entra pela direita, com borrão lateral
+        prox = s.p[i+1] if i+1 < len(s.p) else None; J = .13
+        if o.get('w') and dt < J: q = _chicote(q, (1-dt/J)**2)
+        elif prox and prox[2].get('w') and prox[0]-t < J: q = _chicote(q, -(1-(prox[0]-t)/J)**2)
         return q
+def _chicote(q, k):
+    if abs(k) < .01: return q
+    d = int(abs(k)*W*.5); M = np.float32([[1, 0, d if k > 0 else -d], [0, 1, 0]])
+    q = cv2.warpAffine(q, M, (W, H), borderMode=cv2.BORDER_REFLECT); return cv2.blur(q, (max(1, int(abs(k)*W*.16)) | 1, 1))
 def mistura_seg(q, m, cx, cy, cor, op=1.):
     """mistura máscara centralizada, recortando nas bordas"""
     x0, y0 = int(cx-m.shape[1]/2), int(cy-m.shape[0]/2); X0, Y0 = max(0, x0), max(0, y0)

@@ -67,7 +67,7 @@ relatorios/epNNN_relatorio.md
 - **Formato longo:** 1920×1080, 30 fps. **Shorts:** 1080×1920, 30 fps, até 60 s.
 - **Paleta:** preto quase puro `#0B0B0C`, cinza-papel `#D9D3C7`, branco `#F2F0EB`, âmbar de destaque `#C8962E` (só para destaques e números), vermelho apagado `#8E2B23` (só para "CLASSIFIED/DESTROYED").
 - **Tratamento de imagem:** dessaturar ~70%, contraste suave, vinheta escura nas bordas, grão de filme leve. Todas as imagens (documentos, recon, fotos) passam pelo mesmo filtro para parecerem do mesmo mundo.
-- **Movimento:** nada parado mais de 4 s. Zoom lento (Ken Burns) de 3 a 5% por plano. Documentos: mostra a página inteira → aproxima no trecho → destaque âmbar translúcido sobre a frase.
+- **Movimento:** nada parado mais de 3 s (ver seção 12). Zoom lento (Ken Burns) de 3 a 5% por plano. Documentos: mostra a página inteira → aproxima no trecho → destaque âmbar translúcido sobre a frase.
 - **Mapas e linhas do tempo:** gerados por código, fundo escuro, linhas finas cinza-papel, ponto âmbar aceso com brilho suave.
 - **Texto na tela:** Libre Baskerville branco, centralizado, entrada com fade de 0,4 s.
 - **Legendas:** gerar arquivo `.srt` (inglês) a partir da narração. Não queimar legendas no vídeo longo. Nos Shorts, queimar legendas grandes (Inter Bold, 2 a 4 palavras por vez, centro-baixo).
@@ -91,7 +91,7 @@ Fundo `#0B0B0C`. Cada frase entra com fade 0,5 s, fica 5 s, sai com fade 0,5 s. 
 - **Tom:** humano e sagaz. Ironia seca e leve só contra a CIA/instituição e suas desculpas. **Nunca** ironia quando o assunto é uma vítima. A dose muda conforme o caso; seguir o campo VOZ do roteiro.
 - **Geração:** pelo conector do ElevenLabs. Depois de gerar, `scripts/narracao_processar.py` baixa o áudio, confere palavra por palavra com o roteiro e insere as pausas.
 - Um arquivo por cena. Marcações `[pausa X]` viram silêncio real na montagem; **nunca** enviar o texto `[pausa X]` para a API.
-- Volume final: −14 LUFS no vídeo longo e nos Shorts (`loudnorm`). Trilha sempre por baixo da voz (ducking de −12 dB quando há narração).
+- Volume final: −14 LUFS no vídeo longo e nos Shorts (`loudnorm`). Trilha sempre por baixo da voz (níveis na seção 12).
 - **Trilha:** só gerada aqui ou de fonte com licença comercial livre registrada. Sem música comercial.
 
 ## 7. APIs
@@ -184,7 +184,38 @@ Ao terminar, ou ao parar por um bloqueio do item 4:
 - release no GitHub com o que estiver pronto;
 - relatório normal (seção 10), com uma seção extra **"DECIDIDO NO MODO NOTURNO"** listando o que está em PENDENCIAS.md.
 
-## 12. Conversa com o Claude do app
+## 12. Padrão de edição (todos os episódios)
+
+Vem das 4 melhorias e da referência do Victor (energia do Ei Nerd, no nosso tom sério). Onde for diferente das seções 5 e 6, vale esta seção.
+
+**Narração**
+- 150 a 165 palavras por minuto no geral. Pausa entre frases de 0,1 a 0,3 s. Pausa longa (0,8 a 1,5 s) só em 3 ou 4 momentos-chave por episódio. Fora deles, ignorar os `[pausa X]` maiores do roteiro. Cortar respiração longa. Script: `narracao_ritmo.py`.
+- Tom de conversa, com energia e curiosidade. Tags por trecho (`[tense] [somber] [curious] [dry] [quietly] [urgent]`), estabilidade mais baixa. Suspense nas perguntas, peso nas vítimas, ironia seca só sobre a CIA e nunca sobre vítimas.
+- Guardar créditos para o episódio seguinte (o Claude do app diz quanto).
+
+**Gancho:** pergunta ou fato direto nos primeiros 5 s, o que está em jogo até 12 s, vinheta (3 a 5 s) até o segundo 20.
+
+**Trilha**
+- Original, do começo ao fim, sem buracos: sintetizador e pads sombrios, clima anos 70/80, arpejos graves, sem melodia chamativa. Temas em `assets/trilha/`: `t1_tensao`, `t2_investigacao`, `t3_luto`, `t4_final`. Reaproveitar.
+- Sob a voz, cerca de -20 dB em relação a ela; em cena cheia de dados, mais 3 a 4 dB abaixo. Sobe em transições e vinheta. Some por 1 s logo antes das revelações fortes e volta. Troca de tema com fusão de 2 a 3 s na mudança de ato.
+
+**Efeitos:** um acento a cada 5 a 8 s, sempre junto de uma mudança na tela (whoosh em transição, impacto grave em revelação, clique leve em texto ou carimbo). Zero chiado, zero ruído constante, agudos cortados. Fita ou estática: no máximo um toque de 2 a 3 s, bem baixo.
+
+**Edição**
+- Nenhuma imagem parada mais de 3 s: trocar, reenquadrar ou aplicar zoom de cerca de 10%. Fotos e documentos de arquivo: 1,5 a 3 s, com movimento.
+- Corte seco no ritmo das frases e nas palavras fortes. Transição rápida com whoosh só entre blocos.
+- Reconstituições com paralaxe (frente e fundo se movem diferente; mapas em `recon/profundidade/`).
+- Documento: página inteira, zoom rápido, destaque âmbar varrendo a frase.
+- Cor: tom frio (verde-azulado) nos trechos de suspense; cenas de vítimas ficam neutras. Grão, linhas de VHS e vinheta escura só em imagem de arquivo e reconstituição.
+
+**Texto na tela**
+- Entra com movimento curto (deslize ou máscara), não só fade.
+- Citação: fundo escurecido 60 a 70%, texto branco centralizado, no máximo 3 ou 4 linhas.
+- Pessoa: etiqueta com nome no canto inferior na primeira aparição. Nunca sobre uma figura humana gerada, para não parecer que é ela.
+
+**Como o código funciona:** em `cenas_epNNN.py` cada plano começa numa frase da narração. Se a voz for regravada, os cortes, textos e efeitos acompanham sozinhos.
+
+## 13. Conversa com o Claude do app
 
 - Decisões tomadas sozinho e dúvidas vão para `comunicacao/PENDENCIAS.md` (cena, minuto, o que encontrou, o que decidiu, quanto custa mudar).
 - O Claude do app responde em `comunicacao/RESPOSTAS.md`.

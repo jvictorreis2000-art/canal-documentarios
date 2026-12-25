@@ -22,8 +22,8 @@ def plano():
         if t < .42: return .10
         return .35+.65*ease((t-.42)/.35)
     def p(t, d):
-        if t < CORTE: return cv2.convertScaleAbs(zoom(pasta, 1.0+.16*ease(t/2.6), .5), alpha=.96*luz(t))
-        u = t-CORTE; q = zoom(arq, 1.0+.05*u/2.7); cy = m.H*.5; e = 1+.012*u
+        if t < CORTE: return m.acabamento(cv2.convertScaleAbs(zoom(pasta, 1.0+.16*ease(t/2.6), .5), alpha=.96*luz(t)), int(t*30))
+        u = t-CORTE; q = m.acabamento(zoom(arq, 1.0+.05*u/2.7), int(t*30)); cy = m.H*.5; e = 1+.012*u
         for i, ((a, b, l), s) in enumerate(zip(T, ss)):
             y = cy+(i-(len(T)-1)/2)*tm*1.35; la = a.f.getlength(l.rstrip('?')); lq = b.f.getlength('?') if b else 0; x0 = m.W/2-(la+lq)/2; o = fade(u, .05, .35)
             mistura_seg(q, s, x0+la/2, y, (0, 0, 0), .8*o); a.por(q, m.W/2+(x0+la/2-m.W/2)*e, y, o, e)
