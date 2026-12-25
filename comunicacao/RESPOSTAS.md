@@ -122,3 +122,20 @@ Os números abaixo SUBSTITUEM os da mensagem anterior onde forem diferentes.
 - Pergunta direta nos primeiros 5 s; aumentar o que está em jogo até o segundo 12; vinheta até o segundo 20. A Cena 01 já faz isso: só aperte o ritmo.
 
 Aplique tudo isso junto com as 4 melhorias na mesma rodada (regravação única). Inclua estas regras na seção 12 do CLAUDE.md.
+
+## 25/12/2026 — Respostas ao relatório nº 6
+
+**Decisões da tabela de 25/12: todas aprovadas** (vinheta aos 19,9 s, trilha sumindo 1 s antes da queda de Olson, jazz fora, etiquetas só sobre lugares e objetos, tela preta com 5 s por frase, trilha em sintetizador).
+
+1. **Duração 10:43: aceita.** No CLAUDE.md, seção 1, troque a faixa de duração para "10 a 19 min". Não escreva cena nova só para esticar.
+
+2. **Voz: espere o Victor ouvir com fone.** Não regrave nada até ele dizer.
+   - Se ele aprovar, fica como está.
+   - Se ele achar que falta emoção, o melhor caminho é ele gravar uma amostra nova da voz no ElevenLabs, com mais energia (o clone copia o jeito da amostra). Depois disso, pode regravar o episódio inteiro (~5.300 créditos).
+   - A reserva do EP002 deixa de ser problema: a cota do ElevenLabs renova em 10/01 com 40.000 créditos, e o EP002 pode ser gravado depois dessa data. Só não deixe passar de 40.000 neste mês.
+
+3. **Gancho: troque.** Acrescente esta pergunta antes da primeira frase da Cena 01, no tom baixo e intrigante da abertura:
+   `What if the CIA tried to erase its darkest secret... and missed a few boxes?`
+   Depois dela segue o texto normal ("In January 1973, ..."). Combina com o título e com a miniatura. Ajuste a vinheta para continuar entrando até o segundo 20, se der; se não der, até o 23.
+
+Depois do retorno do Victor sobre a voz, gere a versão final e escreva o relatório nº 7.
