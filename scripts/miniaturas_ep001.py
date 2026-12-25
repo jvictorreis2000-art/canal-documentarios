@@ -9,7 +9,7 @@ def foto(n, x0, y0, larg, ganho=1.0):
 def sombra(a, f):  # f(x,y) -> 0..1 multiplicador
     y, x = np.mgrid[0:1080, 0:1920]; return a*np.clip(f(x/1920, y/1080), 0, 1)[..., None].astype(np.float32)
 def txt(q, t, x, y, tam, cor=BRANCO):
-    f = fonte('interb', tam); w = f.getlength(t); T = Texto(t, tam, cor, 'interb', larg=2)
+    T = Texto(t, tam, cor, 'serif', larg=2); w = T.f.getlength(t); T.a = cv2.dilate(T.a, np.ones((5, 5), np.uint8))  # engrossa a serifa
     s = cv2.GaussianBlur(cv2.dilate(T.a, np.ones((13, 13), np.uint8)), (0, 0), 12); mistura_seg(q, s, x+w/2, y, (0, 0, 0), .85); T.por(q, x+w/2, y)
 def tarjas(q, cx, cy, linhas, sem):
     R = random.Random(sem)
@@ -25,7 +25,7 @@ def car(q, t, x, y, tam, op=1.):
 os.makedirs(EP+'saida', exist_ok=True); F = []
 # 1: caixa esquecida
 a = foto(3, 0, 180, 2000, 1.25); a = sombra(a, lambda x, y: .12+1.1*np.clip((x-.3)*2.6, 0, 1)); q = a.astype(np.uint8)
-txt(q, 'THEY', 90, 300, 230); txt(q, 'MISSED', 90, 545, 230); txt(q, 'SOME', 90, 790, 230, AMBAR); car(q, 'DESTROY', 1370, 640, 120)
+txt(q, 'THEY', 90, 320, 196); txt(q, 'MISSED', 90, 545, 196); txt(q, 'SOME', 90, 770, 196, AMBAR); car(q, 'DESTROY', 1390, 660, 116)
 F.append(salva(q, 1))
 # 2: pastas
 a = foto(16, 250, 0, 2470, 1.2); a = sombra(a, lambda x, y: .25+.95*np.clip((.72-y)*2.6, 0, 1)); q = a.astype(np.uint8)
@@ -35,6 +35,6 @@ F.append(salva(q, 2))
 import cenas_ep001 as E
 c = E.cena(1); q = c.quadro(c.dur-1.2).copy()  # documento real: sem carimbo por cima
 q = sombra(np.clip(q.astype(np.float32)*1.3, 0, 255), lambda x, y: np.where(y < .56, .35+.65*np.clip(y*2.6, 0, 1), np.clip(1-(y-.56)*6.5, .05, 1))).astype(np.uint8)
-txt(q, 'DESTROYED?', 90, 900, 250)
+txt(q, 'DESTROYED', 90, 900, 220); txt(q, '?', 90+Texto('DESTROYED', 220, larg=2).f.getlength('DESTROYED'), 900, 220, AMBAR)
 F.append(salva(q, 3))
 cv2.imwrite('/tmp/claude-0/s/400318179093/scratchpad/mini.jpg', np.vstack(F+[np.hstack([cv2.resize(f, (320, 180), interpolation=cv2.INTER_AREA) for f in F]+[np.zeros((180, 320, 3), np.uint8)])]))

@@ -23,3 +23,6 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 
 **Nota sobre "burned":** procurei burn, shred, pulp e incinerate no texto dos 6 PDFs que usamos. Nenhum diz que os arquivos do MKUltra foram queimados. Eles dizem "destroyed". A leitura automática de páginas antigas pode falhar, então isso indica, mas não prova.
 - **Créditos do ElevenLabs:** sobraram 19.634, que expiram em 10/01. O COMANDO_UNICO, Etapa 6, manda gastar em mais variações de efeitos. Não gastei, porque o episódio não precisa. Ele fica aberto até você decidir.
+- **Identidade nova aplicada:** vinheta, miniaturas, tela final e fundo das cartelas refeitos no estilo de 24/12, 19h. O corredor da vinheta é a nossa reconstituição R01.
+- **Capa do canal:** as caixas têm um logotipo parecido com o da marca real "Bankers Box", e há placas com letras sem sentido. Sugiro gerar outra. Não usei a capa no vídeo.
+- **Release:** a sessão na nuvem não pode criar release no GitHub (erro 403). O vídeo e os Shorts foram pelo app.

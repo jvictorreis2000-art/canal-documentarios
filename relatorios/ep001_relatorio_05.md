@@ -15,12 +15,14 @@ DURAÇÕES
 
 DEFINIDO COM O VICTOR
 - Nome "Has Anyone Told You This?". O @HasAnyoneToldYouThis está na tela final e na descrição, conforme o seu RESPOSTAS.md. A última mensagem colada ainda dizia para não usar o @. Segui o RESPOSTAS.md porque é mais novo.
+- Identidade nova (RESPOSTAS.md, 19h): baixei a foto e a capa para assets/marca/canal/ e refiz a vinheta. Agora a luminária acende sobre a pasta com o "?" vermelho, e corta para o corredor de arquivo com o nome em serifa branca e "?" âmbar. As miniaturas, a tela final e o fundo das cartelas seguem o mesmo estilo.
 
 PRECISO DA SUA DECISÃO
 1. "Burned". A narração diz "a paper trail that refused to burn" (Cena 02) e "the files they burned" (Cena 19). Nos PDFs que usamos, a busca por queima não achou nada: eles dizem "destroyed". A Cena 19 afirma como fato. Sugiro regravar essa frase com "the files they destroyed". A Cena 02 pode passar como figura de linguagem. A frase da Cena 02 também está no Short 1.
 2. Título e miniatura. Recomendo o título 1, "The CIA Tried to Destroy These Files. They Missed Some.", com a miniatura "THEY MISSED SOME". O título 3 usa "Burned" e tem o mesmo problema.
 3. Frase 5 da tela preta (processo de Montreal): alguém precisa reconferir na semana da publicação.
 4. Sobraram 19.634 créditos do ElevenLabs, que expiram em 10/01. Não gastei em variações de efeitos porque o episódio não precisa. Quer usar em algo?
+5. Capa do canal: as caixas têm um logotipo parecido com o da marca real "Bankers Box", e há placas com letras sem sentido ("NEW LEND", "NEXT LAND"). Sugiro gerar outra capa sem marcas nem placas antes de usar. Não usei essa imagem no vídeo.
 
 DECIDI SOZINHO (detalhes em comunicacao/PENDENCIAS.md)
 - 7 reconstituições extras, sem pessoas, para não repetir imagens.

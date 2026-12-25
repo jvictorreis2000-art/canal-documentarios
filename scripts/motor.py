@@ -63,24 +63,13 @@ def tratar(img, ganho=.92):
 
 @functools.lru_cache(None)
 def fundo_base():
-    r = np.random.default_rng(3); w, h = int(W*1.15), int(H*1.15)
-    n = sum(cv2.resize(r.normal(0, 1, (h//k+2, w//k+2)).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)*a
-            for k, a in ((3, 1.0), (17, 1.0), (90, 2.2), (260, 3.2)))
-    b = np.clip(np.stack([16+n*1.1, 15+n*1.1, 15+n*1.2], -1), 3, 60)
-    # papel datilografado abstrato com tarjas de censura (identidade do canal)
-    im = Image.new('L', (w, h), 0); d = ImageDraw.Draw(im); R = random.Random(11); y = 40; bar = []
-    while y < h-20:
-        x = 60
-        while x < w-60:
-            ln = R.randint(18, 120)
-            if R.random() < .09: bar.append((x, y-10, x+ln*2, y+10))
-            else: d.line([x, y, x+ln, y], fill=255, width=3)
-            x += ln+R.randint(10, 28)
-        y += R.choice([31, 31, 31, 66])
-    a = np.asarray(im.filter(ImageFilter.GaussianBlur(1.6))).astype(np.float32)/255*13
-    for r in bar: a[max(0, r[1]):r[3], r[0]:r[2]] = -13
-    b = b+a[..., None]*np.clip(.75+n*.12, .2, 1.3)[..., None]
-    return np.clip(b, 2, 70).astype(np.uint8)
+    """corredor de arquivo desfocado e bem escuro (identidade cinematográfica do canal)"""
+    w, h = int(W*1.15), int(H*1.15); a = cv2.imread(RAIZ+'/episodios/ep001/recon/R01_imagem.jpg'); ih, iw = a.shape[:2]; k = max(w/iw, h/ih)
+    a = cv2.resize(a, None, fx=k+.001, fy=k+.001, interpolation=cv2.INTER_AREA); y, x = (a.shape[0]-h)//2, (a.shape[1]-w)//2; a = a[y:y+h, x:x+w]
+    a = cv2.GaussianBlur(a, (0, 0), 9).astype(np.float32); g = a.mean(2, keepdims=True); a = (g+(a-g)*.55)*.27
+    yy, xx = np.mgrid[:h, :w].astype(np.float32); c = np.exp(-(((xx/w-.5)/.34)**2+((yy/h-.47)/.26)**2))[..., None]
+    r = np.random.default_rng(3).normal(0, .6, (h, w, 1))
+    return np.clip(a*(1-.55*c)+4+r, 2, 62).astype(np.uint8)
 def fundo(t):
     b = fundo_base(); dx = (b.shape[1]-W); dy = b.shape[0]-H
     x, y = dx*(.5+.45*np.sin(t*.11)), dy*(.5+.45*np.cos(t*.09))

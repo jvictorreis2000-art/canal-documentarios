@@ -210,10 +210,10 @@ def frase(tx):
     return p
 def c20(): return [(6.2*i, frase(f), {'corte': True}) for i, f in enumerate(FRASES)]
 def c21():
-    a = Texto(CHANNEL_NAME[:-1], 76); tot = Texto(CHANNEL_NAME, 76); q_ = Texto('?', 76, AMBAR); h = Texto(HANDLE, 34, PAPEL, 'mono'); s = Texto('Sources in the description', 30, PAPEL, 'mono')
+    NM = CHANNEL_NAME.upper(); a = Texto(NM[:-1], 78, larg=.95); tot = Texto(NM, 78, larg=.95); q_ = Texto('?', 78, AMBAR); h = Texto(HANDLE, 34, PAPEL, 'mono'); s = Texto('Sources in the description', 30, PAPEL, 'mono')
     def p(t, d):
         q = fundo(t); o = fade(t, .3, .8, 14.3, .7); W = m.W; y = 190
-        x0 = W/2-(tot.f.getlength(CHANNEL_NAME))/2; la = a.f.getlength(CHANNEL_NAME[:-1])
+        x0 = W/2-(tot.f.getlength(NM))/2; la = a.f.getlength(NM[:-1])
         a.por(q, x0+la/2, y, o); q_.por(q, x0+la+q_.f.getlength('?')/2, y, o)
         l = 300*ease((t-.8)/1.2); ret(q, W/2-l, y+78, W/2+l, y+81, AMBAR, o)
         h.por(q, W/2, y+130, fade(t, 1.2, .6, 14.3, .7)); s.por(q, W/2, m.H-90, fade(t, 1.6, .6, 14.3, .7))

@@ -72,12 +72,12 @@ relatorios/epNNN_relatorio.md
 - **Texto na tela:** Libre Baskerville branco, centralizado, entrada com fade de 0,4 s.
 - **Legendas:** gerar arquivo `.srt` (inglês) a partir da narração. Não queimar legendas no vídeo longo. Nos Shorts, queimar legendas grandes (Inter Bold, 2 a 4 palavras por vez, centro-baixo).
 
-### Vinheta (fazer uma vez, salvar em `assets/marca/`)
-4 a 5 s, com o clima de abertura de documentário de natureza/história (inspiração National Geographic), **sem copiar** a moldura amarela nem nada da marca deles:
-1. Mapa-múndi escuro de linhas finas, câmera aproximando devagar.
-2. Uma linha âmbar traça um caminho entre dois pontos.
-3. Corte para papel envelhecido; o nome do canal surge em Libre Baskerville, com um carimbo sutil em IBM Plex Mono embaixo ("CASE FILE").
-4. Som: `assets/sfx/vinheta_base` (ElevenLabs) ou, se não existir, drone grave + impacto suave.
+### Vinheta (pronta: `scripts/vinheta.py` e `assets/marca/vinheta.mp4`)
+5 segundos, no estilo escolhido pelo Victor em 24/12/2026:
+1. A luminária acende sobre a pasta antiga com o "?" vermelho (`assets/marca/canal/foto_perfil_2048.png`), com aproximação lenta.
+2. Corte para o corredor de arquivo, com o nome do canal em serifa branca maiúscula e o "?" em âmbar.
+3. Som: `assets/sfx/vinheta_base_1` e a voz `vinheta_voz_grave`.
+Miniaturas, tela final e fundo das cartelas seguem o mesmo estilo: arquivo, pastas, luz de mesa, tons escuros com âmbar.
 
 ### Tela preta final
 Fundo `#0B0B0C`. Cada frase entra com fade 0,5 s, fica 5 s, sai com fade 0,5 s. Libre Baskerville, branco, centralizado, largura máxima 70% da tela. Uma nota grave de piano por frase, bem baixa. Sem narração.
