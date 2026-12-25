@@ -26,3 +26,18 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 - **Identidade nova aplicada:** vinheta, miniaturas, tela final e fundo das cartelas refeitos no estilo de 24/12, 19h. O corredor da vinheta é a nossa reconstituição R01.
 - **Capa do canal:** as caixas têm um logotipo parecido com o da marca real "Bankers Box", e há placas com letras sem sentido. Sugiro gerar outra. Não usei a capa no vídeo.
 - **Release:** a sessão na nuvem não pode criar release no GitHub (erro 403). O vídeo e os Shorts foram pelo app.
+
+
+## 25/12/2026: EP001, versão 2 (4 melhorias + referência do Ei Nerd)
+
+| Onde | O que encontrei | O que decidi | Custo de mudar |
+| --- | --- | --- | --- |
+| Narração | A regravação já estava feita quando chegou a mensagem com a referência. Restam 13.463 créditos e a ordem é guardar 12.000 | Não regravei de novo. Apertei o ritmo por código: 156 palavras por minuto | Regravar tudo com tom mais de conversa: cerca de 5.300 créditos, abaixo da reserva do EP002 |
+| Duração | No ritmo novo o vídeo ficou com 10:43, abaixo dos 11 min do CLAUDE.md | Aceitei. Não acrescentei texto | Decisão sua: aceitar ou escrever uma cena curta |
+| Vinheta | Precisava entrar até o segundo 20 | Passou para depois da Cena 01, aos 19,9 s. A Cena 02 vem depois dela | Minutos |
+| Gancho (0:00) | A referência pede pergunta direta nos 5 s iniciais. A Cena 01 abre com fato | Mantive, porque você disse para só apertar o ritmo | Regravar uma frase, menos de 100 créditos |
+| Cena 07 (2:31) | O roteiro pede trilha ausente na queda. A regra nova pede trilha sem buracos | Segui a regra nova: a trilha some 1 s antes da queda e volta baixa | Minutos |
+| Cenas 10 e 11 | O jazz abafado brigaria com a trilha contínua | Tirei | Minutos |
+| Etiquetas de nome | Podiam parecer identificar uma pessoa gerada | Só aparecem sobre objetos e lugares, nunca sobre figura humana | - |
+| Tela preta (9:51) | As frases ficam paradas 5 s, acima dos 3 s da regra | Mantive o padrão da tela preta | Minutos |
+| Trilha | A primeira leva era de piano e cordas | Refiz os 4 temas em sintetizador (US$ 0,40). A leva antiga está em `assets/trilha/reserva_piano/` | - |

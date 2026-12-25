@@ -1,914 +1,914 @@
 1
-00:00:00,080 --> 00:00:04,800
+00:00:00,152 --> 00:00:04,591
 In January 1973, inside
 a CIA records center,
 
 2
-00:00:04,840 --> 00:00:07,360
+00:00:04,631 --> 00:00:07,254
 boxes of files were
 pulled from the shelves.
 
 3
-00:00:07,400 --> 00:00:08,480
+00:00:07,294 --> 00:00:08,461
 They were not moved.
 
 4
-00:00:08,520 --> 00:00:09,840
+00:00:08,501 --> 00:00:09,590
 They were not copied.
 
 5
-00:00:09,880 --> 00:00:11,530
+00:00:09,630 --> 00:00:11,197
 They were destroyed.
 
 6
-00:00:11,943 --> 00:00:15,103
+00:00:11,874 --> 00:00:15,015
 The order came from the
 director of the CIA himself.
 
 7
-00:00:15,143 --> 00:00:18,410
+00:00:15,055 --> 00:00:18,372
 And the man in charge of the
 files reportedly agreed with him:
 
 8
-00:00:18,450 --> 00:00:20,060
+00:00:18,412 --> 00:00:19,871
 let this die with us.
 
 9
-00:00:21,146 --> 00:00:23,063
+00:00:24,947 --> 00:00:26,790
 They almost got away with it.
 
 10
-00:00:23,193 --> 00:00:26,843
+00:00:26,830 --> 00:00:30,503
 Four years later, the agency
 found boxes that had survived.
 
 11
-00:00:26,999 --> 00:00:28,193
+00:00:30,543 --> 00:00:31,913
 Not research files.
 
 12
-00:00:28,233 --> 00:00:29,073
+00:00:32,237 --> 00:00:32,773
 Receipts.
 
 13
-00:00:29,113 --> 00:00:29,953
+00:00:32,813 --> 00:00:33,683
 Invoices.
 
 14
-00:00:29,993 --> 00:00:32,763
+00:00:33,723 --> 00:00:36,258
 Payment records, stored
 in the wrong place.
 
 15
-00:00:33,250 --> 00:00:37,723
+00:00:36,298 --> 00:00:41,095
 And those boxes told a story the
 CIA had spent twenty years hiding.
 
 16
-00:00:37,981 --> 00:00:41,653
+00:00:41,135 --> 00:00:45,306
 A story about drugs given to people
 who never agreed to take them.
 
 17
-00:00:41,693 --> 00:00:44,293
+00:00:45,346 --> 00:00:48,386
 About a scientist who
 fell from a hotel window.
 
 18
-00:00:44,333 --> 00:00:46,880
+00:00:48,426 --> 00:00:51,186
 About patients who went
 into a hospital for help,
 
 19
-00:00:46,920 --> 00:00:49,023
+00:00:51,226 --> 00:00:53,103
 and came out without their memories.
 
 20
-00:00:49,523 --> 00:00:51,876
+00:00:53,173 --> 00:00:56,296
 This is the story of MKUltra.
 
 21
-00:00:51,916 --> 00:00:54,593
+00:00:56,336 --> 00:00:59,479
 And of the paper trail
-that refused to burn.
+that refused to disappear.
 
 22
-00:00:59,400 --> 00:01:03,947
+00:00:59,254 --> 00:01:03,153
 To understand MKUltra, you have
 to understand the fear behind it.
 
 23
-00:01:03,987 --> 00:01:08,067
+00:01:03,193 --> 00:01:07,153
 In the early 1950s, American officials
 were convinced the Soviets and
 
 24
-00:01:08,107 --> 00:01:11,987
+00:01:07,193 --> 00:01:11,152
 the Chinese had found ways to
 break and control the human mind.
 
 25
-00:01:12,027 --> 00:01:12,667
+00:01:11,195 --> 00:01:11,801
 Drugs.
 
 26
-00:01:12,707 --> 00:01:13,827
+00:01:11,841 --> 00:01:12,789
 Hypnosis.
 
 27
-00:01:13,867 --> 00:01:15,047
+00:01:12,829 --> 00:01:13,793
 Something new.
 
 28
-00:01:15,087 --> 00:01:19,097
+00:01:13,833 --> 00:01:17,061
 If the enemy could do it, the
 CIA wanted to do it first.
 
 29
-00:01:19,307 --> 00:01:22,067
+00:01:17,224 --> 00:01:19,606
 Before MKUltra, there
 were earlier projects,
 
 30
-00:01:22,107 --> 00:01:25,707
+00:01:19,646 --> 00:01:23,170
 code-named Bluebird and Artichoke,
 testing interrogation with drugs
 
 31
-00:01:25,747 --> 00:01:27,154
+00:01:23,210 --> 00:01:24,223
 and hypnosis.
 
 32
-00:01:27,194 --> 00:01:32,407
+00:01:24,444 --> 00:01:29,364
 Then, on April thirteenth, 1953,
 CIA director Allen Dulles approved
 
 33
-00:01:32,447 --> 00:01:33,817
+00:01:29,404 --> 00:01:30,648
 something bigger.
 
 34
-00:01:34,180 --> 00:01:38,540
+00:01:30,709 --> 00:01:34,637
 The program was run by a CIA
 chemist named Sidney Gottlieb.
 
 35
-00:01:38,580 --> 00:01:40,993
+00:01:34,677 --> 00:01:37,032
 MKUltra was not one experiment.
 
 36
-00:01:41,033 --> 00:01:44,433
+00:01:37,072 --> 00:01:40,416
 It was an umbrella, a way
 to fund research quietly,
 
 37
-00:01:44,473 --> 00:01:46,870
+00:01:40,456 --> 00:01:42,523
 without the normal
 contracts and paperwork.
 
 38
-00:01:46,910 --> 00:01:51,270
+00:01:42,563 --> 00:01:46,729
 Under it, the agency paid for a
 hundred and forty-nine subprojects.
 
 39
-00:01:51,310 --> 00:01:52,350
+00:01:47,050 --> 00:01:47,799
 Universities.
 
 40
-00:01:52,390 --> 00:01:53,230
+00:01:47,839 --> 00:01:48,863
 Hospitals.
 
 41
-00:01:53,270 --> 00:01:54,310
+00:01:48,903 --> 00:01:49,990
 Prisons.
 
 42
-00:01:54,350 --> 00:01:58,160
+00:01:50,150 --> 00:01:53,739
 Many of the researchers never
 knew the money came from the CIA.
 
 43
-00:01:58,240 --> 00:02:01,960
+00:01:53,779 --> 00:01:57,426
 One of the first things they wanted to
 test was a new and little-understood
 
 44
-00:02:02,000 --> 00:02:02,690
+00:01:57,466 --> 00:01:58,139
 drug.
 
 45
-00:02:02,730 --> 00:02:04,020
+00:01:58,179 --> 00:01:59,646
 LSD.
 
 46
-00:02:04,847 --> 00:02:10,007
+00:01:59,747 --> 00:02:04,907
 In November 1953, a small group of
 government scientists met at a retreat
 
 47
-00:02:10,047 --> 00:02:13,047
+00:02:04,947 --> 00:02:07,597
 by Deep Creek Lake, in rural Maryland.
 
 48
-00:02:13,087 --> 00:02:17,007
+00:02:07,642 --> 00:02:12,082
 Among them was Frank Olson, a
 forty-three-year-old Army scientist who
 
 49
-00:02:17,047 --> 00:02:19,657
+00:02:12,122 --> 00:02:14,928
 worked on biological
 weapons at Fort Detrick.
 
 50
-00:02:19,887 --> 00:02:20,807
+00:02:14,968 --> 00:02:16,058
 A husband.
 
 51
-00:02:20,847 --> 00:02:22,377
+00:02:16,098 --> 00:02:17,628
 A father of three.
 
 52
-00:02:22,507 --> 00:02:25,997
+00:02:17,716 --> 00:02:21,273
 On the evening of November
 nineteenth, the men had drinks.
 
 53
-00:02:26,205 --> 00:02:29,157
+00:02:21,391 --> 00:02:24,423
 What Olson didn't know was
 that Gottlieb and his deputy,
 
 54
-00:02:29,197 --> 00:02:32,607
+00:02:24,463 --> 00:02:27,713
 Robert Lashbrook, had
 put LSD in the liquor.
 
 55
-00:02:32,647 --> 00:02:34,127
+00:02:27,753 --> 00:02:29,683
 He had not agreed to it.
 
 56
-00:02:34,167 --> 00:02:35,297
+00:02:29,848 --> 00:02:31,298
 None of them had.
 
 57
-00:02:36,053 --> 00:02:39,400
+00:02:31,505 --> 00:02:34,336
 Olson came home a changed man.
 
 58
-00:02:39,872 --> 00:02:42,282
+00:02:34,518 --> 00:02:36,755
 At dinner, he wouldn't eat.
 
 59
-00:02:42,642 --> 00:02:46,368
+00:02:36,850 --> 00:02:40,346
 He told his wife: "I've
 made a terrible mistake."
 
 60
-00:02:48,595 --> 00:02:52,701
+00:02:40,510 --> 00:02:44,327
 A few days later, he went to his
 boss and asked whether he should be
 
 61
-00:02:52,741 --> 00:02:55,712
+00:02:44,367 --> 00:02:46,724
 fired, or whether he should quit.
 
 62
-00:02:55,752 --> 00:02:59,626
+00:02:46,907 --> 00:02:50,227
 Then he came home in the middle
 of the day with a colleague.
 
 63
-00:02:59,666 --> 00:03:03,300
+00:02:50,267 --> 00:02:53,702
 They said they were afraid
 he might hurt his family.
 
 64
-00:03:03,340 --> 00:03:06,419
+00:02:53,822 --> 00:02:56,643
 The CIA's solution was
 to take him to New York,
 
 65
-00:03:06,459 --> 00:03:09,343
+00:02:56,683 --> 00:02:59,223
 to see a doctor who
 worked with the agency.
 
 66
-00:03:09,383 --> 00:03:11,293
+00:02:59,263 --> 00:03:00,772
 Lashbrook went with him.
 
 67
-00:03:11,333 --> 00:03:15,483
+00:03:00,812 --> 00:03:04,503
 They shared a room at the
 Hotel Statler, in Manhattan.
 
 68
-00:03:15,625 --> 00:03:18,864
+00:03:04,661 --> 00:03:07,727
 At around two in the morning
 on November twenty-eighth,
 
 69
-00:03:18,904 --> 00:03:23,562
+00:03:07,767 --> 00:03:12,188
 1953, Frank Olson went through
 the window of that room.
 
 70
-00:03:24,493 --> 00:03:26,496
+00:03:12,838 --> 00:03:14,759
 He died on the pavement below.
 
 71
-00:03:27,718 --> 00:03:30,138
+00:03:15,818 --> 00:03:18,259
 According to the hotel's
 switchboard operator,
 
 72
-00:03:30,178 --> 00:03:35,031
+00:03:18,299 --> 00:03:22,732
 minutes later someone in the room
 placed a call to the CIA's doctor.
 
 73
-00:03:35,150 --> 00:03:37,339
+00:03:22,772 --> 00:03:24,925
 The words she remembered were short.
 
 74
-00:03:38,203 --> 00:03:39,977
+00:03:25,761 --> 00:03:27,707
 "Well, he's gone."
 
 75
-00:03:41,213 --> 00:03:43,733
+00:03:27,809 --> 00:03:30,558
 His family was told he had jumped.
 
 76
-00:03:43,773 --> 00:03:45,733
+00:03:30,805 --> 00:03:33,026
 No one mentioned LSD.
 
 77
-00:03:45,773 --> 00:03:47,783
+00:03:33,066 --> 00:03:35,099
 No one mentioned the CIA.
 
 78
-00:03:48,093 --> 00:03:50,503
+00:03:35,139 --> 00:03:37,698
 His widow received government benefits.
 
 79
-00:03:50,653 --> 00:03:53,543
+00:03:37,738 --> 00:03:40,383
 The real circumstances stayed classified.
 
 80
-00:03:53,866 --> 00:03:57,263
+00:03:40,423 --> 00:03:43,883
 For twenty-two years, the
 Olsons lived with that story.
 
 81
-00:03:57,819 --> 00:04:02,803
+00:03:44,184 --> 00:03:48,944
 Then, in June 1975, a presidential
 commission investigating the CIA
 
 82
-00:04:02,843 --> 00:04:04,133
+00:03:48,984 --> 00:03:50,381
 published a report.
 
 83
-00:04:04,443 --> 00:04:08,483
+00:03:50,543 --> 00:03:54,371
 One short passage described an unnamed
 Army scientist who had been given
 
 84
-00:04:08,523 --> 00:04:12,723
+00:03:54,411 --> 00:03:58,470
 LSD without his knowledge, and who
 had died days later in a fall from
 
 85
-00:04:12,763 --> 00:04:14,173
+00:03:58,510 --> 00:03:59,753
 a New York hotel.
 
 86
-00:04:14,446 --> 00:04:16,683
+00:03:59,857 --> 00:04:02,050
 The family realized it was Frank.
 
 87
-00:04:17,261 --> 00:04:21,773
+00:04:02,092 --> 00:04:06,556
 In July 1975, President Gerald Ford
 invited them to the White House
 
 88
-00:04:21,813 --> 00:04:25,093
+00:04:06,596 --> 00:04:09,728
 and apologized on behalf of
 the United States government.
 
 89
-00:04:25,133 --> 00:04:29,463
+00:04:09,768 --> 00:04:14,072
 Congress later paid the family seven
 hundred and fifty thousand dollars.
 
 90
-00:04:29,623 --> 00:04:31,940
+00:04:14,148 --> 00:04:16,380
 But the Olsons were not satisfied.
 
 91
-00:04:31,980 --> 00:04:34,603
+00:04:16,420 --> 00:04:19,040
 They had a question the
 apology didn't answer.
 
 92
-00:04:34,347 --> 00:04:40,307
+00:04:18,778 --> 00:04:24,477
 In 1994, Olson's son had his father's
 body exhumed for a new examination.
 
 93
-00:04:40,347 --> 00:04:43,587
+00:04:24,517 --> 00:04:28,197
 The family came to believe
 Frank Olson didn't jump.
 
 94
-00:04:43,627 --> 00:04:45,557
+00:04:28,298 --> 00:04:30,246
 They believe he was killed.
 
 95
-00:04:45,820 --> 00:04:49,927
+00:04:30,466 --> 00:04:34,895
 Prosecutors later changed the official
 cause of death from suicide to
 
 96
-00:04:49,967 --> 00:04:51,177
+00:04:34,935 --> 00:04:35,543
 unknown.
 
 97
-00:04:51,390 --> 00:04:54,337
+00:04:35,583 --> 00:04:38,839
 In 2012, his sons sued the government.
 
 98
-00:04:54,377 --> 00:04:57,137
+00:04:38,879 --> 00:04:41,723
 A federal judge dismissed
 the case the following year,
 
 99
-00:04:57,177 --> 00:05:01,427
+00:04:41,763 --> 00:04:45,470
 in part because of the settlement the
 family had accepted decades earlier.
 
 100
-00:05:01,523 --> 00:05:04,607
+00:04:45,569 --> 00:04:48,883
 What happened in that hotel
 room has never been proven.
 
 101
-00:05:05,347 --> 00:05:07,867
+00:04:48,975 --> 00:04:51,337
 Olson was one of the CIA's own.
 
 102
-00:05:07,907 --> 00:05:11,037
+00:04:51,377 --> 00:04:54,490
 But many of MKUltra's
 subjects were strangers.
 
 103
-00:05:11,077 --> 00:05:15,237
+00:04:54,530 --> 00:04:58,420
 To run tests outside the lab, the
 agency turned to George Hunter White,
 
 104
-00:05:15,277 --> 00:05:17,137
+00:04:58,460 --> 00:05:00,324
 a federal narcotics agent.
 
 105
-00:05:17,177 --> 00:05:22,697
+00:05:00,547 --> 00:05:05,313
 Starting in 1953, White set up
 apartments the CIA called safehouses.
 
 106
-00:05:22,737 --> 00:05:23,777
+00:05:05,353 --> 00:05:06,444
 First in New York.
 
 107
-00:05:23,817 --> 00:05:26,987
+00:05:06,484 --> 00:05:09,437
 Then, from 1955, in San Francisco.
 
 108
-00:05:27,127 --> 00:05:30,287
+00:05:09,565 --> 00:05:12,641
 People were brought in, given
 drugs without being told,
 
 109
-00:05:30,327 --> 00:05:31,607
+00:05:12,681 --> 00:05:13,681
 and watched.
 
 110
-00:05:31,647 --> 00:05:33,777
+00:05:13,966 --> 00:05:15,955
 Sometimes from behind a two-way mirror.
 
 111
-00:05:34,366 --> 00:05:38,483
+00:05:16,047 --> 00:05:20,660
 The San Francisco operation
 had a name: Midnight Climax.
 
 112
-00:05:38,793 --> 00:05:42,403
+00:05:20,907 --> 00:05:24,915
 Sex workers paid by the government
 brought men back to the apartment.
 
 113
-00:05:42,553 --> 00:05:46,083
+00:05:24,955 --> 00:05:28,512
 The men were drugged, and agents
 observed what happened next.
 
 114
-00:05:46,393 --> 00:05:50,483
+00:05:28,648 --> 00:05:32,384
 Over time, the testing spread to
 bars, restaurants and beaches.
 
 115
-00:05:51,006 --> 00:05:53,043
+00:05:32,424 --> 00:05:34,811
 We don't know how many people were dosed.
 
 116
-00:05:53,193 --> 00:05:54,483
+00:05:34,851 --> 00:05:36,168
 We don't know their names.
 
 117
-00:05:54,793 --> 00:05:57,603
+00:05:36,334 --> 00:05:39,599
 Most of them almost
 certainly never found out.
 
 118
-00:05:58,400 --> 00:06:02,467
+00:05:39,873 --> 00:05:44,492
 And when the CIA did use volunteers,
 they were often people with little
 
 119
-00:06:02,507 --> 00:06:04,037
+00:05:44,532 --> 00:05:45,877
 power to say no.
 
 120
-00:06:04,077 --> 00:06:08,037
+00:05:45,917 --> 00:05:50,317
 In one program, heroin addicts were
 given heroin as a reward for taking
 
 121
-00:06:08,077 --> 00:06:10,227
+00:05:50,357 --> 00:05:52,302
 part in LSD experiments.
 
 122
-00:06:10,267 --> 00:06:12,467
+00:05:52,342 --> 00:05:54,622
 Federal prisoners were tested too.
 
 123
-00:06:12,507 --> 00:06:17,027
+00:05:54,662 --> 00:05:59,342
 In 1956, Gottlieb signed off on a
 project to study the effects of large
 
 124
-00:06:17,067 --> 00:06:21,227
+00:05:59,382 --> 00:06:03,250
 doses of LSD on inmates at the
 federal prison in Atlanta.
 
 125
-00:06:21,267 --> 00:06:25,117
+00:06:03,290 --> 00:06:07,194
 A prison is not a place
 where saying no is easy.
 
 126
-00:06:25,267 --> 00:06:29,227
+00:06:07,248 --> 00:06:11,215
 And in Canada, the people on the
 table were psychiatric patients.
 
 127
-00:06:29,267 --> 00:06:32,077
+00:06:11,292 --> 00:06:14,679
 People who had come to a
 hospital asking for help.
 
 128
-00:06:32,813 --> 00:06:37,933
+00:06:14,779 --> 00:06:19,735
 In Montreal, on a hill above the city,
 stood the Allan Memorial Institute,
 
 129
-00:06:37,973 --> 00:06:41,013
+00:06:19,775 --> 00:06:22,575
 the psychiatric hospital
 of McGill University.
 
 130
-00:06:41,053 --> 00:06:42,213
+00:06:22,642 --> 00:06:23,760
 Its director was Dr.
 
 131
-00:06:42,253 --> 00:06:46,743
+00:06:23,800 --> 00:06:27,706
 Ewen Cameron, one of the most
 respected psychiatrists in the world.
 
 132
-00:06:46,863 --> 00:06:49,663
+00:06:27,746 --> 00:06:31,076
 Patients came to him with
 depression, anxiety,
 
 133
-00:06:49,703 --> 00:06:51,353
+00:06:31,116 --> 00:06:32,515
 even physical pain.
 
 134
-00:06:51,463 --> 00:06:54,433
+00:06:32,619 --> 00:06:35,859
 Some of them left unable
 to remember who they were.
 
 135
-00:06:55,180 --> 00:06:59,160
+00:06:35,934 --> 00:06:39,824
 Cameron believed he could erase
 a troubled mind and rebuild it.
 
 136
-00:06:59,200 --> 00:07:02,640
+00:06:39,883 --> 00:06:43,653
 His patients were put into
 chemically induced sleep for weeks.
 
 137
-00:07:02,680 --> 00:07:06,320
+00:06:43,693 --> 00:06:47,063
 They were given rounds of
 electroshock and experimental drugs.
 
 138
-00:07:06,360 --> 00:07:09,640
+00:06:47,239 --> 00:06:50,719
 Then they were played recorded
 messages, over and over,
 
 139
-00:07:09,680 --> 00:07:11,410
+00:06:50,759 --> 00:06:52,113
 for hours at a time.
 
 140
-00:07:11,991 --> 00:07:15,540
+00:06:52,332 --> 00:06:56,302
 According to the families, some
 patients forgot their own language.
 
 141
-00:07:15,580 --> 00:07:17,220
+00:06:56,432 --> 00:06:58,509
 Their husbands and wives.
 
 142
-00:07:17,260 --> 00:07:18,430
+00:06:58,549 --> 00:06:59,549
 Their jobs.
 
 143
-00:07:18,470 --> 00:07:21,750
+00:06:59,644 --> 00:07:03,164
 Julie Tanny, one of the plaintiffs,
 says her father was sent there in
 
 144
-00:07:21,790 --> 00:07:24,270
+00:07:03,204 --> 00:07:05,854
 1957 for facial pain.
 
 145
-00:07:24,310 --> 00:07:27,520
+00:07:05,894 --> 00:07:08,884
 Most of his life, she
 says, simply vanished.
 
 146
-00:07:28,070 --> 00:07:31,590
+00:07:09,066 --> 00:07:12,941
 Another patient, Velma Orlikow, was
 the wife of a Canadian member of
 
 147
-00:07:31,630 --> 00:07:32,550
+00:07:12,981 --> 00:07:13,941
 parliament.
 
 148
-00:07:32,590 --> 00:07:35,210
+00:07:13,981 --> 00:07:16,734
 She went to the Allan for
 postpartum depression.
 
 149
-00:07:35,250 --> 00:07:38,330
+00:07:16,774 --> 00:07:19,757
 Her granddaughter says she
 came back a different person.
 
 150
-00:07:38,370 --> 00:07:42,380
+00:07:19,797 --> 00:07:24,224
 A woman who had loved books could no
 longer finish a newspaper article.
 
 151
-00:07:43,113 --> 00:07:46,033
+00:07:24,306 --> 00:07:27,084
 Part of Cameron's work
 was funded by the CIA,
 
 152
-00:07:46,073 --> 00:07:49,473
+00:07:27,124 --> 00:07:30,072
 through MKUltra, as Subproject 68.
 
 153
-00:07:49,513 --> 00:07:54,513
+00:07:30,112 --> 00:07:34,953
 In 1988, after years in court, the
 CIA paid seven hundred and fifty
 
 154
-00:07:54,553 --> 00:07:57,603
+00:07:34,993 --> 00:07:37,879
 thousand dollars to nine
 of his former patients.
 
 155
-00:07:57,643 --> 00:07:59,763
+00:07:37,919 --> 00:07:39,448
 It never admitted wrongdoing.
 
 156
-00:07:59,833 --> 00:08:05,113
+00:07:39,488 --> 00:07:44,215
 In 1992, the Canadian government
 compensated seventy-seven survivors.
 
 157
-00:08:05,153 --> 00:08:09,553
+00:07:44,255 --> 00:07:48,336
 And in 2025, a Quebec court allowed
 a class action by patients and their
 
 158
-00:08:09,593 --> 00:08:11,363
+00:07:48,376 --> 00:07:50,008
 families to move forward.
 
 159
-00:08:11,913 --> 00:08:17,473
+00:07:50,073 --> 00:07:55,269
 In 1963, the CIA's own inspector
 general reviewed MKUltra.
 
 160
-00:08:17,513 --> 00:08:21,143
+00:07:55,309 --> 00:07:58,905
 His report led to the end of
 testing on people who didn't know.
 
 161
-00:08:21,183 --> 00:08:23,783
+00:07:58,945 --> 00:08:01,596
 The report also noted something revealing.
 
 162
-00:08:23,823 --> 00:08:27,903
+00:08:01,636 --> 00:08:05,669
 The program's practice, it said, was
 to keep no records of the planning
 
 163
-00:08:27,943 --> 00:08:30,033
+00:08:05,709 --> 00:08:07,610
 and approval of its tests.
 
 164
-00:08:30,326 --> 00:08:34,043
+00:08:07,650 --> 00:08:11,281
 By 1964, MKUltra was officially over.
 
 165
-00:08:34,163 --> 00:08:38,643
+00:08:11,321 --> 00:08:15,572
 Then, in 1973, as Richard Helms
 prepared to leave the CIA,
 
 166
-00:08:38,683 --> 00:08:41,123
+00:08:15,612 --> 00:08:17,899
 the remaining research
 files were destroyed.
 
 167
-00:08:41,163 --> 00:08:43,523
+00:08:17,939 --> 00:08:20,329
 The chief of the records center protested.
 
 168
-00:08:43,563 --> 00:08:44,613
+00:08:20,369 --> 00:08:21,637
 Too late.
 
 169
-00:08:45,380 --> 00:08:48,780
+00:08:21,713 --> 00:08:24,807
 But the people who destroyed
 the files missed something.
 
 170
-00:08:48,820 --> 00:08:51,380
+00:08:24,847 --> 00:08:27,407
 Payments for secret projects
 were kept separately,
 
 171
-00:08:51,420 --> 00:08:53,980
+00:08:27,447 --> 00:08:30,202
 in the records of the
 budget and fiscal section.
 
 172
-00:08:54,020 --> 00:08:55,870
+00:08:30,242 --> 00:08:31,605
 No one searched there.
 
 173
-00:08:56,003 --> 00:09:00,390
+00:08:31,645 --> 00:08:35,957
 In March 1977, responding to a
 Freedom of Information request from a
 
 174
-00:09:00,430 --> 00:09:04,710
+00:08:35,997 --> 00:08:40,437
 researcher named John Marks, the
 CIA found seven boxes of financial
 
 175
-00:09:04,750 --> 00:09:05,750
+00:08:40,477 --> 00:08:41,237
 records.
 
 176
-00:09:05,790 --> 00:09:07,240
+00:08:41,277 --> 00:08:42,834
 Thousands of pages.
 
 177
-00:09:07,560 --> 00:09:09,320
+00:08:43,030 --> 00:08:44,762
 Every invoice was a clue.
 
 178
-00:09:09,360 --> 00:09:10,280
+00:08:44,802 --> 00:08:45,859
 Who was paid.
 
 179
-00:09:10,320 --> 00:09:11,080
+00:08:45,899 --> 00:08:46,899
 For what.
 
 180
-00:09:11,120 --> 00:09:12,120
+00:08:46,939 --> 00:08:48,069
 And when.
 
 181
-00:09:12,733 --> 00:09:18,160
+00:08:48,232 --> 00:08:53,541
 On August third, 1977, the CIA
 director sat before the Senate.
 
 182
-00:09:18,200 --> 00:09:22,720
+00:08:53,722 --> 00:08:57,779
 Before, investigators thought around
 thirty institutions had been involved.
 
 183
-00:09:22,760 --> 00:09:25,320
+00:08:57,819 --> 00:08:59,882
 The new records showed eighty-six.
 
 184
-00:09:25,360 --> 00:09:28,840
+00:08:59,925 --> 00:09:03,328
 The Justice Department looked at
 whether anyone could be prosecuted.
 
 185
-00:09:28,880 --> 00:09:30,850
+00:09:03,368 --> 00:09:05,190
 Its conclusion was stunning.
 
 186
-00:09:30,890 --> 00:09:32,690
+00:09:05,230 --> 00:09:06,701
 Too much time had passed.
 
 187
-00:09:32,730 --> 00:09:35,970
+00:09:06,741 --> 00:09:09,570
 The only act that might
 still be a crime, it said,
 
 188
-00:09:36,010 --> 00:09:38,020
+00:09:09,610 --> 00:09:11,401
 was the destruction of the records.
 
 189
-00:09:38,480 --> 00:09:41,530
+00:09:11,469 --> 00:09:14,748
 No one was ever charged for MKUltra.
 
 190
-00:09:42,480 --> 00:09:46,490
+00:09:14,847 --> 00:09:18,828
 Almost fifty years later, the
 question still hasn't gone away.
 
 191
-00:09:46,768 --> 00:09:49,720
+00:09:18,868 --> 00:09:21,980
 In May 2026, a whistleblower told the U.S.
 
 192
-00:09:49,760 --> 00:09:55,000
+00:09:22,020 --> 00:09:26,888
 Senate that the CIA had taken back
 forty boxes of MKUltra and JFK files
 
 193
-00:09:55,040 --> 00:09:56,890
+00:09:26,928 --> 00:09:28,771
 that were being prepared for release.
 
 194
-00:09:57,040 --> 00:09:58,650
+00:09:28,811 --> 00:09:30,388
 The CIA denies it.
 
 195
-00:09:58,910 --> 00:10:00,200
+00:09:30,428 --> 00:09:31,938
 It has not been proven.
 
 196
-00:10:00,380 --> 00:10:02,750
+00:09:31,978 --> 00:09:34,328
 But it shows how much is still missing.
 
 197
-00:10:02,958 --> 00:10:06,270
+00:09:34,387 --> 00:09:37,579
 We know MKUltra drugged
 people without their consent.
 
 198
-00:10:06,310 --> 00:10:08,270
+00:09:37,619 --> 00:09:39,979
 We know at least one man died.
 
 199
-00:10:08,310 --> 00:10:11,000
+00:09:40,019 --> 00:09:42,527
 We know patients lost
 years of their lives.
 
 200
-00:10:11,183 --> 00:10:14,980
-What we don't know is everything
-that was in the files they burned.
+00:09:42,567 --> 00:09:46,689
+What we don't know is everything that
+was in the files they destroyed.
 
 201
-00:10:15,170 --> 00:10:17,340
+00:09:47,389 --> 00:09:49,931
 And maybe that was the point.

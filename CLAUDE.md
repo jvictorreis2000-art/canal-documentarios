@@ -37,7 +37,7 @@ Pesquisa, roteiro e decisões de conteúdo vêm do Claude do app (chat). Você e
 ### Preparação (rodar no início de cada sessão, se faltar algo)
 ```bash
 which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) || pip install imageio-ffmpeg
-pip install -q requests pillow numpy opencv-python-headless cairocffi soundfile kokoro-onnx
+pip install -q requests pillow numpy scipy opencv-python-headless cairocffi soundfile kokoro-onnx
 fc-list | grep -qi "Libre Baskerville" || ./scripts/instalar_fontes.sh   # crie o script se não existir
 ```
 Fontes (licença OFL, baixar do repositório google/fonts no GitHub): **Libre Baskerville** (títulos e tela preta), **Inter** (legendas e etiquetas), **IBM Plex Mono** (datas e carimbos de documento).

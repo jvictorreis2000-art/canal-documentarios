@@ -51,6 +51,7 @@ def faz(k):
         for a, b, x, s in LG:
             if a-.02 <= t < b and t < T:
                 y = 1330; o = 1.
+                m.ret(q, 540-x.w/2+10, y-x.h*.47, 540+x.w/2-10, y+x.h*.47, m.PRETO, .55)
                 s = cv2.GaussianBlur(cv2.dilate(x.a, np.ones((9, 9), np.uint8)), (0, 0), 5); m.mistura_seg(q, s, 540, y, (0, 0, 0), .9); x.por(q, 540, y, o)
         p.stdin.write(q.tobytes())
         if i % max(1, NQ//8) == NQ//16: prova.append(cv2.resize(q, (360, 640), interpolation=cv2.INTER_AREA))

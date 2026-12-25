@@ -70,7 +70,7 @@ def c02(): return monta(2, [
 CHN = {'CHN'}
 def c04(): return monta(4, [
     (0, lambda r: I(41, z0=1.02, z1=1.14), w),
-    ('In the early', lambda r: mapa([(0, 20, 38, 330), (r('the Soviets'), 25, 42, 290), (r('found ways'), 45, 48, 220)], titulo=('The Cold War, early 1950s', .15),
+    ('In the early', lambda r: mapa([(0, 5, 36, 340), (r('the Soviets'), 8, 42, 300), (r('found ways'), 12, 46, 285)], titulo=('The Cold War, early 1950s', .15),
         acende=[({'USA'}, r('American'), 'United States', -99, 39.5), (URSS, r('Soviets'), 'Soviet Union', 95, 62), (CHN, r('Chinese'), 'China', 103, 35)]), w),
     ('found ways', lambda r: I(10, z0=1.05, z1=1.2)),
     ('Drugs.', lambda r: textos([('Drugs.', 0, -120, G), ('Hypnosis.', r('Hypnosis'), 0, G), ('Something new.', r('Something'), 120, dict(tam=84, cor=AMBAR))], bg=[B(27), B(37)])),
