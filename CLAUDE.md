@@ -251,3 +251,11 @@ Vem das 4 melhorias e da referência do Victor (energia do Ei Nerd, no nosso tom
 - Decisões tomadas sozinho e dúvidas vão para `comunicacao/PENDENCIAS.md` (cena, minuto, o que encontrou, o que decidiu, quanto custa mudar).
 - O Claude do app responde em `comunicacao/RESPOSTAS.md`.
 - O relatório pronto para colar (seção 10) continua.
+
+## 14. Regras do YouTube (conferidas em 25/12/2026)
+
+- **Selo "conteúdo alterado ou sintético":** marcar SIM sempre que houver reconstituição realista do fal.ai. A voz clonada do Victor sozinha não exige o selo.
+- **Originalidade:** cada episódio com enredo, foco e narrativa próprios. Nunca vídeos montados como modelo repetido. Material de arquivo sempre com narração e enredo nossos.
+- **Tema pesado:** título, miniatura, descrição e tags sem imagem chocante, sangue ou corpo. Tratar só de forma documental.
+- **Content ID:** guardar em `licencas.csv` a fonte e a licença de todo trecho de arquivo, para contestar reivindicação indevida ("Domínio público").
+- **Depois de publicar:** conferir em Conteúdo > Restrições se houve reivindicação e avisar o Victor no relatório. O Claude Code não acessa o YouTube Studio: pedir ao Victor que olhe e conte o que aparece, e então preparar a contestação com os dados de `licencas.csv`.
