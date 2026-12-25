@@ -85,3 +85,40 @@ O Victor assistiu e gostou muito. Pediu 4 melhorias. Aplique no EP001 e copie pa
 
 ### Depois
 Monte de novo o vídeo longo e os 4 Shorts com tudo isso e escreva o relatório nº 6, dizendo o que mudou em cada um dos 4 pontos e os gastos.
+
+## 24/12/2026 — Referência do Victor (vídeo do canal Ei Nerd, Peter Jordan) — AJUSTA a mensagem anterior das 4 melhorias
+
+O Victor mandou como referência o vídeo https://youtu.be/qtMs9qge7Hg (Ei Nerd: as experiências reais por trás de Stranger Things, ~10 min). Analisei com um modelo de vídeo. O que ele quer é ESTA energia, adaptada ao nosso tom sério (sem humor sobre vítimas, sem clipes de filmes ou séries, sem apresentador na tela).
+
+Os números abaixo SUBSTITUEM os da mensagem anterior onde forem diferentes.
+
+### Narração
+- Ritmo mais rápido: mire **150 a 165 palavras por minuto** no geral (antes estava ~140). Só as 3 ou 4 frases mais fortes do episódio ficam lentas.
+- Pausas curtas: entre frases, **0,1 a 0,3 s**. Pausas longas (0,8 a 1,5 s) só nos 3 ou 4 momentos-chave (a ordem de destruir, a morte de Olson, "No one was ever charged", o final). Ignore os `[pausa X]` maiores do roteiro fora desses momentos.
+- Tom de conversa, direto com quem assiste, com energia e curiosidade. Suspense nas perguntas; peso nas vítimas; ironia seca só sobre a CIA.
+- Corte respirações e hesitações longas da gravação.
+
+### Trilha
+- Música do começo ao fim, sem buracos.
+- Sob a voz: **cerca de -20 dB** em relação à narração; nas explicações cheias de dados, mais 3 a 4 dB abaixo; sobe nas transições e vinheta; some por 1 s logo antes das revelações fortes e volta.
+- Estilo: suspense com sintetizador e pads sombrios (clima anos 70/80 combina com Guerra Fria), arpejos graves, sem melodia chamativa. Os 4 temas da mensagem anterior continuam valendo, nesse estilo.
+
+### Efeitos sonoros
+- Um acento sonoro a cada **5 a 8 s**, sempre junto com uma mudança na tela: whoosh nas transições, impacto grave nas revelações, clique leve quando surge texto ou carimbo.
+- Som limpo: zero chiado, zero ruído de fundo constante.
+
+### Edição
+- Nenhuma imagem parada mais de **3 s**: se o plano for mais longo, aplique um zoom de ~10% ou troque de imagem.
+- Fotos e documentos de arquivo: planos de **1,5 a 3 s**, com Ken Burns.
+- Cortes secos no ritmo das frases e nas palavras de ênfase.
+- Transições rápidas (whoosh, wipe) entre blocos; vinheta curta (3 a 5 s) logo depois do gancho, até o segundo 20.
+- Cor: tom frio (verde-azulado) nos trechos de suspense; grão, linhas de VHS e vinheta só em imagens de arquivo e reconstituições.
+
+### Texto na tela
+- Citações de documentos: fundo escurecido 60 a 70%, texto branco centralizado, no máximo 3 ou 4 linhas, com drone grave baixinho.
+- Nomes de pessoas com etiqueta simples no canto inferior quando aparecem pela primeira vez.
+
+### Gancho
+- Pergunta direta nos primeiros 5 s; aumentar o que está em jogo até o segundo 12; vinheta até o segundo 20. A Cena 01 já faz isso: só aperte o ritmo.
+
+Aplique tudo isso junto com as 4 melhorias na mesma rodada (regravação única). Inclua estas regras na seção 12 do CLAUDE.md.
