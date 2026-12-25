@@ -69,6 +69,7 @@ def desenha_icone(q, nome, cx, cy, tam, t, ti, fim=None):
 def icone(plano, nome, ti=.2, x=None, y=None, tam=150, fim=None):
     """ícone com 'pop' por cima de um plano. x, y em fração da tela; padrão: canto superior direito."""
     assert nome in ICONES, nome
+    if m.V and getattr(plano, 'classe', None) == 'doc': return plano      # na vertical o documento ocupa a tela toda: ícone cobriria o texto
     def p(t, d):
         X = x if x is not None else (.915 if not m.V else .86); Y = y if y is not None else (.15 if not m.V else .13)
         return desenha_icone(plano(t, d), nome, X*m.W, Y*m.H, tam, t, ti, fim)

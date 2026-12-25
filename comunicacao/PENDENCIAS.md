@@ -41,3 +41,17 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 | Etiquetas de nome | Podiam parecer identificar uma pessoa gerada | Só aparecem sobre objetos e lugares, nunca sobre figura humana | - |
 | Tela preta (9:51) | As frases ficam paradas 5 s, acima dos 3 s da regra | Mantive o padrão da tela preta | Minutos |
 | Trilha | A primeira leva era de piano e cordas | Refiz os 4 temas em sintetizador (US$ 0,40). A leva antiga está em `assets/trilha/reserva_piano/` | - |
+
+
+## 25/12/2026: EP001, versão 3 (material real primeiro + padrão visual v2)
+
+| Onde | O que encontrei | O que decidi | Custo de mudar |
+| --- | --- | --- | --- |
+| Vinheta | Com a pergunta nova, a Cena 01 termina aos 23,7 s. O limite pedido era 23 s | Mantive. Cortar mais deixaria a Cena 01 atropelada | Minutos |
+| Conta dos 50% | Documento, foto e filme em tela cheia somam 52,1%. Texto ou carta sobre fundo real (9,5%) eu não contei | Contagem separada no relatório | - |
+| Imagem de época | Os filmes livres não mostram as pessoas nem os lugares do caso | Legenda de origem em cada trecho e aviso na descrição. Nome de pessoa nunca aparece sobre rosto de outra | - |
+| Gottlieb, Olson, Cameron | Não achei foto com licença livre confirmada a tempo (o Commons limitou nosso acesso) | Silhueta na ficha | Minutos, se aparecer foto livre |
+| Dulles | A CIA publica a carteira funcional dele, com foto | Usei na ficha dele, com crédito | - |
+| Sede da CIA | A foto livre é bem mais recente que 1973 | Legenda só com o lugar e a origem | Minutos |
+| Filmes recusados | "Mission Mind Control" (ABC), "Nation's Capital" (March of Time) e cinejornais Universal aparecem no archive.org, mas têm dono ou dúvida | Não usei | - |
+| Shorts | Na vertical, o ícone cobriria o texto do documento | Sem ícone sobre documento nos Shorts | Minutos |

@@ -21,7 +21,7 @@ FT = dict(v='U.S. Army film, 1959', m='Archive film “Mental Hospital”, Oklah
     f='San Francisco, archive film, 1956', t='New York, archive film, 1950s', b='U.S. nuclear test film, c. 1952', k='Archive film, 1952', d='U.S. Civil Defense film, 1951', p='U.S. Army press conference on its LSD tests, 1975', g='U.S. Army laboratory, 1959', i='Inauguration in Washington, January 1953')
 FF = dict(ny_times_square_1953='New York, 1953 · Library of Congress', ny_broadway_1953='New York, 1953 · Library of Congress', ny_empire_1953='New York, 1953 · Library of Congress', ny_rio_1953='New York, 1953 · Library of Congress', statler_1976='The same hotel in 1976 · Library of Congress',
     atlanta_vista_1910='Atlanta federal prison, 1910 · Library of Congress', atlanta_entrada_1910='Atlanta federal prison, c. 1910 · Library of Congress', atlanta_celas_1910='Atlanta federal prison, c. 1910 · Library of Congress', ford_1975='President Ford, 1975 · Library of Congress', ford_salao_1975='President Ford, 1975 · Library of Congress',
-    mcgill_1890='McGill University, Montreal, c. 1890 · Library of Congress', cia_langley_1973='CIA headquarters · National Archives', cia_sede='CIA headquarters today · CIA.gov', dulles_carteira='Allen Dulles’s CIA identification card · CIA.gov', detrick_470='Fort Detrick, Maryland', turner_1977='Stansfield Turner, 1977 · public domain')
+    mcgill_1890='McGill University, Montreal, c. 1890 · Library of Congress', cia_langley_1973='CIA headquarters · National Archives', cia_aerea='CIA headquarters, Virginia · Library of Congress', cia_sede='CIA headquarters today · CIA.gov', dulles_carteira='Allen Dulles’s CIA identification card · CIA.gov', detrick_470='Fort Detrick, Maryland', turner_1977='Stansfield Turner, 1977 · public domain')
 def A(n, **k): return arquivo(f'fontes/arquivo/{n}.mp4', FT[n[0]], **k)
 def Ab(n, **k): return A(n, fundo_de=True, **k)
 def F(n, **k): return foto_real(f'fontes/arquivo/{n}.jpg', FF[n], **{**dict(z0=1.02, z1=1.14), **k})
@@ -76,7 +76,7 @@ def mural_caso(cam, quando=None, fios=None):
     return mural(I_, fios or [(0, 1, .2, .5), (0, 2, .5, .5), (0, 3, .8, .5), (1, 4, 1.1, .5), (2, 5, 1.4, .5), (3, 5, 1.7, .4)], cam)
 def c01(): return monta(1, [
     (0, lambda r: icone(Ar(1, z0=1.02, z1=1.1), 'voce', .25, fim=1.9)),
-    ('erase', lambda r: glitch(A('o_arquivo', z0=1.1, z1=1.2), r('secret', .05))),
+    ('erase', lambda r: glitch(A('l_caixas2', z0=1.05, z1=1.15), r('secret', .05))),
     ('and missed', lambda r: A('l_caixas'), som('impacto_leve')),
     ('In January', lambda r: textos([('January 1973', .1, 0, dict(tam=120))], bg=Ab('l_corredor'), som=None), som('impacto')),
     ('inside', [lambda r: A('l_corredor', ini=1.2), lambda r: A('l_fichario', ini=1.)]),
@@ -85,7 +85,7 @@ def c01(): return monta(1, [
     ('They were not copied', lambda r: A('o_maquina')),
     ('They were destroyed', lambda r: tremor(glitch(D('c01_c16_destruicao_jan1973', [(173,2072,1456,2116),(133,2116,1460,2160),(133,2158,600,2200)], 'U.S. Senate report, reprinted in the 1977 hearing', t_zoom=.25, dur_zoom=.4), r('destroyed', .05)), r('destroyed', .1), 9), som('impacto', 'rasgo')),
     ('The order', lambda r: A('v_governo')),
-    ('director of', lambda r: F('cia_sede', z0=1.02, z1=1.15)),
+    ('director of', lambda r: F('cia_aerea', z0=1.02, z1=1.15)),
     ('And the man', lambda r: D('c01_c16_cia_30jan1973', [(713,1031,1302,1075)], 'CIA internal memo on the destroyed files', t_zoom=.8, t_luz=r('let this', -.1), ocup=.5))])
 def c02(): return monta(2, [
     (0, lambda r: A('l_fichario', ini=.2)),
@@ -205,9 +205,9 @@ def carta_carimbo(itens, car, ti, y=.62, tam=84, bg=None):
 def c08(): return monta(8, [
     (0, lambda r: textos([('Official cause:', .1, -110, P), ('suicide', r('he had jumped'), 20, dict(tam=130))], bg=Fb('ny_empire_1953')), x_),
     ('No one mentioned LSD', lambda r: A('v_frasco2', vel=.8), x_),
-    ('No one mentioned the', lambda r: A('b_aviso', vel=.9)),
+    ('No one mentioned the', lambda r: A('b_aviso', vel=.9) if not m.V else A('t_noite2', vel=.8)),
     ('His widow', lambda r: A('m_formulario', vel=.8)),
-    ('The real', lambda r: bate_carimbo(textos([('The real circumstances', .1, -80, dict(tam=70))], bg=Ab('o_ficha')), 'CLASSIFIED', r('classified'))),
+    ('The real', lambda r: bate_carimbo(datilo([('The real', -1, -120, dict(tam=66)), ('circumstances', -1, -30, dict(tam=66)), (' ', -1, 80, dict(tam=60))], folha=True), 'CLASSIFIED', r('classified'), y=.575)),
     ('For twenty-two', lambda r: A('l_sala', ini=1.5, vel=.8), x_),
     ('Then, in', lambda r: linha_tempo([(1953.9, 'November 1953', 'Frank Olson dies', -2, 1), (1975.45, 'June 1975', 'Presidential commission report on the CIA', r('June'), -1)], [(0, 1970, 240), (r('June', .3), 1975.2, 210), (10, 1975.5, 230)]), w),
     ('investigating', [lambda r: A('p_silhueta')]),
