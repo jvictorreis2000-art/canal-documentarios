@@ -137,8 +137,8 @@ def c05(): return monta(5, [
     ('a CIA chemist', lambda r: ficha('Sidney Gottlieb', [('ROLE', 'CIA chemist'), ('PROGRAM', 'Ran MKUltra'), ('AFTER', 'Never charged. Died in 1999.')], tem('gottlieb'), (.5, .4, 1.), 0, [.25, .8, 1.5], credito='U.S. government photo · public domain' if tem('gottlieb') else None)),
     ('MKUltra was not', lambda r: A('o_salao2'), w),
     ('It was an', lambda r: rede()),
-    ('a way to', [lambda r: A('o_salao', ini=1), lambda r: A('o_datilo')]),
-    ('Under it', lambda r: icone(A('o_livro', ini=.4), 'acordo', .25)),
+    ('a way to', [lambda r: A('o_salao', ini=1), lambda r: A('l_fichario')]),
+    ('Under it', lambda r: icone(A('l_escreve', ini=.3), 'acordo', .25)),
     ('a hundred', lambda r: contador(0, 149, 'subprojects', .05, r('subprojects', -.2), ap=0, bg=Ab('o_salao2')), w),
     ('Universities', lambda r: fluxo([[('CIA', -2)], [('MKUltra', -1.6, 1)], [('149 subprojects', -1.2)], [('Universities', 0), ('Hospitals', r('Hospitals')), ('Prisons', r('Prisons'))]])),
     ('Many of', lambda r: A('l_leitura', ini=2)),
@@ -167,8 +167,8 @@ def c07(): return monta(7, [
     ('At dinner', lambda r: I(18, z0=1.04, z1=1.18), x_),
     ('He told', lambda r: textos([('“I’ve made a terrible mistake.”', r("I've", -.05), 0, dict(tam=84))], bg=B(40)), x_),
     ('A few days', lambda r: A('o_porta', vel=.8)),
-    ('and asked', lambda r: A('m_mesa', vel=.8, foco=(.5, .45))),
-    ('or whether', lambda r: A('o_papeis', vel=.7)),
+    ('and asked', lambda r: A('v_oficial', vel=.8)),
+    ('or whether', lambda r: A('v_relogio', vel=.8)),
     ('Then he came', lambda r: A('m_carro', vel=.8), x_),
     ('They said', lambda r: A('v_estrada', vel=.7), x_),
     ("The CIA's solution", lambda r: mapa([(0, -77.8, 39.6, 9), (1.2, -77.2, 39.8, 8), (4.2, -75.0, 40.4, 6.0)], [(*DETR, 'Frederick, Maryland', .2, 0, 58), (*NY, 'New York', r('New York'), 40, -58)], rota=(DETR, NY, .6, 1.6), estados=True), w),
@@ -238,7 +238,7 @@ def c09(): return monta(9, [
     ('Prosecutors', lambda r: causa(.1, r('from suicide', .2), r('unknown', -.05)), x_),
     ('In 2012', lambda r: textos([('2012', .05, -80, dict(tam=48, cor=AMBAR, fnt='monob')), ('his sons sue the government', r('sued', -.2), 30, dict(tam=66))], bg=Ab('v_predio')), x_),
     ('A federal', lambda r: textos([('2013', .3, -85, dict(tam=48, cor=AMBAR, fnt='monob')), ('lawsuit dismissed', r('dismissed'), 40, dict(tam=84))], bg=I(31, fundo_de=True, z0=1.5, z1=1.6, foco=(.65, .7)))),
-    ('in part', lambda r: A('o_livro2', ini=.6, vel=.8)),
+    ('in part', lambda r: A('l_papeis', vel=.8)),
     ('the family had', lambda r: D('c08_lei_187500', [(893,1257,2083,1299),(353,1306,1993,1350)], 'Act of Congress for the Olson family, 1976', pagina=(60,60,2330,2000), t_zoom=.1, dur_zoom=.4, ocup=.72)),
     ('What happened', lambda r: Vd(7, vel=.7), x_),
     ('has never', lambda r: F('ny_broadway_1953', z0=1.05, z1=1.18, escuro=.2), x_)])
@@ -248,12 +248,12 @@ def c10(): return monta(10, [
     ('To run', lambda r: A('e_rua')),
     ('the agency turned', lambda r: A('e_motel')),
     ('George Hunter', lambda r: nome(A('v_carro', vel=.9), 'George Hunter White', 'Federal Bureau of Narcotics', .02)),
-    ('Starting in', lambda r: A('e_vigia')),
+    ('Starting in', lambda r: A('e_fios')),
     ('White set', lambda r: A('e_microfone', ini=2.6)),
     ('First in', lambda r: mapa([(0, -92, 39.5, 50), (r('New York', .3), -76, 40.3, 26), (r('Then,', .1), -76, 40.3, 25), (r('San Francisco', .1), -119, 38, 26)], [(*NY, 'New York, 1953', r('New York'), 0, -60), (*SF, 'San Francisco, 1955', r('San Francisco'), 60, -60)], estados=True, titulo=('CIA safehouses', .05)), w),
     ('People were', lambda r: A('s_calcada')),
     ('given drugs', lambda r: A('v_gota', ini=1, vel=.9)),
-    ('and watched', lambda r: A('e_escuta', ini=1)),
+    ('and watched', lambda r: A('e_quadro', ini=.5)),
     ('Sometimes', lambda r: Vd(32), som('impacto_leve'))])
 def c11(): return monta(11, [
     (0, lambda r: A('f_golden', vel=.9), w),
@@ -269,10 +269,10 @@ def c12(): return monta(12, [
     (0, lambda r: A('v_pelotao', ini=.5), w),
     ('they were often', lambda r: textos([('Volunteers', 0, -70, dict(tam=110)), ('with little power to say no', r('with little'), 60, dict(tam=50, cor=PAPEL))], bg=Fb('atlanta_celas_1910'))),
     ('In one program', lambda r: D('c12_kennedy_heroina_86inst', [(1349,219,1467,251),(162,261,1467,305),(161,306,609,348)], 'Senator Edward Kennedy — '+FONTE_AUD, t_zoom=.5, ocup=.62)),
-    ('for taking', lambda r: A('v_prep')),
+    ('for taking', lambda r: A('v_pipeta', ini=1)),
     ('Federal prisoners', lambda r: F('atlanta_entrada_1910', z0=1.05, z1=1.2, foco=(.5, .5)), x_),
     ('In 1956', lambda r: A('l_escreve')),
-    ('to study', lambda r: A('v_lab')),
+    ('to study', lambda r: A('v_frasco')),
     ('on inmates', lambda r: mapa([(0, -86, 35, 34), (1.6, -84.4, 33.6, 11)], [(*ATL, 'Federal prison, Atlanta', 1.0, 0, -60)], estados=True, titulo=('1956', .1)), w),
     ('A prison is', lambda r: F('atlanta_celas_1910', z0=1.02, z1=1.2, foco=(.5, .55)), x_),
     ('And in Canada', lambda r: A('m_jardim', vel=.9), x_),
@@ -283,13 +283,13 @@ def c13(): return monta(13, [
     ('stood the', lambda r: I(13, z0=1.02, z1=1.14), x_),
     ('the psychiatric', lambda r: F('mcgill_1890') if tem('mcgill_1890') else A('m_enfermeiras', ini=1.5, vel=.8), x_),
     ('Its director', lambda r: ficha('Dr. Ewen Cameron', [('ROLE', 'Director, Allan Memorial Institute'), ('YEARS', '1948–1964'), ('MONEY', 'Partly CIA, Subproject 68')], tem('cameron'), (.5, .38, 1.), 0, [.7, 1.4, 2.2], credito='Photo c. 1967 · public domain' if tem('cameron') else None)),
-    ('respected psychiatrists', lambda r: A('m_junta3', ini=1, vel=.8)),
+    ('respected psychiatrists', lambda r: A('m_fachada', vel=.8)),
     ('Patients came', [lambda r: A('m_estrada', ini=1.4, vel=.8), lambda r: A('m_formulario', ini=.8, vel=.8)], x_),
     ('Some of', lambda r: I(40, z0=1.2, z1=1.4, foco=(.6, .5), escuro=.15), x_),
     ('to remember', lambda r: I(14, z0=1.7, z1=1.5, foco=(.65, .55), escuro=.3), x_)])
 def some(r):
     L = [('Their own language.', r('own language'), 1.9), ('Their husbands and wives.', r('Their husbands'), 1.7), ('Their jobs.', r('Their jobs'), 1.5)]
-    return textos([(a, b, -120+120*i, dict(tam=76), dict(fim=b+c)) for i, (a, b, c) in enumerate(L)], bg=[Ab('m_livros'), B(40)])
+    return textos([(a, b, -120+120*i, dict(tam=76), dict(fim=b+c)) for i, (a, b, c) in enumerate(L)], bg=[Ab('l_livros'), B(40)])
 def c14():
     yy = .5; g_ = dict(tam=84)
     return monta(14, [
@@ -311,13 +311,13 @@ def c14():
     ('was the wife', lambda r: I(24, z0=1.02, z1=1.14), x_),
     ('She went', lambda r: A('m_enfermeiras', ini=.5, vel=.7), x_),
     ('Her granddaughter', lambda r: I(24, z0=1.3, z1=1.18, foco=(.55, .5)), x_),
-    ('A woman who', lambda r: A('m_livros', ini=.4, vel=.8), x_),
-    ('could no longer', lambda r: A('m_livros', ini=3.2, vel=.6, z0=1.25, z1=1.4, foco=(.45, .5)), x_)])
+    ('A woman who', lambda r: A('l_livros', vel=.7), x_),
+    ('could no longer', lambda r: A('l_estantes', vel=.7), x_)])
 def c15(): return monta(15, [
     (0, lambda r: A('l_fichas', vel=.9), x_),
     ('through MKUltra', lambda r: fluxo([[('CIA', -1)], [('MKUltra', -.6, 1)], [('Subproject 68', r('Subproject'))], [('Dr. Cameron, Montreal', r('Subproject', .75))]])),
     ('In 1988', lambda r: A('v_predio', ini=.5)),
-    ('the CIA paid', lambda r: contador(0, 750000, 'to nine former patients', .1, r('dollars')-.3, pref='$', bg=Ab('o_livro2'))),
+    ('the CIA paid', lambda r: contador(0, 750000, 'to nine former patients', .1, r('dollars')-.3, pref='$', bg=Ab('l_papeis'))),
     ('It never', lambda r: textos([('No admission of wrongdoing.', .02, 0, dict(tam=84))], bg=Ab('v_governo'))),
     ('In 1992', lambda r: linha_tempo([(1988.6, '1988', 'CIA pays $750,000 to nine former patients', -2, -1), (1992.8, '1992', 'Canada compensates 77 survivors', r('compensated', -.2), 1), (2025.5, '2025', 'Class action authorized in Quebec', r('2025', .4), -1)],
         [(0, 1989.4, 240), (.6, 1992, 240), (r('And in', -.1), 1992.4, 235), (r('2025', .3), 2024.8, 200), (12, 2025.2, 225)]), x_),
@@ -327,7 +327,7 @@ MARC = lambda *t: [(1963.55, '1963', 'Inspector General report', t[0], -1), (196
 def c16(): return monta(16, [
     (0, lambda r: vazamento(linha_tempo(MARC(.8, 99, 99), [(0, 1955, 200), (.8, 1963.2, 260), (6, 1963.6, 320)]), sem=5)),
     ('inspector', lambda r: Ar(5, z0=1.05, z1=1.2)),
-    ('report led', [lambda r: A('o_fichario'), lambda r: A('o_executivo', ini=0)]),
+    ('report led', [lambda r: A('o_fichario'), lambda r: A('l_fichas', ini=3)]),
     ('The report also', lambda r: icone(A('o_dedo', vel=.75), 'atencao', .3)),
     ("The program's", lambda r: D('c16_present_practice', [(746,258,1451,288),(139,285,942,321)], 'CIA Inspector General, 1963 — quoted in the 1977 Senate hearing', t_zoom=.6, t_luz=r('was to keep'), ocup=.66)),
     ('By 1964', lambda r: A('v_maquina')),
@@ -339,11 +339,11 @@ def c16(): return monta(16, [
 def c17(): return monta(17, [
     (0, lambda r: A('l_sala', ini=2), w),
     ('missed', lambda r: A('l_caixas2', vel=.8), som('impacto_leve')),
-    ('Payments', lambda r: A('o_livro', ini=.5)),
+    ('Payments', lambda r: A('o_dedo')),
     ('were kept', lambda r: icone(D('c16_present_practice', [(137,927,1452,957),(134,960,637,989)], FONTE_AUD, t_zoom=.4, ocup=.70), 'aponta_esq', .9, .93, .5, 120)),
     ('No one searched', lambda r: A('l_corredor', ini=4)),
     ('In March', lambda r: textos([('March 1977', .05, 0, dict(tam=128))], bg=Ab('v_capitolio')), w),
-    ('responding', lambda r: A('o_datilo', ini=1.2)),
+    ('responding', lambda r: A('l_escreve', ini=1.2)),
     ('from a researcher', lambda r: nome(A('o_maquina', ini=.3, z0=1.2, z1=1.3), 'John Marks', 'Researcher · Freedom of Information request', r('John'))),
     ('the CIA found', lambda r: Ar(4, vel=.8), w_('impacto')),
     ('of financial', lambda r: icone(D('c17_turner_seven_boxes', [(364,1568,556,1597)], 'CIA Director Stansfield Turner, 1977', t_zoom=.2, dur_zoom=.4, ocup=.26), 'confirmado', .75)),
