@@ -58,4 +58,4 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 
 **Decisões do Victor (25/12/2026), depois de assistir à versão 3 e aos 4 Shorts:** aprovou o vídeo e os Shorts, a voz (não regravar) e a vinheta aos 23,7 s. Falta só reconferir o processo de Montreal antes de publicar.
 
-**Publicação do EP001 (25/12/2026):** Montreal conferido pelo Victor, frase final mantida. Textos em `episodios/ep001/saida/publicacao.txt`. O pedido dizia "sábado 27/12", mas 27/12/2026 é domingo: o Victor precisa confirmar o dia. A descrição do vídeo longo tinha 5.667 caracteres (limite do YouTube: 5.000): parte das fontes foi para `comentario_fixado.txt`.
+**Publicação do EP001 (25/12/2026):** Montreal conferido pelo Victor, frase final mantida. Textos em `episodios/ep001/saida/publicacao.txt`. O pedido dizia "sábado 27/12", mas 27/12/2026 é domingo. O Victor confirmou: domingo 27/12, 16h; Shorts de 28 a 31/12, 13h. Título do Short 3 trocado a pedido dele. A descrição do vídeo longo tinha 5.667 caracteres (limite do YouTube: 5.000): parte das fontes foi para `comentario_fixado.txt`.
