@@ -33,7 +33,7 @@ for gid, url in links.items():
         if w["text"].startswith("["): tag = True
         if not tag and norm(w["text"]): ws.append(w)
         if w["text"].endswith("]"): tag = False
-    tk = cena_tokens(n)
+    tk = cena_tokens(n[:2])
     a, b = [norm(t[0]) for t in tk], [norm(w["text"]) for w in ws]
     if a != b:
         print("CENA", n, "DIFERE:", [(o, a[i:j], b[k:l]) for o,i,j,k,l in difflib.SequenceMatcher(None,a,b,False).get_opcodes() if o!="equal"]); continue

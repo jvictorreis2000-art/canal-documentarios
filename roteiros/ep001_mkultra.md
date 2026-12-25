@@ -49,7 +49,7 @@ Regra geral de movimento: nada fica parado mais de 4 segundos. Fotos e documento
   Four years later, the agency found boxes that had survived. Not research files. Receipts. Invoices. Payment records, stored in the wrong place. [pausa 0.8]
   And those boxes told a story the CIA had spent twenty years hiding. [pausa 0.6]
   A story about drugs given to people who never agreed to take them. About a scientist who fell from a hotel window. About patients who went into a hospital for help, and came out without their memories. [pausa 1.0]
-  This is the story of MKUltra. [pausa 0.5] And of the paper trail that refused to burn.
+  This is the story of MKUltra. [pausa 0.5] And of the paper trail that refused to disappear.
 - **SOM**: trilha entra no "This is the story".
 
 ### CENA 03 — Vinheta do canal
@@ -273,7 +273,7 @@ Regra geral de movimento: nada fica parado mais de 4 segundos. Fotos e documento
   In May 2026, a whistleblower told the U.S. Senate that the CIA had taken back forty boxes of MKUltra and JFK files that were being prepared for release. The CIA denies it. [pausa 0.6]
   It has not been proven. [pausa 0.5] But it shows how much is still missing. [pausa 0.6]
   We know MKUltra drugged people without their consent. We know at least one man died. We know patients lost years of their lives. [pausa 0.6]
-  What we don't know is everything that was in the files they burned. [pausa 0.8]
+  What we don't know is everything that was in the files they destroyed. [pausa 0.8]
   And maybe that was the point. [pausa 2.0]
 - **SOM**: trilha termina no "point". Corte seco para preto.
 
@@ -301,7 +301,6 @@ Regra geral de movimento: nada fica parado mais de 4 segundos. Fotos e documento
 **Título (escolher um):**
 - The CIA Tried to Destroy These Files. They Missed Some.
 - MKUltra: What the Surviving Files Reveal
-- They Burned the MKUltra Files. Here's What Survived.
 
 **Miniatura:** papel de documento antigo com carimbo "DESTROY" parcialmente queimado, fundo escuro, no máximo 3 palavras grandes: "THEY MISSED SOME". Sem rostos distorcidos, sem sangue.
 
