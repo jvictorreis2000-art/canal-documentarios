@@ -55,3 +55,5 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 | Sede da CIA | A foto livre é bem mais recente que 1973 | Legenda só com o lugar e a origem | Minutos |
 | Filmes recusados | "Mission Mind Control" (ABC), "Nation's Capital" (March of Time) e cinejornais Universal aparecem no archive.org, mas têm dono ou dúvida | Não usei | - |
 | Shorts | Na vertical, o ícone cobriria o texto do documento | Sem ícone sobre documento nos Shorts | Minutos |
+
+**Decisões do Victor (25/12/2026), depois de assistir à versão 3 e aos 4 Shorts:** aprovou o vídeo e os Shorts, a voz (não regravar) e a vinheta aos 23,7 s. Falta só reconferir o processo de Montreal antes de publicar.
