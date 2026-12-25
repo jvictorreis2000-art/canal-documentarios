@@ -10,7 +10,7 @@ Pesquisa, roteiro e decisões de conteúdo vêm do Claude do app (chat). Você e
 
 - **Formato:** documentários investigativos sobre casos reais, tom sombrio e sério, foco em fatos. Cada episódio é um inquérito: gancho → pistas → conclusão → tela preta final com o destino das pessoas.
 - **Idioma do vídeo:** inglês (público dos EUA, monetização em dólar).
-- **Plataforma:** só YouTube. Cada episódio = 1 vídeo longo (11 a 19 min) + 3 a 4 Shorts.
+- **Plataforma:** só YouTube. Cada episódio = 1 vídeo longo (10 a 19 min) + 3 a 4 Shorts.
 - **Nome do canal:** **Has Anyone Told You This?** Nos scripts, guardar o nome numa variável `CHANNEL_NAME`. Handle: **@HasAnyoneToldYouThis**, liberado para tela final, descrição e Shorts (RESPOSTAS.md, 24/12/2026).
 - **Idioma com o Victor:** português do Brasil, frases curtas, sem jargão técnico.
 
@@ -193,7 +193,7 @@ Vem das 4 melhorias e da referência do Victor (energia do Ei Nerd, no nosso tom
 - Tom de conversa, com energia e curiosidade. Tags por trecho (`[tense] [somber] [curious] [dry] [quietly] [urgent]`), estabilidade mais baixa. Suspense nas perguntas, peso nas vítimas, ironia seca só sobre a CIA e nunca sobre vítimas.
 - Guardar créditos para o episódio seguinte (o Claude do app diz quanto).
 
-**Gancho:** pergunta ou fato direto nos primeiros 5 s, o que está em jogo até 12 s, vinheta (3 a 5 s) até o segundo 20.
+**Gancho:** pergunta ou fato direto nos primeiros 5 s, o que está em jogo até 12 s, vinheta (3 a 5 s) até o segundo 20 (com pergunta de abertura, até o 24).
 
 **Trilha**
 - Original, do começo ao fim, sem buracos: sintetizador e pads sombrios, clima anos 70/80, arpejos graves, sem melodia chamativa. Temas em `assets/trilha/`: `t1_tensao`, `t2_investigacao`, `t3_luto`, `t4_final`. Reaproveitar.
@@ -212,6 +212,37 @@ Vem das 4 melhorias e da referência do Victor (energia do Ei Nerd, no nosso tom
 - Entra com movimento curto (deslize ou máscara), não só fade.
 - Citação: fundo escurecido 60 a 70%, texto branco centralizado, no máximo 3 ou 4 linhas.
 - Pessoa: etiqueta com nome no canto inferior na primeira aparição. Nunca sobre uma figura humana gerada, para não parecer que é ela.
+
+### Padrão visual v2 (25/12/2026, pedido do Victor)
+
+**1. Material real primeiro, com destaque para vídeo**
+- Pelo menos metade do tempo do episódio é material REAL em tela cheia: trechos de filme de época, fotos e documentos. Trechos de vídeo de 2 a 4 s, com o mesmo tratamento de cor e grão. Reconstituição só onde não existe material real.
+- Onde procurar: archive.org (Prelinger e filmes do governo dos EUA), Arquivo Nacional dos EUA (NARA), Biblioteca do Congresso ("No known restrictions"), Wikimedia Commons, CIA.gov. Só entra o que a página declara como domínio público ou licença livre. Registrar tudo em `fontes/licencas.csv`.
+- Proibido: noticiário de TV, cinejornal com dono, filmes, séries, documentários de terceiros, fotos de agência, pintura ou obra marcada como "not a work of the US Government".
+- Todo trecho real leva a origem na tela (canto inferior direito: filme, ano). Imagem de outro lugar ou ano nunca finge ser do caso. Nunca pôr nome de pessoa do caso sobre o rosto de outra pessoa, nem mostrar rosto identificável de desconhecido enquanto a voz fala de culpado ou de vítima.
+- Todo relatório informa a porcentagem de vídeo real, foto, documento e reconstituição e a fonte de cada trecho: `python3 scripts/porcentagem.py -l`. Cortes: `scripts/cortar_arquivo.py`.
+
+**2. Animação**
+- Foto real: só paralaxe, zoom e luz. NUNCA usar IA para uma pessoa real mexer o rosto, falar ou fazer algo que não fez.
+- Imagem do fal.ai pode virar vídeo, sempre com DRAMATIZATION.
+- Documento: o papel entra girando de leve, zoom rápido, destaque âmbar varrendo. Tarjas de censura que deslizam só em cartela nossa (`graficos.tarjas`).
+
+**3. Quadros prontos em `scripts/graficos.py`** (fundo escuro, papel envelhecido, Libre Baskerville + IBM Plex Mono, âmbar)
+- `mural` (fotos e papéis com linhas vermelhas que se desenham), `tres_cartoes` (PROVEN x ALLEGED x UNKNOWN), `fluxo` (organograma), `ficha` (pessoa: foto licenciada ou silhueta), `barras` (dinheiro), `pessoas` (quantidade de gente), `datilo` (máquina de escrever), `tarjas`, `seta`. Mapas, linhas do tempo e contadores ficam em `motor.py`.
+
+**4. Ícones** (`assets/icones/`, Noto Emoji; `graficos.icone`)
+- ✅ provado · ❌ falso · ⚠️ alegado · ❓ sem resposta · ➕ a favor · ➖ contra · 🔍 pista · 📄 documento · 💰 dinheiro · ⏳ tempo.
+- 👍 aprovado ou funcionou · 👎 negado ou falhou · 👌 confirmado no documento · 👉👈 apontam um item · 👆👇 item acima ou abaixo · ☝️ detalhe importante antes de revelação · 🫵 fala com quem assiste (gancho) · 🤝 acordo, contrato ou dinheiro · 🙏 desculpas ou apelo.
+- Entram com pop curto e clique leve. No máximo 1 ou 2 na tela. Entre um ícone de mão e o próximo, pelo menos 10 s.
+- Nunca em cena de vítima. Nunca 👍 ou 👌 para algo cruel: na aprovação, o 👍 só aparece junto do nome "Dulles" ou do carimbo.
+- Posição: perto do item ou no canto superior direito, sem cobrir texto de documento.
+
+**5. "The Archivist"** (`assets/personagem/`)
+- Personagem do canal: 4 a 6 aparições por episódio, só em momentos-chave (gancho, viradas de ato, descoberta dos papéis, final). Sem fala, sem rosto visível, sempre com DRAMATIZATION. Usar sempre as mesmas referências (`arquivista_ficha.png`).
+
+**6. Efeitos, com moderação**
+- Um efeito marcante a cada 15 a 25 s. Carimbo com tremor curto e impacto grave, só sobre cartela, nunca sobre documento verdadeiro. Glitch de 0,2 s em "secret", "destroyed", "classified". Vazamento de luz ou película queimada entre atos. Tremor de câmera só em impacto forte.
+- Cenas de vítimas: só cortes suaves, sem ícone e sem efeito.
 
 **Como o código funciona:** em `cenas_epNNN.py` cada plano começa numa frase da narração. Se a voz for regravada, os cortes, textos e efeitos acompanham sozinhos.
 

@@ -4,7 +4,7 @@ import json, os, shutil, subprocess, numpy as np, soundfile as sf
 P = os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../episodios/ep001/narracao')+'/'; SR = 44100
 ALVO = 153; MAXT = 1.10
 # pausas longas: cena -> {palavra depois da qual vem a pausa (n-ésima ocorrência): segundos}
-CHAVE = {1: {('destroyed.', 1): .9}, 7: {('room.', 1): .8, ('below.', 1): 1.0, ('short.', 1): .8}, 18: {('records.', 2): 1.1}, 19: {('destroyed.', 1): 1.0}}
+CHAVE = {1: {('secret...', 1): .42, ('boxes?', 1): .42, ('destroyed.', 1): .6}, 7: {('room.', 1): .8, ('below.', 1): 1.0, ('short.', 1): .8}, 18: {('records.', 2): 1.1}, 19: {('destroyed.', 1): 1.0}}
 FRASE = {7: .32, 14: .32, 6: .30, 8: .30}   # vítimas respiram um pouco mais
 os.makedirs(P+'lento', exist_ok=True); tot = [0, 0]
 for n in [1, 2, *range(4, 20)]:
@@ -35,7 +35,7 @@ for n in [1, 2, *range(4, 20)]:
         s = s.copy()
         if len(s) > 2*fx: s[:fx] *= np.linspace(0, 1, fx); s[-fx:] *= np.linspace(1, 0, fx)
         y.append(s)
-    y = np.concatenate(y); wpm = len(W)/(len(y)/SR)*60; t = min(MAXT, max(1., (163 if n == 1 else ALVO)/wpm))   # cena 1: vinheta até o segundo 20
+    y = np.concatenate(y); wpm = len(W)/(len(y)/SR)*60; t = min(MAXT, max(1., (180 if n == 1 else ALVO)/wpm))   # cena 1: vinheta até o segundo 23
     sf.write(P+'t.wav', y, SR); subprocess.run(['ffmpeg','-v','error','-y','-i',P+'t.wav','-af',f'atempo={t:.4f}','-b:a','192k',P+b+'.mp3'], check=True); os.remove(P+'t.wav')
     D = len(y)/SR/t; json.dump({'duracao': round(D, 3), 'palavras': [[a, round(max(0, u)/t, 3), round(v/t, 3)] for a, u, v in N]}, open(P+b+'.json', 'w'))
     assert all(p[1] <= q_[1]+.001 for p, q_ in zip(N, N[1:])), n

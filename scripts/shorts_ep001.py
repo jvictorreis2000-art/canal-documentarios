@@ -15,7 +15,7 @@ def faz(k):
     from render import ffw
     m.config(1080, 1920); g, tr, nome, tm = SH[k]
     G = json.load(open(f'{EP}narracao/{g}.json')); dg = round((G['duracao']+.1)*30)/30; frio = k in (1, 4); m.tom('frio' if frio else None)
-    gv = {1: lambda: [E.Vd(1), E.I(38, z0=1.1, z1=1.3)], 2: lambda: [E.Vd(6), E.Vd(7)], 3: lambda: [E.Vd(35), E.I(14, z0=1.05, z1=1.2)], 4: lambda: [E.I(3, z0=1.02, z1=1.2), E.Vd(38)]}[k]()
+    gv = {1: lambda: [E.Ar(1), E.A('l_fichario', ini=.3)], 2: lambda: [E.F('ny_times_square_1953'), E.Vd(7)], 3: lambda: [E.A('m_formulario', ini=1), E.I(14, z0=1.05, z1=1.2)], 4: lambda: [E.Ar(4), E.A('l_corredor')]}[k]()
     C0 = m.Cena([(0, gv[0]), (dg/2, gv[1])], dg)
     seg = [(0., dg, C0.quadro, frio)]; pal = [(w, a, b) for w, a, b in G['palavras']]; T = dg; C = {}
     N = int(round(dg*S.SR)); v = np.zeros((N, 2)); S.soma(v, S.voz_ok(S.ler(f'{EP}narracao/{g}.mp3')), 0)

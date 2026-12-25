@@ -1,0 +1,5 @@
+Icones: Noto Emoji, Google (https://github.com/googlefonts/noto-emoji), pasta 2D/png/512, baixados em 25/12/2026.
+O README do projeto diz: imagens sob Apache License 2.0; fontes sob SIL Open Font License 1.1.
+O arquivo LICENSE da raiz do projeto hoje traz a OFL 1.1 (copia em LICENSE_noto_emoji.txt).
+As duas licencas permitem uso comercial em video, sem custo.
+Os nomes dos arquivos foram trocados pelo significado fixo que cada icone tem no canal.

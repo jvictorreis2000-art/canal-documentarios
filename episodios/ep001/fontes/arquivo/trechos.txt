@@ -1,0 +1,152 @@
+# nome | filme | início (s) | duração (s) | o que mostra
+v_estrada|V|190.62|5.18|estrada e carros
+v_carro|V|166.6|3.76|caixas no porta-malas de um carro
+v_maleta|V|186.3|4.0|homem abre maleta no carro
+v_governo|V|218.2|3.6|prédio do governo visto do alto, Washington
+v_capitolio|V|222.4|5.0|Capitólio, Washington
+v_predio|V|230.7|5.6|prédio público, Washington
+v_grafico|V|406.0|3.6|gráfico
+v_lab|V|424.5|6.0|técnico em laboratório
+v_gota|V|461.3|4.66|gota medida com régua
+v_psico|V|701.8|6.0|cartela "Mental Incapacitators – Psychochemicals"
+v_frasco|V|712.4|3.46|frasco de laboratório
+v_frasco2|V|709.3|2.36|frasco de laboratório
+v_pelotao|V|770.52|5.88|pelotão marchando
+v_maos|V|852.4|6.0|mãos de cientista na bancada
+v_pipeta|V|863.4|6.0|líquido pingando em copo
+v_prep|V|895.3|5.0|cientista prepara equipamento
+v_seringa|V|901.2|4.16|mãos de cientista de jaleco
+v_relogio|V|919.3|4.06|relógio de laboratório
+v_mascaras|V|1223.4|5.4|soldado com máscara de gás
+v_mascaras2|V|1229.4|6.0|soldados com máscara de gás
+v_maquina|V|1358.3|3.0|aparelho com bobinas
+v_oficial|V|1474.6|4.2|cartela "For Official Use Only"
+m_estrada|M|5.0|5.0|estrada vista de dentro do carro
+m_carro|M|49.0|6.0|carro chega ao hospital
+m_homens|M|67.0|5.5|homens de chapéu, de costas
+m_enfermeiras|M|342.62|5.88|enfermeiras no jardim do hospital
+m_jardim|M|353.0|3.6|jardim do hospital
+m_formulario|M|449.52|4.48|pedido voluntário de internação
+m_medicos|M|463.0|6.0|médicos de jaleco
+m_sangue|M|555.3|3.6|exame de sangue
+m_doutor|M|575.0|6.0|médico à mesa
+m_junta|M|662.5|6.0|junta médica com pilha de fichas
+m_junta2|M|677.4|5.6|junta médica
+m_junta3|M|685.0|7.0|reunião da equipe médica
+m_livros|M|924.3|5.8|biblioteca do hospital
+m_telefonista|M|1067.4|6.0|telefonista
+m_mesa|M|1042.4|5.0|consultório
+o_maquina|O|125.3|4.8|máquina de escrever
+o_ficha|O|131.8|6.0|mão preenche ficha
+o_salao|O|211.52|6.38|escritório cheio
+o_salao2|O|222.4|5.0|escritório cheio
+o_chefe|O|257.4|2.6|homem com papel na mão
+o_livro|O|480.6|6.0|homem com livro-caixa e arquivos
+o_livro2|O|496.32|4.88|homem com livro-caixa
+o_gaveta|O|492.32|3.28|gaveta com papéis
+o_datilo|O|502.4|5.6|carta sendo datilografada
+o_executivo|O|557.6|6.0|homem escreve à mesa
+o_papeis|O|592.52|1.78|homem mexe em papéis
+o_arquivo|O|595.2|2.4|arquivo de aço
+o_dedo|O|610.2|2.1|dedos sobre lista
+o_fichario|O|623.52|3.18|mulher organiza papéis
+o_gavetas|O|640.0|6.0|mulher no arquivo de aço
+o_porta|O|188.6|5.0|porta do escritório se abre
+l_capitolio|L|103.2|4.1|Capitólio, Washington
+l_leitura|L|137.6|7.0|grande sala de leitura
+l_estantes|L|155.6|3.4|estantes
+l_corredor|L|178.6|7.5|corredor de armários
+l_fichario|L|417.0|8.0|parede de gavetas de fichas
+l_fichas|L|460.4|7.0|mão percorre fichas
+l_fichas2|L|498.2|2.66|mão percorre fichas
+l_escreve|L|583.52|4.88|mão escreve ficha
+l_caixas|L|531.2|5.9|pilhas de pacotes
+l_caixas2|L|539.0|2.7|mãos fecham pacote
+l_papeis|L|525.3|3.7|papéis enfileirados
+l_sala|L|387.0|7.0|sala de leitura
+l_disco|L|803.42|2.68|disco tocando
+l_silhuetas|L|1100.0|3.6|silhuetas no escuro
+l_livros|L|854|3|pilha de livros antigos
+e_rua|E|12.0|6.0|rua de cidade americana
+e_motel|E|267.0|4.5|motel
+e_fios|E|313.0|4.5|microfones e fios
+e_quadro|E|343.0|4.5|quadro na parede
+e_microfone|E|359.0|6.0|microfone escondido atrás do quadro
+e_gravador|E|418.0|5.5|gravador escondido
+e_vigia|E|450.4|3.6|homem vigia dentro do carro
+e_gravacarro|E|465.4|3.6|gravador dentro do carro
+e_escuta|E|496.0|7.0|homem escuta com fones e anota
+e_cabine|E|540.0|5.0|cabine telefônica
+e_relogio|E|601.4|5.0|microfone em relógio de pulso
+e_broche|E|609.6|6.0|homem prende microfone na roupa
+e_gravador2|E|633.0|6.0|gravador portátil
+e_kit|E|642.0|7.0|kit de escuta
+n_aerea|N|42.4|4.26|Manhattan vista do alto
+n_aerea2|N|47.4|5.96|arranha-céus de Manhattan
+n_multidao|N|54.4|2.56|multidão em Nova York
+n_estacao|N|187.5|6.0|estação da rua 34, Nova York
+n_central|N|264.4|5.4|Grand Central, Nova York
+n_rua|N|431.32|2.98|rua de Nova York
+n_rua2|N|435.2|2.56|rua cheia em Nova York
+n_tunel|N|418.6|6.0|túnel, Nova York
+n_ponte|N|396.32|2.38|ponte do Brooklyn
+n_barca|N|302.3|3.36|homens de chapéu olham o rio
+s_golden|S|236.4|4.16|Golden Gate, San Francisco
+s_carro|S|210.4|4.36|carros e Golden Gate
+s_rua|S|267.5|6.0|rua do centro, San Francisco
+s_dancing|S|295.32|4.18|salão de dança, San Francisco
+s_china|S|304.4|7.0|Chinatown, San Francisco
+s_china2|S|324.3|7.0|Chinatown, San Francisco
+s_bonde|S|332.6|6.0|bonde, San Francisco
+s_rua2|S|353.6|7.0|ladeira, San Francisco
+s_calcada|S|396.42|2.48|calçada, San Francisco
+s_praia|S|40.62|2.48|praia, San Francisco
+s_praia2|S|37.2|3.0|praia, San Francisco
+s_ladeira|S|248.3|5.0|San Francisco vista do alto
+f_golden|F|234.42|2.08|Golden Gate, San Francisco
+f_golden2|F|245.42|2.08|Golden Gate, San Francisco
+t_empire|T|200.6|7.0|Empire State Building
+t_hotel|T|147.2|4.8|rua com hotel e bar, Nova York
+t_aerea|T|535.4|6.0|Nova York vista do alto
+t_trem|T|386.0|4.0|trem elevado, Nova York
+t_sombra|T|495.3|2.26|rua sob o trem elevado
+b_aviso|B|25.82|2.24|placa "Talk means trouble. Don't talk"
+b_explosao|B|182.12|3.88|teste nuclear em Nevada
+b_flash|B|441.2|4.8|clarão de teste nuclear
+b_trincheira|B|129.0|3.86|soldados na trincheira
+k_moscou|K|21.32|3.54|Moscou
+k_tropas|K|626.3|3.46|tropas soviéticas
+k_bandeira|K|372.2|3.16|bandeira soviética
+k_avioes|K|363.4|2.16|aviões sobre a Praça Vermelha
+d_sirene|D|283.4|4.5|sirene de ataque aéreo
+d_escola|D|96.2|4.2|crianças na escola
+p_podio|P|18.0|7.0|coletiva sobre o programa de LSD do Exército
+p_plateia|P|246.6|6.5|repórteres na coletiva
+p_caderno|P|265.4|5.5|repórter anota
+p_silhueta|P|178.0|7.0|coletiva vista de trás
+p_oficial|P|322.6|6.0|oficial na coletiva
+p_reporter|P|113.6|6.0|repórter na coletiva
+p_podio2|P|342.6|7.0|médico do Exército responde
+t_noite|T|618.8|7.3|Manhattan ao anoitecer
+t_noite2|T|614.32|3.28|Manhattan ao anoitecer
+t_janela|T|278.4|3.86|janela de um prédio vista do trem
+t_trilhos|T|338.4|5.4|trilhos do trem elevado
+t_chrysler|T|509.72|3.18|edifício Chrysler
+k_tanques|K|72.1|2.96|tanques em desfile
+k_stalin|K|80.42|4.58|Stalin
+d_radar|D|218.4|2.76|radar
+d_vigias|D|227.3|2.86|vigias da defesa civil
+b_nuvem|B|248.3|6.8|nuvem de teste nuclear
+b_info|B|30.7|1.76|placa "If you get your information here, leave it here"
+m_fachada|M|243|3|jardim do hospital
+g_perigo|G|353.6|7|placa "Danger – Toxic agents in this room"
+g_relogio|G|183.6|7|relógio de laboratório
+g_lab|G|137|7|cientistas à bancada
+g_cientista|G|367|7|cientista à mesa
+g_cientista2|G|361.6|3.9|cientista ao lado da placa de perigo
+g_vidro|G|300.2|4.3|vidraria de laboratório
+g_mascara|G|53.8|7|homem com máscara em câmara de teste
+i_selo|I|126.7|5.8|selo dos Estados Unidos no Capitólio, posse de 1953
+i_multidao|I|101|7|multidão na posse de 1953
+i_juramento|I|379|7|Eisenhower presta juramento, 20/01/1953
+i_discurso|I|486|7|Eisenhower discursa, 20/01/1953

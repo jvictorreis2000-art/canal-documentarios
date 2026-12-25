@@ -32,10 +32,22 @@ def voz_ok(a): return a*(db(-20)/rms(a[np.abs(a).max(1) > db(-40)]))   # voz sem
 def clique():
     t = np.arange(int(.09*SR))/SR; x = np.sin(2*np.pi*620*t)*np.exp(-t*85)+.5*np.sin(2*np.pi*1450*t)*np.exp(-t*160)+.8*np.sin(2*np.pi*140*t)*np.exp(-t*60)
     return np.stack([x, x], 1)*np.minimum(1, t/.001)[:, None]
+@functools.lru_cache(None)
+def som_pop():
+    t = np.arange(int(.11*SR))/SR; f = 380+520*np.minimum(1, t/.05); x = np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*38)
+    return np.stack([x, x], 1)*np.minimum(1, t/.003)[:, None]
+@functools.lru_cache(None)
+def som_glitch():
+    t = np.arange(int(.2*SR))/SR; r = np.random.default_rng(4); k = np.repeat(r.random(20), len(t)//20+1)[:len(t)]; x = np.sign(np.sin(2*np.pi*(70+320*k)*t))*(k > .35)*.6; x = corta(np.stack([x, x], 1), 3200); return x*np.minimum(1, (t[-1]-t)/.03)[:, None]
+@functools.lru_cache(None)
+def som_filme():
+    t = np.arange(int(.8*SR))/SR; r = np.random.default_rng(6); x = corta(np.stack([r.normal(0, 1, len(t))]*2, 1), 900); x += .5*np.sin(2*np.pi*(180-120*t/.8)*t)[:, None]*x.std(); return x*(np.sin(np.pi*t/.8)**2)[:, None]
+SINT = {'*': clique, '*pop': som_pop, '*glitch': som_glitch, '*filme': som_filme}
 # tipo -> (variações de arquivo, pico dB, duração máxima, prioridade)
 FX = {'impacto': (['impacto_grave_1', 'impacto_grave_2'], -10, 3, 5), 'impacto_leve': (['impacto_grave_2'], -17, 2, 4), 'rasgo': (['papel_estalo_1'], -15, 1, 6), 'telefone': (['telefone_antigo_1'], -20, 1.6, 6),
       'fita': (['fita_chiado_1'], -44, 2.4, 6), 'maquina': (['maquina_escrever_1'], -22, 1.2, 4), 'whoosh': (['whoosh_transicao_1', 'whoosh_transicao_2'], -21, 1.2, 3), 'papel': (['papel_folhear_1', 'papel_folhear_2'], -23, .9, 2),
-      'zoom': (['whoosh_transicao_2'], -28, .7, 1), 'contagem': (['maquina_escrever_2'], -27, 1.6, 2), 'clique': (['*'], -24, .1, 1)}
+      'zoom': (['whoosh_transicao_2'], -28, .7, 1), 'contagem': (['maquina_escrever_2'], -27, 1.6, 2), 'clique': (['*'], -24, .1, 1),
+      'pop': (['*pop'], -21, .12, 4), 'glitch': (['*glitch'], -21, .2, 4), 'filme': (['*filme'], -24, .8, 4), 'carimbo': (['impacto_grave_1'], -12, 1.6, 6)}
 def escolhe(ev, cortes=(), dur=0):
     """limpa excesso (leves com 3,2 s de folga, alvo de um acento a cada 5 a 8 s) e garante um acento a cada 8 s no máximo, sempre num corte"""
     ev = [e for e in ev if -.2 <= e[0]]; fica = []
@@ -53,7 +65,7 @@ def efeitos(ev, N):
     fx = np.zeros((N, 2)); cont = {}
     for t, k in ev:
         arq, pico, L, _ = FX[k]; i = cont.get(k, 0); cont[k] = i+1
-        x = clique() if arq[0] == '*' else sfx(arq[i % len(arq)])
+        x = SINT[arq[0]]() if arq[0][0] == '*' else sfx(arq[i % len(arq)])
         if k == 'fita': x = corta(x, 3500)
         a = np.abs(x).max(1); s = np.argmax(a > a.max()*.05) if k in ('papel', 'clique', 'maquina', 'contagem', 'telefone', 'rasgo') else 0   # começa no som, não no silêncio
         x = x[max(0, s-200):][:int(L*SR)]; x = borda(x*(db(pico)/np.abs(x).max()), .002, min(.35, L/2))

@@ -125,6 +125,10 @@ class Texto:
         if X1 <= X0 or Y1 <= Y0: return q
         m = cv2.warpAffine(a, np.float32([[esc, 0, x0-X0], [0, esc, y0-Y0]]), (X1-X0, Y1-Y0), flags=cv2.INTER_LINEAR)
         return mistura(q, m, X0, Y0, cor or s.cor, op)
+def mistura_seg(q, a, cx, cy, cor, op=1.):
+    """mistura máscara centrada em (cx, cy), recortando o que sai da tela"""
+    h, w = a.shape; x, y = int(cx-w/2), int(cy-h/2); x0, y0 = max(0, -x), max(0, -y); x1, y1 = min(w, W-x), min(h, H-y)
+    return mistura(q, a[y0:y1, x0:x1], x+x0, y+y0, cor, op) if x1 > x0 and y1 > y0 else q
 def mistura(q, m, x, y, cor, op=1.):
     r = q[y:y+m.shape[0], x:x+m.shape[1]]
     k = (m.astype(np.float32)*(op/255.))[..., None]
@@ -161,7 +165,8 @@ def etiqueta(q, op=1.):
 def _img(arq, ganho, flip, tm):
     im = cv2.imread(arq if arq.startswith('/') else f'{RAIZ}/episodios/ep001/{arq}')
     if im is None: raise FileNotFoundError(arq)
-    pd = f'{RAIZ}/episodios/ep001/recon/profundidade/{os.path.basename(arq)[:3]}.png'; dp = cv2.imread(pd, 0)
+    full = arq if arq.startswith('/') else f'{RAIZ}/episodios/ep001/{arq}'; b = os.path.splitext(os.path.basename(arq))[0]
+    pd = os.path.dirname(full)+'/profundidade/'+(b[:3] if '/recon/' in full else b)+'.png'; dp = cv2.imread(pd, 0) if os.path.exists(pd) else None
     if flip: im = im[:, ::-1]; dp = dp[:, ::-1] if dp is not None else None
     return tratar(im, ganho), (dp.astype(np.float32)/255 if dp is not None else None)
 VAR = [(1.0, 0, 0), (1.32, .10, .02), (1.16, -.10, .03), (1.5, .03, -.04)]   # reenquadres nos cortes automáticos
@@ -184,12 +189,12 @@ def imagem(arq, z0=1.02, z1=1.12, foco=(.5, .5), foco2=None, recon=True, ganho=1
         q = acabamento(q, int(t*30)+var*17)
         return etiqueta(q) if recon and not fundo_de else q
     p.tipo = 'img'; p.variar = lambda v, ini: imagem(arq, z0/mz if not var else 1.02, z1/mz if not var else 1.12, foco, foco2, recon, ganho, escuro, flip, par, fundo_de, var+v)
-    p.eh_recon = recon
+    p.eh_recon = recon; p.classe = 'recon' if recon else 'foto'
     return p
 
-@functools.lru_cache(3)
+@functools.lru_cache(4)
 def _vid(arq, ganho, fx0, tm):
-    cap = cv2.VideoCapture(f'{RAIZ}/episodios/ep001/{arq}'); fps = cap.get(5) or 24; Q = []
+    cap = cv2.VideoCapture(arq if arq.startswith('/') else f'{RAIZ}/episodios/ep001/{arq}'); fps = cap.get(5) or 24; Q = []
     while True:
         ok, f = cap.read()
         if not ok: break
@@ -211,8 +216,27 @@ def video(arq, z0=1.0, z1=1.08, foco=(.5, .5), ini=0., vel=.8, ganho=1.1, recon=
         q = cv2.warpAffine(im, np.float32([[e, 0, tx], [0, e, ty]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
         q = acabamento(q, int(t*30))
         return etiqueta(q) if recon and not fundo_de else q
-    tm = TOM; p.tipo = 'vid'; p.eh_recon = recon; p.variar = lambda v, dt: video(arq, z0, z1, foco, ini+min(dt*vel, 3.6), vel, ganho, recon, var+v, fundo_de)
+    tm = TOM; p.tipo = 'vid'; p.eh_recon = recon; p.classe = 'recon' if recon else 'video'; p.arq = arq; p.variar = lambda v, dt: video(arq, z0, z1, foco, ini+min(dt*vel, 3.6), vel, ganho, recon, var+v, fundo_de)
     return p
+
+_lg = {}
+def legenda_arquivo(q, txt, op=1.):
+    """origem honesta do material de arquivo, pequena, canto inferior direito"""
+    k = (txt, W)
+    if k not in _lg: _lg[k] = Texto(txt, 23 if not V else 28, PAPEL, 'mono', esp=1.2, larg=.6)
+    e = _lg[k]; x = W-44-e.w/2 if not V else W/2; y = H-50 if not V else 1540
+    ret(q, x-e.w/2, y-e.h*.5, x+e.w/2, y+e.h*.5, PRETO, .5*op); return e.por(q, x, y, .85*op)
+def arquivo(arq, fonte_, **k):
+    """trecho REAL de filme de arquivo, com a origem na tela"""
+    fd = k.pop('fundo_de', False); base = video(arq, recon=False, **{**dict(vel=1., z0=1.01, z1=1.05), **k})
+    return _com_origem(base, fonte_ if not fd else None)
+def foto_real(arq, fonte_, **k):
+    """fotografia REAL: só paralaxe, zoom e luz"""
+    fd = k.pop('fundo_de', False); return _com_origem(imagem(arq, recon=False, **k), fonte_ if not fd else None)
+def _com_origem(base, fonte_):
+    def p(t, d):
+        q = base(t, d); return legenda_arquivo(q, fonte_) if fonte_ else q
+    p.tipo = base.tipo; p.eh_recon = False; p.classe = base.classe; p.fonte = fonte_; p.arq = getattr(base, 'arq', None); p.variar = lambda v, dt: _com_origem(base.variar(v, dt), fonte_); return p
 
 def documento(arq, rets, legenda=None, t_zoom=None, t_luz=None, pagina=None, ocup=.62, dur_zoom=.55, t_soco=None):
     """Página inteira -> aproxima -> destaque âmbar varrendo as linhas. rets em px da página."""
@@ -242,7 +266,9 @@ def documento(arq, rets, legenda=None, t_zoom=None, t_luz=None, pagina=None, ocu
         while n < len(pir)-1 and e*2**(n+1) <= 1.0: n += 1
         en = e*2**n; hn, wn = pir[n].shape[:2]; sx = wn/pg.shape[1]; sy = hn/pg.shape[0]
         oy = H/2-(20 if leg and not V else 0)
-        M = np.float32([[e/sx, 0, W/2-px*e], [0, e/sy, oy-py*e]])
+        M = np.float32([[e/sx, 0, W/2-px*e], [0, e/sy, oy-py*e]]); gi = 1-(1-lin(t/.42))**3
+        if gi < 1 and k <= .02:      # o papel entra girando de leve
+            R2 = cv2.getRotationMatrix2D((W/2, H/2), 9*(1-gi), 1+.35*(1-gi)); R2[1, 2] += 260*(1-gi); M = np.float32(R2@np.vstack([M, [0, 0, 1]]))
         q = cv2.warpAffine(pir[n], M, (W, H), flags=cv2.INTER_LINEAR, borderValue=(12, 11, 11))
         tot = sum(a[2]-a[0] for a in R); ac = 0; av = ease((t-tl)/max(.7, .4*len(R)))*tot
         for a in R:
@@ -264,7 +290,7 @@ def documento(arq, rets, legenda=None, t_zoom=None, t_luz=None, pagina=None, ocu
             y = H-58 if not V else 1500; o = fade(t, .15, .2)
             ret(q, W/2-leg.w/2-10, y-leg.h*.55, W/2+leg.w/2+10, y+leg.h*.5, PRETO, .78*o); leg.por(q, W/2, y, o)
         return q
-    p.sons = lambda d: [(0, 'papel'), ((t_zoom if t_zoom is not None else min(.9, d*.25)), 'zoom')]
+    p.classe = 'doc'; p.sons = lambda d: [(0, 'papel'), ((t_zoom if t_zoom is not None else min(.9, d*.25)), 'zoom')]
     return p
 
 def entra(tx, q, cx, cy, t, ti, fim=None, e=1., de='b'):
@@ -273,14 +299,14 @@ def entra(tx, q, cx, cy, t, ti, fim=None, e=1., de='b'):
     k = 1-(1-lin((t-ti)/.28))**3; o = (1-ease((t-fim)/.25)) if fim is not None else 1.
     if de == 'b': return tx.por(q, cx, cy+46*S*(1-k), o*min(1, k*1.4), e*(1+.05*(1-k)))
     return tx.por(q, cx-120*S*(1-k), cy, o*min(1, k*1.4), e, recorte=min(1, .15+.85*k) if k < 1 else None)
-def planos_fundo(bg, passo=2.6, escuro=.34):
+def planos_fundo(bg, passo=2.6, escuro=.42):
     """fundo de imagens escurecidas (60-70%) que trocam por corte seco"""
     if not bg: return lambda t, d: fundo(t)
     bg = bg if isinstance(bg, (list, tuple)) else [bg]
     def f(t, d):
         n = max(len(bg) if d >= 1.3*len(bg) else 1, int(np.ceil(d/3.0))); L = d/n; i = min(n-1, int(t/L)); b = bg[i % len(bg)]
         if i >= len(bg): b = _varia(b, i//len(bg), i*L)
-        q = b(t-i*L, L); q = cv2.GaussianBlur(cv2.convertScaleAbs(q, alpha=escuro), (0, 0), 1.6)
+        q = b(t-i*L, L); q = cv2.GaussianBlur(cv2.convertScaleAbs(q, alpha=escuro), (0, 0), 1.3)
         return etiqueta(q, .8) if getattr(b, 'eh_recon', False) else q
     return f
 _vc = {}
@@ -299,8 +325,8 @@ def textos(itens, zoom=.05, linha=None, bg=None, som='clique'):
             else: entra(tx, q, W/2, cy+dy*e, t, ti, o.get('fim'), e)
         if linha: lt, ldy, lw = linha; l = lw*S*ease((t-lt)/.35); ret(q, W/2-l, cy+ldy*S*e-1.5, W/2+l, cy+ldy*S*e+1.5, AMBAR, .9)
         return q
-    p.sons = lambda d: [(max(0, x[1]), som) for x in itens if som and x[1] >= 0]
-    return p
+    p.sons = lambda d: [(max(0, x[1]), som) for x in itens if som and x[1] >= 0]; b0 = bg[0] if isinstance(bg, (list, tuple)) else bg
+    p.classe = 'graf'; p.fundo_real = bool(bg) and getattr(b0, 'classe', '') in ('video', 'foto'); return p
 def nome(plano, n, sub=None, ti=.2, fim=None):
     """etiqueta de nome no canto inferior (primeira vez que a pessoa aparece)"""
     a = Texto(n, 58, BRANCO, 'serif', esp=1.2); b = Texto(sub, 30, PAPEL, 'mono', esp=1.2) if sub else None
@@ -312,7 +338,7 @@ def nome(plano, n, sub=None, ti=.2, fim=None):
         ret(q, x, y1-hh, x+L*k, y1, PRETO, .74); ret(q, x, y1-hh, x+6, y1, AMBAR, min(1, k*2))
         if k > .35: o = lin((k-.35)/.5); a.por(q, x+16+a.w/2-30*(1-k), y1-hh+a.h*.46, o); b and b.por(q, x+16+b.w/2-30*(1-k), y1-b.h*.55, o)
         return q
-    p.tipo = getattr(plano, 'tipo', None); p.eh_recon = getattr(plano, 'eh_recon', False); s0 = getattr(plano, 'sons', None)
+    p.tipo = getattr(plano, 'tipo', None); p.classe = getattr(plano, 'classe', None); p.eh_recon = getattr(plano, 'eh_recon', False); s0 = getattr(plano, 'sons', None)
     if hasattr(plano, 'variar'): p.variar = lambda v, dt: nome(plano.variar(v, dt), n, sub, ti-dt, None if fim is None else fim-dt)
     p.sons = lambda d: (s0(d) if s0 else [])+([(ti, 'clique')] if ti >= 0 else [])
     return p
@@ -462,7 +488,7 @@ def sobre(plano, itens, faixa=None, zoom=0):
             a = fade(t, ti, .2, o.get('fim'), .2); Y = H*y
             if a > 0: sombra(q, Y-tx.h*1.1, Y+tx.h*1.1, .66*a); entra(tx, q, W/2, Y, t, ti, o.get('fim'))
         return q
-    p.tipo = getattr(plano, 'tipo', None); s0 = getattr(plano, 'sons', None)
+    p.tipo = getattr(plano, 'tipo', None); p.classe = getattr(plano, 'classe', None); p.eh_recon = getattr(plano, 'eh_recon', False); s0 = getattr(plano, 'sons', None)
     if hasattr(plano, 'variar'): p.variar = lambda v, dt: sobre(plano.variar(v, dt), [(i[0], i[1]-dt, i[2], i[3] if len(i) > 3 else {}, {k: x-dt for k, x in (i[4] if len(i) > 4 else {}).items()}) for i in itens])
     p.sons = lambda d: (s0(d) if s0 else [])+[(i[1], 'clique') for i in itens if i[1] >= 0]
     return p
