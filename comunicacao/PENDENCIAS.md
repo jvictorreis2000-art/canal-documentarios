@@ -64,3 +64,5 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 - Postagem 1 de 5 (vídeo longo): vídeo certo enviado como privado (faltava terminar o envio), título colado. Parou no passo 6, descrição: o YouTube só libera links cerca de 24 h depois da verificação. O Victor preferiu esperar.
 - Retomar em 26/12, depois do meio-dia: colar `descricao.txt` completa. Depois: miniatura, Mostrar mais (conteúdo alterado Sim, tags, idioma inglês), legenda .srt, tela final, programar para domingo 27/12, 16h (conferir o fuso).
 - Faltam os Shorts 1 a 4, a conferência final e o lembrete do comentário fixado.
+
+**Agendamento do EP001, andamento (26/12/2026):** 1 de 5 feito. Vídeo longo programado para 27/12/2026, 16:00 (GMT-4), com descrição completa, miniatura, IA Sim, legenda e tela final. Link: https://youtu.be/ZKdnjEQ88rE. Verificação inicial sem problemas. Próximo: Short 1 (28/12, 13:00). No fim: ver se sobrou o envio duplicado de 25/12 e lembrar do comentário fixado.
