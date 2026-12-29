@@ -24,7 +24,7 @@ Título: The American Fighter That Looked Like Two Planes Joined Together
 | Cerca de 14 h e meia | Air & Space Forces (14 h 33) e livreto do Exército (trechos) | ok; usar "roughly" |
 | Primeira vitória aérea americana da Coreia, 27/06/1950 | NASA (lida) e Air Force Korean War Chronology (trecho) | ok |
 | Último caça a hélice comprado em quantidade | Museu da USAF, ficha F-82G (trecho) | ok |
-| Não chegou a combater na Segunda Guerra | Dedução: primeiro voo em meados de 1945 (NASA: junho; outras fontes: abril) | confirmar em fonte direta antes da voz |
+| Não chegou a combater na Segunda Guerra | Museu da USAF, ficha F-82B (trecho): entregas de produção só no começo de 1946, tarde demais para a guerra | ok |
 
 Fora do roteiro porque as fontes divergem: data do primeiro voo, total construído (272 ou 273), nome do operador de radar, modelo do avião abatido.
 
