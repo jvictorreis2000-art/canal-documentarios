@@ -62,7 +62,7 @@ def tom(im, auto=True):
     g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32)
     if auto: a, b = np.percentile(g, [1, 99]); g = np.clip((g-a)/(b-a+1e-3), 0, 1)*232+8
     return np.clip(np.stack([g*.95+3, g*1.0+3, g*.97+2], -1), 0, 255).astype(np.uint8)
-CORES = {'voo_coreia', 'rasante', 'producao'}     # fotos coloridas de época: mantêm a cor
+CORES = {'voo_coreia', 'esquadrao68', 'rasante', 'producao'}     # fotos coloridas de época: mantêm a cor
 def cor(im):
     f = im.astype(np.float32); g = f.mean(-1, keepdims=True); a, b = np.percentile(g, [.5, 99.5]); f = g+(f-g)*.88
     return np.clip(np.clip((f-a)/(b-a), 0, 1)**1.04*238+6, 0, 255).astype(np.uint8)
@@ -182,7 +182,7 @@ def voo(tv, tn, tm, th):
             cv2.fillPoly(q, I(a), tuple(int(g+15) for g in GRAF), cv2.LINE_AA, 4); cv2.polylines(q, I(a), True, LINHA, 2, cv2.LINE_AA, 4)
         i = max(1, int(k*159)); cv2.polylines(q, I(R), False, tuple(int(v*.7) for v in LINHA), 2, cv2.LINE_AA, 4)
         if k > 0: cv2.polylines(q, I(R[:i+1]), False, VERM, 7, cv2.LINE_AA, 4)
-        for p, r, dy, vis in ((R[:1], 'HAWAII', 62, sai(t/.3)), (R[-1:], 'NEW YORK', 92, sai((t-tv-.7)/.3))):
+        for p, r, dy, vis in ((R[:1], 'HAWAII', 88, sai(t/.3)), (R[-1:], 'NEW YORK', 92, sai((t-tv-.7)/.3))):
             x, y = X(p)[0]
             if -50 < x < W+50: cv2.circle(q, (int(x), int(y)), 12, OFF, -1, cv2.LINE_AA); w = tx(r, 44).shape[1]; esc(q, r, np.clip(x, w/2+20, W-w/2-20), y+dy, 44, op=vis, sombra=.8)
         v = X(R)[[max(0, i-3), min(159, i+3)]]; x, y = X(R[i:i+1])[0]; an = np.arctan2(v[1, 1]-v[0, 1], v[1, 0]-v[0, 0])+np.pi/2; aviao(q, F82, x, y, 3.6, 1, an, cor=OFF, cheio=.75)
@@ -215,7 +215,7 @@ def legendas():
     bl, at = [], []
     for i, w in enumerate(PAL):
         at.append(w); s = ' '.join(x[0] for x in at); prox = PAL[i+1] if i+1 < len(PAL) else None
-        if prox is None or len(at) >= 4 or len(s)+len(prox[0]) > 19 or s[-1] in '.,?!' or prox[1]-w[2] > .4: bl.append([at[0][1], w[2]+.1, at]); at = []
+        if prox is None or len(at) >= 4 or len(s)+len(prox[0]) > 19 or s[-1] in '.,?!' or prox[1]-w[2] > .6: bl.append([at[0][1], w[2]+.1, at]); at = []
     for a, b in zip(bl, bl[1:]): a[1] = b[0] if b[0]-a[1] < .3 else a[1]
     return bl
 LG = legendas()
@@ -223,8 +223,8 @@ def quadro(n):
     t = n/FPS; q = np.empty((H, W, 3), np.uint8); i = max(k for k, a in enumerate(INI) if a <= t+1e-6); t1 = INI[i+1] if i+1 < len(PL) else DUR; PL[i][1](q, t-INI[i], t1-INI[i], n)
     if t < VOZ+.15:
         esc(q, 'THE MACHINE FILES', 54, 300, 34, OFF, 'mono', .95, 'e'); esc(q, 'NO. 001', W-54, 300, 34, VERDE, 'mono', .95, 'd'); cx(q, 54, 334, 54+(W-108)*t/VOZ, 338, VERM); cx(q, 54+(W-108)*t/VOZ, 334, W-54, 338, LINHA, .6)
-        for a, b, ws in LG:
-            if a-.02 <= t < b:
+        for a, b, ws in [x for x in LG if x[0]-.02 <= t < x[1]][-1:]:
+            if True:
                 tam = 88; L = [tx(w[0], tam).shape[1]-20 for w in ws]; sp = 24
                 while sum(L)+sp*(len(L)-1) > W-100: tam -= 4; L = [tx(w[0], tam).shape[1]-20 for w in ws]
                 X = W/2-(sum(L)+sp*(len(L)-1))/2; k = .94+.06*sai((t-a)/.1)
