@@ -79,3 +79,5 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 - Frase nova na narração, fora do roteiro aprovado: "In 1953, the Air Force reviewed the testimony and made it official: Lieutenant William Hudson got there first." Fonte: Futrell, história oficial da Força Aérea (DTIC ADA137450). Falta o Victor aprovar. Tirar a frase não custa créditos.
 - Não foi achado depoimento livre, em áudio ou vídeo, de piloto do F-82.
 - Na publicação, marcar SIM em "conteúdo alterado ou sintético".
+
+**30/12/2026:** o Victor viu a versão 4 do F-82 e gostou muito ("agora ficou muito bom"). Esse estilo vira o padrão dos próximos Shorts do Power Archive. Falta: nome final do canal e publicação (feita pelo Victor). Próxima etapa: agentes.
