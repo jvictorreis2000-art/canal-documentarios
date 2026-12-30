@@ -424,3 +424,12 @@ Real stories of real heroes and real military actions, told like a short documen
 ## Sound rule (December 30, 2026)
 
 Victor found the sound effects harsh. From now on: effects and aircraft sounds stay about 8 dB below the voice, nothing above 2.2 kHz, gradual entrances, at most one transition sound every 7 seconds. Code: `pa001_f82/suave.py`.
+
+## Editing rule for Shorts (December 30, 2026, Victor's request)
+
+- No header, project name, progress bar or series number on screen. Nothing that looks like a slide.
+- First 3 seconds: moving action, at least 3 cuts, the aircraft comes at the camera.
+- A new shot every 1 to 2 seconds, every cut enters with motion, big captions with the spoken word in yellow, impact words fill the screen.
+- Generated action scenes are built from real photos of the aircraft, always tagged SIMULATION. Check insignia: an enemy aircraft must never carry a US star.
+- Proof: look for real testimony or an official record. Never fake or imitate testimony with AI.
+- Code: `pa001_f82/energia.py`, `pa001_f82/planos.py`.

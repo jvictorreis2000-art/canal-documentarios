@@ -73,3 +73,9 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 **Próxima etapa (Victor, 29/12/2026):** depois de finalizar os Shorts do Power Archive, organizar a criação dos agentes. A conversa separada pode ler tudo por este repositório.
 
 **F-82, versão 2 pronta (29/12/2026):** tela inteira, som dos aviões, voz regravada. Aguardando o Victor assistir de manhã. Nada publicado. Pendente: aprovação e nome final do canal.
+
+**F-82, versão 4 (30/12/2026), pedido do Victor (mais explosivo, sem cara de slide, com prova):**
+- 6 cenas de ação geradas a partir de fotos reais, com a etiqueta SIMULATION (55% do vídeo). O material real caiu para cerca de um terço.
+- Frase nova na narração, fora do roteiro aprovado: "In 1953, the Air Force reviewed the testimony and made it official: Lieutenant William Hudson got there first." Fonte: Futrell, história oficial da Força Aérea (DTIC ADA137450). Falta o Victor aprovar. Tirar a frase não custa créditos.
+- Não foi achado depoimento livre, em áudio ou vídeo, de piloto do F-82.
+- Na publicação, marcar SIM em "conteúdo alterado ou sintético".

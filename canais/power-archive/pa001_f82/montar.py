@@ -11,8 +11,8 @@ W, H, FPS = 1080, 1920, 30
 hx = lambda s: tuple(int(s[i:i+2], 16) for i in (5, 3, 1))
 GRAF, OFF, VERDE, VERM, LINHA = map(hx, ('#14181A', '#EDEAE0', '#8FA37A', '#D0402F', '#5E6E5A'))
 PY, PH = 0, 1920             # a imagem ocupa a tela toda
-TY, LY, SY = 366, 1415, 1512 # topo das etiquetas, altura da legenda, altura do crédito da foto
-N = json.load(open(AQ+'narracao/palavras_g.json')); PAL = N['palavras']; VOZ = N['duracao']; FIM = 2.9; DUR = round((VOZ+.15+FIM)*FPS)/FPS
+TY, LY, SY = 366, 1290, 1480 # topo das etiquetas, altura da legenda, altura do crédito da foto
+N = json.load(open(AQ+'narracao/palavras_4.json')); PAL = N['palavras']; VOZ = N['duracao']; FIM = 1.75; DUR = round((VOZ+.15+FIM)*FPS)/FPS
 lin = lambda x: min(1., max(0., x)); ease = lambda x: lin(x)**2*(3-2*lin(x)); sai = lambda x: 1-(1-lin(x))**3
 def em(frase, n=1):
     """instante em que começa a n-ésima ocorrência da frase"""
@@ -87,7 +87,7 @@ def clipe_(arq):
 @functools.lru_cache(None)
 def sombra():
     """escurece de leve atrás do cabeçalho e das legendas"""
-    y = np.arange(H, dtype=np.float32); a = 1-.62*np.clip(1-(y-330)/220, 0, 1); b = 1-.42*np.clip((y-1180)/240, 0, 1); return (a*b)[:, None, None]
+    y = np.arange(H, dtype=np.float32); a = 1-.22*np.clip(1-(y-330)/220, 0, 1); b = 1-.42*np.clip((y-1180)/240, 0, 1); return (a*b)[:, None, None]
 def moldura(q, p, n, fonte_txt):
     q[:] = np.clip(p.astype(np.float32)*vinh(W, H)*sombra()+grao(n//2 % 5), 0, 255).astype(np.uint8)
     if fonte_txt: esc(q, fonte_txt, W/2, SY, 25, OFF, 'mono', .85, 'c', .8)
@@ -182,7 +182,7 @@ HAV, NY = (-157.94, 21.33), (-73.87, 40.78)
 def circulo(a, b, n=160):
     f = lambda p: np.array([np.cos(np.radians(p[1]))*np.cos(np.radians(p[0])), np.cos(np.radians(p[1]))*np.sin(np.radians(p[0])), np.sin(np.radians(p[1]))]); u, v = f(a), f(b); w = np.arccos(u@v); s = np.linspace(0, 1, n)[:, None]
     p = (np.sin((1-s)*w)*u+np.sin(s*w)*v)/np.sin(w); return np.stack([np.degrees(np.arctan2(p[:, 1], p[:, 0])), np.degrees(np.arcsin(p[:, 2]))], 1)
-def voo(tv, tn, tm, th):
+def voo(tv, tn, tm, th, tilt=None):
     """rota Havaí a Nova York: começa em tv; NONSTOP em tn; milhas em tm; horas em th"""
     R = circulo(HAV, NY); R = np.stack([R[:, 0], M.merc(R[:, 1])], 1); P = [np.stack([a[:, 0], M.merc(a[:, 1])], 1) for pr, a, lo, hi in M.geo('ne_110m_admin_0_countries') if lo[0] < -20 and hi[1] > -20]; T1 = th+.75
     def d(q, t, D, n):
@@ -196,15 +196,15 @@ def voo(tv, tn, tm, th):
         if k > 0: cv2.polylines(q, I(R[:i+1]), False, VERM, 7, cv2.LINE_AA, 4)
         for p, r, dy, vis in ((R[:1], 'HAWAII', 130, sai(t/.3)), (R[-1:], 'NEW YORK', 165, sai((t-tv-.7)/.3))):
             x, y = X(p)[0]
-            if -50 < x < W+50 and y+dy < 1125: cv2.circle(q, (int(x), int(y)), 12, OFF, -1, cv2.LINE_AA); w = tx(r, 44).shape[1]; esc(q, r, np.clip(x, w/2+20, W-w/2-20), y+dy, 44, op=vis, sombra=.8)
+            if 250 < x < W+50 and y+dy < 1125: cv2.circle(q, (int(x), int(y)), 12, OFF, -1, cv2.LINE_AA); w = tx(r, 44).shape[1]; esc(q, r, np.clip(x, w/2+20, W-w/2-20), y+dy, 44, op=vis, sombra=.8)
         v = X(R)[[max(0, i-3), min(159, i+3)]]; x, y = X(R[i:i+1])[0]; an = np.arctan2(v[1, 1]-v[0, 1], v[1, 0]-v[0, 0])+np.pi/2; aviao(q, F82, x, y, 6.2, 1, an, cor=OFF, cheio=.75)
+        if tilt: tilt(q)
         q[:] = (q*sombra()).astype(np.uint8)
-        tarja(q, 'SIMULATION', 28, TY+42, 30); esc(q, 'APPROX. ROUTE', W-28, TY+42, 26, OFF, 'mono', .75, 'd')
-        hh = 14.55*k; cx(q, 54, 1150, W-54, 1330, GRAF, .86); cx(q, 54, 1150, W-54, 1155, VERM)
+        esc(q, 'SIMULATION · APPROX. ROUTE', 54, 345, 32, OFF, 'mono', .8, 'e', .8)
+        hh = 14.55*k; cx(q, 54, 1375, W-54, 1555, GRAF, .86); cx(q, 54, 1375, W-54, 1380, VERM)
         kh = 1+.12*np.exp(-max(0, t-th)*6)*(t > th); km = 1+.12*np.exp(-max(0, t-tm)*6)*(t > tm)
-        esc(q, f'{int(hh):02d}:{int(hh*60)%60:02d}' if k < 1 else '~14.5 HRS', 290, 1222, 80, OFF, 'mono', esca=kh); esc(q, 'FLIGHT TIME', 290, 1296, 28, VERDE, 'mono')
-        esc(q, f'{int(5000*k/10)*10:,} MI' if k < 1 else '~5,000 MI', 790, 1222, 80, OFF, 'mono', esca=km); esc(q, 'DISTANCE', 790, 1296, 28, VERDE, 'mono')
-        if t >= tn: j = sai((t-tn)/.15); o = 1-ease((t-tn-1.6)/.25); cx(q, W/2-290*j, TY+190, W/2+290*j, TY+320, VERM, .93*o); esc(q, 'NONSTOP', W/2, TY+252, 104, op=j*o)
+        esc(q, f'{int(hh):02d}:{int(hh*60)%60:02d}' if k < 1 else '~14.5 HRS', 290, 1447, 80, OFF, 'mono', esca=kh); esc(q, 'FLIGHT TIME', 290, 1521, 28, VERDE, 'mono')
+        esc(q, f'{int(5000*k/10)*10:,} MI' if k < 1 else '~5,000 MI', 790, 1447, 80, OFF, 'mono', esca=km); esc(q, 'DISTANCE', 790, 1521, 28, VERDE, 'mono')
     d.classe = 'graf'; return d
 
 def rotulo(pl, *it):
@@ -221,30 +221,30 @@ def batida(pl, t0):
         pl(q, t, D, n); a = t-t0
         if 0 <= a < .35: s = np.exp(-a*11); z = 1+.05*s; dx, dy = 14*s*np.sin(a*80), 11*s*np.cos(a*67); q[:] = cv2.warpAffine(q, np.float32([[z, 0, W/2*(1-z)+dx], [0, z, CY*(1-z)+dy]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
     d.classe = pl.classe; return d
-exec(open(AQ+'planos.py').read())
+exec(open(AQ+'energia.py').read()); exec(open(AQ+'planos.py').read())
 PL = planos(); INI = [p[0] for p in PL]
 def legendas():
     bl, at = [], []
     for i, w in enumerate(PAL):
         at.append(w); s = ' '.join(x[0] for x in at); prox = PAL[i+1] if i+1 < len(PAL) else None
-        if prox is None or len(at) >= 4 or len(s)+len(prox[0]) > 19 or s[-1] in '.,?!' or prox[1]-w[2] > .6: bl.append([at[0][1], w[2]+.1, at]); at = []
+        if prox is None or len(at) >= 3 or len(s)+len(prox[0]) > 14 or s[-1] in '.,?!' or prox[1]-w[2] > .6: bl.append([at[0][1], w[2]+.1, at]); at = []
     for a, b in zip(bl, bl[1:]): a[1] = b[0] if b[0]-a[1] < .3 else a[1]
     return bl
 LG = legendas()
 def quadro(n):
     t = n/FPS; q = np.empty((H, W, 3), np.uint8); i = max(k for k, a in enumerate(INI) if a <= t+1e-6); t1 = INI[i+1] if i+1 < len(PL) else DUR; PL[i][1](q, t-INI[i], t1-INI[i], n)
-    if t < VOZ+.15:
-        esc(q, 'THE MACHINE FILES', 54, 300, 34, OFF, 'mono', .95, 'e'); esc(q, 'NO. 001', W-54, 300, 34, VERDE, 'mono', .95, 'd'); cx(q, 54, 334, 54+(W-108)*t/VOZ, 338, VERM); cx(q, 54+(W-108)*t/VOZ, 334, W-54, 338, LINHA, .6)
+    if t < VOZ+.08 and not any(a <= t < b for a, b in MUDO):
         for a, b, ws in [x for x in LG if x[0]-.02 <= t < x[1]][-1:]:
-            if True:
-                tam = 96; L = [tx(w[0], tam).shape[1]-20 for w in ws]; sp = 24
-                while sum(L)+sp*(len(L)-1) > W-100: tam -= 4; L = [tx(w[0], tam).shape[1]-20 for w in ws]
-                X = W/2-(sum(L)+sp*(len(L)-1))/2; k = .94+.06*sai((t-a)/.1)
-                for w, l in zip(ws, L): ag = w[1]-.03 <= t; esc(q, w[0], X, LY, tam, OFF if ag else tuple(int(v*.8) for v in (175, 205, 190)), op=1., al='e', sombra=.9, esca=1); X += l+sp
+            tam = 138; T_ = [w[0].upper().rstrip('.,') for w in ws]; sp = 46
+            while sum(tx(x, tam).shape[1]-20 for x in T_)+sp*(len(T_)-1) > W-110: tam -= 4
+            L = [tx(x, tam).shape[1]-20 for x in T_]; X = W/2-(sum(L)+sp*(len(L)-1))/2; at = max([k for k, w in enumerate(ws) if w[1]-.03 <= t] or [0]); y = LY-34*np.exp(-max(0, t-a)*22)
+            for k, (x, l) in enumerate(zip(T_, L)):
+                g = k == at; esc(q, x, X+l/2, y, tam, AMAR if g else OFF, sombra=.95, esca=1+.16*np.exp(-max(0, t-ws[k][1]+.03)*16)*g)
+                X += l+sp
     return q
 def som():
     import som_ep001 as S
-    n = int(DUR*S.SR); v = np.zeros((n, 2)); S.soma(v, S.voz_ok(S.ler(AQ+'narracao/narracao_g.wav')), 0); import suave; fx = suave.efeitos(S, EVENTOS, n)
+    n = int(DUR*S.SR); v = np.zeros((n, 2)); S.soma(v, S.voz_ok(S.ler(AQ+'narracao/narracao_4.wav')), 0); import suave; fx = suave.efeitos(S, EVENTOS, n)
     mx = v+fx+S.cama([(0, N['pre'], 't1_tensao'), (N['pre'], em('Then came'), 't2_investigacao'), (em('Then came'), DUR, 't1_tensao')], [], [], v)*1.25
     from aeronaves import aeronaves; mx = mx+suave.avioes(S, aeronaves(S, v, em, N['pre'], AQ+'sons/')); print(S.grava(mx, AQ+'render/som.wav'))
 def parte(a):
@@ -264,4 +264,4 @@ if __name__ == '__main__':
     c = np.linspace(0, NQ, 9).astype(int)
     with Pool(4, maxtasksperchild=1) as p: p.map(parte, [(k, c[k], c[k+1]) for k in range(8)], chunksize=1)
     open(AQ+'render/lista.txt', 'w').write(''.join(f"file 'v{k}.mp4'\n" for k in range(8))); som(); os.makedirs(AQ+'saida', exist_ok=True)
-    subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',AQ+'render/lista.txt','-i',AQ+'render/som.wav','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',AQ+'saida/pa001_f82_v3.mp4'], check=True); print('pronto')
+    subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',AQ+'render/lista.txt','-i',AQ+'render/som.wav','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',AQ+'saida/pa001_f82_v4.mp4'], check=True); print('pronto')
