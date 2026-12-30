@@ -6,8 +6,13 @@ def planos():
     def p(t, d, *sons):
         P.append((max(0, t+g) if t > .1 else 0., d)); [EVENTOS.append((t+(s[1] if isinstance(s, tuple) else 0), s[0] if isinstance(s, tuple) else s)) for s in sons]
     ac = I('And it was real')
-    p(0, foto('nasa_helices', FNASA+' · 1949', 1.0, 1.12, (.5, .5)), 'impacto')
-    p(I('flying as one'), foto('voo_coreia', FAF, 1.0, 1.1), 'whoosh')
+    # prêmio no começo: a vitória na Coreia em três cortes rápidos, e só então a história do zero
+    G = [w[1] for w in PAL[:N['n_gancho']]]
+    p(0, batida(rotulo(foto('rasante', FAF, 1.1, 1.3), ('KOREA · 1950', .1, 60, 62)), .02), 'impacto')
+    p(G[3], batida(foto('voo_coreia', FAF+' · KOREA, 1951', 1.0, 1.16), .02), 'whoosh')
+    p(G[4], batida(foto('voo_coreia', FAF+' · KOREA, 1951', 1.7, 2.0), .02), 'impacto_leve')
+    p(N['pre'], foto('nasa_helices', FNASA+' · 1949', 1.0, 1.12, (.5, .5)), 'whoosh')
+    p(I('flying as one'), foto('formacao', FAF, 1.0, 1.1), 'whoosh')
     p(ac, batida(foto('nasa_helices', FNASA+' · 1949', 1.75, 1.95, (.52, .42)), I('real')-ac), ('impacto_leve', I('real')-ac))
     a = I('This is the'); p(a, rotulo(foto('nasa_1948', FNASA+' · 1948', 1.0, 1.12, (.5, .55)), ('F-82 TWIN MUSTANG', I('F-82')-a, 60, 62)), 'whoosh')
     a = I('Two fuselages'); p(a, partes(0., I('Two engines')-a, I('Two cockpits')-a, I('One airplane')-a), 'pop', ('pop', I('Two engines')-a), ('pop', I('Two cockpits')-a), ('impacto_leve', I('One airplane')-a))

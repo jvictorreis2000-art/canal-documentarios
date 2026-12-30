@@ -400,3 +400,9 @@ Still open:
 
 - Choose the first pilot: the F-82 Twin Mustang or the Son Tay raid.
   Produce it as a test of the visual and narration format.
+
+---
+
+## Update, December 29, 2026 (Victor's decision): the reward comes first
+
+Every Short opens with its strongest moment in the first 2 to 3 seconds: the most striking image plus one line taken from later in the same narration. Then the story starts from zero and reaches that moment again, now with context. The opening line must be true, must be paid off later in the video, and never uses a death or a victim as bait.

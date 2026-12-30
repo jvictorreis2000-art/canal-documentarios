@@ -66,3 +66,6 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 - Faltam os Shorts 1 a 4, a conferência final e o lembrete do comentário fixado.
 
 **Agendamento do EP001, andamento (26/12/2026):** 1 de 5 feito. Vídeo longo programado para 27/12/2026, 16:00 (GMT-4), com descrição completa, miniatura, IA Sim, legenda e tela final. Link: https://youtu.be/ZKdnjEQ88rE. Verificação inicial sem problemas. Próximo: Short 1 (28/12, 13:00). No fim: ver se sobrou o envio duplicado de 25/12 e lembrar do comentário fixado.
+
+**Shorts do MKUltra: ADIADOS (29/12/2026, decisão do Victor).** Não postar agora; guardar para quando o canal tiver mais visualizações. Os 4 arquivos e textos continuam prontos em `episodios/ep001/`. Falta confirmar com o Victor se algum chegou a ficar programado no YouTube Studio (sairia sozinho).
+**Regra nova para Shorts (Victor):** prêmio no começo. Cena mais forte nos primeiros 2 a 3 s, depois a história do zero até chegar nela.

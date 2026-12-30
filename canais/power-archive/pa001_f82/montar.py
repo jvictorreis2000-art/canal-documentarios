@@ -11,12 +11,12 @@ W, H, FPS = 1080, 1920, 30
 hx = lambda s: tuple(int(s[i:i+2], 16) for i in (5, 3, 1))
 GRAF, OFF, VERDE, VERM, LINHA = map(hx, ('#14181A', '#EDEAE0', '#8FA37A', '#D0402F', '#5E6E5A'))
 PY, PH = 400, 860            # painel das imagens
-N = json.load(open(AQ+'narracao/palavras.json')); PAL = N['palavras']; VOZ = N['duracao']; FIM = 2.9; DUR = round((VOZ+.15+FIM)*FPS)/FPS
+N = json.load(open(AQ+'narracao/palavras_g.json')); PAL = N['palavras']; VOZ = N['duracao']; FIM = 2.9; DUR = round((VOZ+.15+FIM)*FPS)/FPS
 lin = lambda x: min(1., max(0., x)); ease = lambda x: lin(x)**2*(3-2*lin(x)); sai = lambda x: 1-(1-lin(x))**3
 def em(frase, n=1):
     """instante em que começa a n-ésima ocorrência da frase"""
     f = frase.split(); c = 0
-    for i in range(len(PAL)):
+    for i in range(N['n_gancho'], len(PAL)):   # pula a frase da abertura
         if [p[0].strip('.,?!') for p in PAL[i:i+len(f)]] == f:
             c += 1
             if c == n: return PAL[i][1]
@@ -228,8 +228,8 @@ def quadro(n):
     return q
 def som():
     import som_ep001 as S
-    n = int(DUR*S.SR); v = np.zeros((n, 2)); S.soma(v, S.voz_ok(S.ler(AQ+'narracao/narracao.wav')), 0); fx = S.efeitos(sorted(EVENTOS), n)
-    mx = v+fx+S.cama([(0, em('Then came'), 't2_investigacao'), (em('Then came'), DUR, 't1_tensao')], [], [], v)*1.25; print(S.grava(mx, AQ+'render/som.wav'))
+    n = int(DUR*S.SR); v = np.zeros((n, 2)); S.soma(v, S.voz_ok(S.ler(AQ+'narracao/narracao_g.wav')), 0); fx = S.efeitos(sorted(EVENTOS), n)
+    mx = v+fx+S.cama([(0, N['pre'], 't1_tensao'), (N['pre'], em('Then came'), 't2_investigacao'), (em('Then came'), DUR, 't1_tensao')], [], [], v)*1.25; print(S.grava(mx, AQ+'render/som.wav'))
 def parte(a):
     k, i, j = a; from render import ffw
     p = ffw(f'{AQ}render/v{k}.mp4', W, H, 19)
