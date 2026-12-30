@@ -71,3 +71,5 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 **Regra nova para Shorts (Victor):** prêmio no começo. Cena mais forte nos primeiros 2 a 3 s, depois a história do zero até chegar nela.
 
 **Próxima etapa (Victor, 29/12/2026):** depois de finalizar os Shorts do Power Archive, organizar a criação dos agentes. A conversa separada pode ler tudo por este repositório.
+
+**F-82, versão 2 pronta (29/12/2026):** tela inteira, som dos aviões, voz regravada. Aguardando o Victor assistir de manhã. Nada publicado. Pendente: aprovação e nome final do canal.

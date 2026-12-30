@@ -416,3 +416,7 @@ Every Short opens with its strongest moment in the first 2 to 3 seconds: the mos
 ## Voice setting (December 29, 2026)
 
 Victor asked for a voice as close as possible to the recorded one. Use VictorCD1, eleven_v4, similarity 0.95, stability 0.6, almost no acting tags (at most one or two light ones). Check the median pitch before editing: the MKUltra narration sits around 115 to 118 Hz.
+
+## Content idea saved (Victor, December 29, 2026): true war stories
+
+Real stories of real heroes and real military actions, told like a short documentary ("contar histórias reais de heróis reais, não só heróis fictícios"). It fits the Operational History series, so it does not change the niche. Condition from Victor: only if it works and does not feel out of place. Rules: every person and event confirmed by at least two solid sources (medal citations, official unit histories, national archives); no invented dialogue; no AI faces of real people; respect for the dead and for families; the story keeps a machine, a mission or a tactic at its center.
