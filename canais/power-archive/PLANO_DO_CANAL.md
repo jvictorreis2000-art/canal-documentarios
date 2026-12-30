@@ -420,3 +420,7 @@ Victor asked for a voice as close as possible to the recorded one. Use VictorCD1
 ## Content idea saved (Victor, December 29, 2026): true war stories
 
 Real stories of real heroes and real military actions, told like a short documentary ("contar histórias reais de heróis reais, não só heróis fictícios"). It fits the Operational History series, so it does not change the niche. Condition from Victor: only if it works and does not feel out of place. Rules: every person and event confirmed by at least two solid sources (medal citations, official unit histories, national archives); no invented dialogue; no AI faces of real people; respect for the dead and for families; the story keeps a machine, a mission or a tactic at its center.
+
+## Sound rule (December 30, 2026)
+
+Victor found the sound effects harsh. From now on: effects and aircraft sounds stay about 8 dB below the voice, nothing above 2.2 kHz, gradual entrances, at most one transition sound every 7 seconds. Code: `pa001_f82/suave.py`.

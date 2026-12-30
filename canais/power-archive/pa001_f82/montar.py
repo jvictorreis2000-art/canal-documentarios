@@ -244,9 +244,9 @@ def quadro(n):
     return q
 def som():
     import som_ep001 as S
-    n = int(DUR*S.SR); v = np.zeros((n, 2)); S.soma(v, S.voz_ok(S.ler(AQ+'narracao/narracao_g.wav')), 0); fx = S.efeitos(sorted(EVENTOS), n)
+    n = int(DUR*S.SR); v = np.zeros((n, 2)); S.soma(v, S.voz_ok(S.ler(AQ+'narracao/narracao_g.wav')), 0); import suave; fx = suave.efeitos(S, EVENTOS, n)
     mx = v+fx+S.cama([(0, N['pre'], 't1_tensao'), (N['pre'], em('Then came'), 't2_investigacao'), (em('Then came'), DUR, 't1_tensao')], [], [], v)*1.25
-    from aeronaves import aeronaves; mx = mx+aeronaves(S, v, em, N['pre'], AQ+'sons/'); print(S.grava(mx, AQ+'render/som.wav'))
+    from aeronaves import aeronaves; mx = mx+suave.avioes(S, aeronaves(S, v, em, N['pre'], AQ+'sons/')); print(S.grava(mx, AQ+'render/som.wav'))
 def parte(a):
     k, i, j = a; from render import ffw
     p = ffw(f'{AQ}render/v{k}.mp4', W, H, 22)
@@ -264,4 +264,4 @@ if __name__ == '__main__':
     c = np.linspace(0, NQ, 9).astype(int)
     with Pool(4, maxtasksperchild=1) as p: p.map(parte, [(k, c[k], c[k+1]) for k in range(8)], chunksize=1)
     open(AQ+'render/lista.txt', 'w').write(''.join(f"file 'v{k}.mp4'\n" for k in range(8))); som(); os.makedirs(AQ+'saida', exist_ok=True)
-    subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',AQ+'render/lista.txt','-i',AQ+'render/som.wav','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',AQ+'saida/pa001_f82_v2.mp4'], check=True); print('pronto')
+    subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',AQ+'render/lista.txt','-i',AQ+'render/som.wav','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',AQ+'saida/pa001_f82_v3.mp4'], check=True); print('pronto')
