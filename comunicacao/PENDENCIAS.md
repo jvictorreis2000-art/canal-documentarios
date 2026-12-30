@@ -69,3 +69,5 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 
 **Shorts do MKUltra: ADIADOS (29/12/2026, decisão do Victor).** Não postar agora; guardar para quando o canal tiver mais visualizações. Os 4 arquivos e textos continuam prontos em `episodios/ep001/`. O Victor confirmou que nenhum foi enviado ao YouTube: nada sai sozinho.
 **Regra nova para Shorts (Victor):** prêmio no começo. Cena mais forte nos primeiros 2 a 3 s, depois a história do zero até chegar nela.
+
+**Próxima etapa (Victor, 29/12/2026):** depois de finalizar os Shorts do Power Archive, organizar a criação dos agentes. A conversa separada pode ler tudo por este repositório.
