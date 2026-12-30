@@ -7,7 +7,8 @@ def planos():
         P.append((max(0, t-.04) if t > .1 else 0., d)); [EVENTOS.append((t+(s[1] if isinstance(s, tuple) else 0), s[0] if isinstance(s, tuple) else s)) for s in sons]
     G = [w[1] for w in PAL[:N['n_gancho']]]; Z, FL = 'zoom', 'flash'
     # ---- 0 a 3 s: ação pura
-    p(0, pancada(entra(acao('frente', .3, 1.12, 1.0, (.5, .42), trem=9), FL, .8), .38, .9), 'impacto')
+    LOOP = I('And the end')-.04      # o último plano termina no quadro exato em que o primeiro começa: o vídeo emenda sozinho
+    p(0, pancada(acao('frente', (DUR-LOOP)*1.25, 1.12, 1.22, (.5, .42), trem=(0, 9)), .38, .9), 'impacto')
     p(G[3], pancada(entra(acao('combate', .9, 1.0, 1.35, (.5, .5), (.6, .36), trem=8), FL), G[4]-G[3]), 'impacto_leve')
     p(G[5], entra(acao('frente', 3.55, 1.0, 1.1, trem=10), Z, .6), 'whoosh')
     # ---- o que é
@@ -53,7 +54,4 @@ def planos():
     a = I('the last propeller'); p(a, pancada(entra(acao('frente', 1.0, 1.55, 1.2, (.8, .48), (.5, .45)), FL), I('propeller')-a), 'impacto_leve')
     p(I('the Air Force', 2), entra(foto('rasante', FAF+' · KOREAN WAR', 1.3, 1.0, (.6, .5), par=2), 'dir'), 'whoosh'); p(I('bought in'), entra(foto('producao', 'USAF PHOTO · 1948', 1.0, 1.35, (.4, .25), (.55, .4), par=2), Z), 'zoom')
     p(I('Two planes in'), entra(acao('cabines', .2, 1.15, 1.0), 'cima'), 'whoosh')
-    a = I('And the end'); p(a, entra(acao('frente', 2.75, 1.0, 1.0, trem=8), FL), 'impacto')
-    b0 = acao('montanha', .2, 1.05, 1.2)
-    def final(q, t, D, n): b0(q, t, D, n); q[:] = (q*.62).astype(np.uint8); letrao(q, [('WHAT SHOULD', 150, OFF), ('WE OPEN NEXT?', 150, AMAR)], t, 820); esc(q, 'POWER ARCHIVE', W/2, 1130, 58, OFF, 'mono', ease((t-.35)/.2), sombra=.8)
-    final.classe = 'ia'; p(VOZ+.1, entra(final, Z), 'impacto'); return P
+    p(I('And the end'), entra(acao('frente', 0, 1.0, 1.12, (.5, .5), (.5, .42), trem=(7, 0)), FL, saida=False), 'impacto_leve'); return P

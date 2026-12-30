@@ -12,7 +12,7 @@ hx = lambda s: tuple(int(s[i:i+2], 16) for i in (5, 3, 1))
 GRAF, OFF, VERDE, VERM, LINHA = map(hx, ('#14181A', '#EDEAE0', '#8FA37A', '#D0402F', '#5E6E5A'))
 PY, PH = 0, 1920             # a imagem ocupa a tela toda
 TY, LY, SY = 366, 1290, 1480 # topo das etiquetas, altura da legenda, altura do crédito da foto
-N = json.load(open(AQ+'narracao/palavras_4.json')); PAL = N['palavras']; VOZ = N['duracao']; FIM = 1.75; DUR = round((VOZ+.15+FIM)*FPS)/FPS
+N = json.load(open(AQ+'narracao/palavras_4.json')); PAL = N['palavras']; VOZ = N['duracao']; FIM = .05; DUR = round((VOZ+.15+FIM)*FPS)/FPS
 lin = lambda x: min(1., max(0., x)); ease = lambda x: lin(x)**2*(3-2*lin(x)); sai = lambda x: 1-(1-lin(x))**3
 def em(frase, n=1):
     """instante em que começa a n-ésima ocorrência da frase"""
@@ -244,9 +244,10 @@ def quadro(n):
     return q
 def som():
     import som_ep001 as S
-    n = int(DUR*S.SR); v = np.zeros((n, 2)); S.soma(v, S.voz_ok(S.ler(AQ+'narracao/narracao_4.wav')), 0); import suave; fx = suave.efeitos(S, EVENTOS, n)
-    mx = v+fx+S.cama([(0, N['pre'], 't1_tensao'), (N['pre'], em('Then came'), 't2_investigacao'), (em('Then came'), DUR, 't1_tensao')], [], [], v)*1.25
-    from aeronaves import aeronaves; mx = mx+suave.avioes(S, aeronaves(S, v, em, N['pre'], AQ+'sons/')); print(S.grava(mx, AQ+'render/som.wav'))
+    n0 = int(DUR*S.SR); n = n0+3*S.SR; v = np.zeros((n, 2)); S.soma(v, S.voz_ok(S.ler(AQ+'narracao/narracao_4.wav')), 0); import suave; fx = suave.efeitos(S, EVENTOS, n)
+    mx = v+fx+S.cama([(0, N['pre'], 't1_tensao'), (N['pre'], em('Then came'), 't2_investigacao'), (em('Then came'), n/S.SR, 't1_tensao')], [], [], v)*1.25
+    from aeronaves import aeronaves; mx = mx+suave.avioes(S, aeronaves(S, v, em, N['pre'], AQ+'sons/')); k = int(1.0*S.SR); cauda = mx[n0:n0+k]*np.linspace(1, 0, k)[:, None]; mx = mx[:n0].copy(); mx[:k] += cauda      # o som do fim continua no começo (repetição sem emenda)
+    print(S.grava(mx, AQ+'render/som.wav'))
 def parte(a):
     k, i, j = a; from render import ffw
     p = ffw(f'{AQ}render/v{k}.mp4', W, H, 22)
@@ -264,4 +265,4 @@ if __name__ == '__main__':
     c = np.linspace(0, NQ, 9).astype(int)
     with Pool(4, maxtasksperchild=1) as p: p.map(parte, [(k, c[k], c[k+1]) for k in range(8)], chunksize=1)
     open(AQ+'render/lista.txt', 'w').write(''.join(f"file 'v{k}.mp4'\n" for k in range(8))); som(); os.makedirs(AQ+'saida', exist_ok=True)
-    subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',AQ+'render/lista.txt','-i',AQ+'render/som.wav','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',AQ+'saida/pa001_f82_v4.mp4'], check=True); print('pronto')
+    subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',AQ+'render/lista.txt','-i',AQ+'render/som.wav','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',AQ+'saida/pa001_f82_v5.mp4'], check=True); print('pronto')

@@ -81,3 +81,5 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 - Na publicação, marcar SIM em "conteúdo alterado ou sintético".
 
 **30/12/2026:** o Victor viu a versão 4 do F-82 e gostou muito ("agora ficou muito bom"). Esse estilo vira o padrão dos próximos Shorts do Power Archive. Falta: nome final do canal e publicação (feita pelo Victor). Próxima etapa: agentes.
+
+**30/12/2026, decisão do Victor:** não existe segundo canal. Os vídeos militares saem no **Has Anyone Told You This?**. "Power Archive" é só o nome interno da pasta. Todo Short termina emendando no começo (looping), sem tela final. **Claude do app:** avisar quem escreveu o conceito do Power Archive e conferir se a apresentação do canal combina com os dois assuntos.

@@ -7,7 +7,7 @@ def acao(arq, ini=0., z=1.0, z1=1.08, f0=(.5, .5), f1=None, vel=1.25, trem=5, et
     f1 = f1 or f0
     def d(q, t, D, n):
         i = min(120, max(0, int(round((ini+t*vel)*24)))); im = ia_(arq, i); k = t/max(D, .01); e = (z+(z1-z)*k)*1.03; fx, fy = f0[0]+(f1[0]-f0[0])*k, f0[1]+(f1[1]-f0[1])*k
-        dx, dy = trem*np.sin(n*1.9)+trem*.6*np.sin(n*3.1), trem*np.cos(n*2.3); X = np.clip(W/2-fx*W*e+dx, W-W*e, 0); Y = np.clip(H/2-fy*H*e+dy, H-H*e, 0)
+        tr = trem if not isinstance(trem, tuple) else trem[0]+(trem[1]-trem[0])*k; dx, dy = tr*np.sin(n*1.9)+tr*.6*np.sin(n*3.1), tr*np.cos(n*2.3); X = np.clip(W/2-fx*W*e+dx, W-W*e, 0); Y = np.clip(H/2-fy*H*e+dy, H-H*e, 0)
         p = cv2.warpAffine(im, np.float32([[e, 0, X], [0, e, Y]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
         p = (p-128)*1.08+128; g = p.mean(-1, keepdims=True); p = g+(p-g)*1.08; y = np.arange(H, dtype=np.float32); s = (1-.35*np.clip((y-1050)/400, 0, 1))[:, None, None]
         q[:] = np.clip(p*s*vinh(W, H)+grao(n//2 % 5)*.6, 0, 255).astype(np.uint8)
@@ -18,7 +18,7 @@ def borra(q, dx, dy):
     L = max(abs(dx), abs(dy)); k = int(L) | 1
     if k < 3: return
     s = cv2.resize(q, (W//2, H//2), interpolation=cv2.INTER_AREA); k = max(3, (k//2) | 1); s = cv2.blur(s, (k, 1) if abs(dx) > abs(dy) else (1, k)); q[:] = cv2.resize(s, (W, H), interpolation=cv2.INTER_LINEAR)
-def entra(pl, tipo='zoom', forca=1.):
+def entra(pl, tipo='zoom', forca=1., saida=True):
     """começo do plano com movimento: zoom, esq, dir, cima, flash"""
     def d(q, t, D, n):
         pl(q, t, D, n); k = np.exp(-t*15)*forca
@@ -32,7 +32,7 @@ def entra(pl, tipo='zoom', forca=1.):
                 q[:] = cv2.warpAffine(q, np.float32([[1, 0, X], [0, 1, Y]]), (W, H), borderMode=cv2.BORDER_REFLECT_101); borra(q, X*.45, Y*.45)
             if tipo == 'flash': q[:] = cv2.addWeighted(q, 1, np.full_like(q, 255), .22*k, 0)
         r = D-t
-        if 0 < r < .10: z = 1+.16*(1-r/.10); q[:] = cv2.warpAffine(q, np.float32([[z, 0, W/2*(1-z)], [0, z, 850*(1-z)]]), (W, H), flags=cv2.INTER_LINEAR)
+        if saida and 0 < r < .10: z = 1+.16*(1-r/.10); q[:] = cv2.warpAffine(q, np.float32([[z, 0, W/2*(1-z)], [0, z, 850*(1-z)]]), (W, H), flags=cv2.INTER_LINEAR)
     d.classe = pl.classe; return d
 def pancada(pl, *ts, f=1.):
     """tranco + zoom seco em cada instante"""

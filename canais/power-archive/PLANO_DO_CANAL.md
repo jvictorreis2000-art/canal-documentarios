@@ -1,3 +1,9 @@
+> **DECISION (December 30, 2026, Victor):** there is no second channel. This content is published on **Has Anyone Told You This?** (@HasAnyoneToldYouThis). "Power Archive" is only the internal name of this folder.
+>
+> **Loop rule for Shorts:** no end card. The last shot ends on the exact frame where the first shot begins, and the sound of the end continues into the start.
+>
+> **No calls to action (Victor):** never ask to subscribe, like, comment or answer a question, neither on screen nor in the voice. Retention must feel organic.
+
 **POWER ARCHIVE**
 
 Military Power,  
