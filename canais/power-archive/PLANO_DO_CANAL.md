@@ -406,3 +406,13 @@ Still open:
 ## Update, December 29, 2026 (Victor's decision): the reward comes first
 
 Every Short opens with its strongest moment in the first 2 to 3 seconds: the most striking image plus one line taken from later in the same narration. Then the story starts from zero and reaches that moment again, now with context. The opening line must be true, must be paid off later in the video, and never uses a death or a victim as bait.
+
+---
+
+## Video idea saved (Victor, December 29, 2026)
+
+**The five most powerful aircraft and their greatest feats** (Victor's words: "As cinco aeronaves mais fortes e os seus maiores feitos"). Status: idea, not researched. To define before writing: what "most powerful" means (engine power, payload, speed or combat record), so the list can be proven with sources.
+
+## Voice setting (December 29, 2026)
+
+Victor asked for a voice as close as possible to the recorded one. Use VictorCD1, eleven_v4, similarity 0.95, stability 0.6, almost no acting tags (at most one or two light ones). Check the median pitch before editing: the MKUltra narration sits around 115 to 118 Hz.
