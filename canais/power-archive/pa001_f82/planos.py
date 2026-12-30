@@ -8,9 +8,9 @@ def planos():
     ac = I('And it was real')
     # prêmio no começo: a vitória na Coreia em três cortes rápidos, e só então a história do zero
     G = [w[1] for w in PAL[:N['n_gancho']]]
-    p(0, batida(rotulo(foto('rasante', FAF, 1.1, 1.3), ('KOREA · 1950', .1, 60, 62)), .02), 'impacto')
-    p(G[3], batida(foto('voo_coreia', FAF+' · KOREA, 1951', 1.0, 1.16), .02), 'whoosh')
-    p(G[4], batida(foto('voo_coreia', FAF+' · KOREA, 1951', 1.7, 2.0), .02), 'impacto_leve')
+    p(0, batida(rotulo(foto('rasante', FAF+' · KOREAN WAR', 1.0, 1.12, (.5, .5)), ('KOREA', .1, 60, 62)), .02), 'impacto')
+    p(G[3], batida(foto('voo_coreia', FAF+' · KOREA, 1951', 1.0, 1.1, (.24, .5), (.3, .5)), .02), 'whoosh')
+    p(G[4], batida(foto('voo_coreia', FAF+' · KOREA, 1951', 1.9, 2.1, (.1, .42)), .02), 'impacto_leve')
     p(N['pre'], foto('nasa_helices', FNASA+' · 1949', 1.0, 1.12, (.5, .5)), 'whoosh')
     p(I('flying as one'), foto('formacao', FAF, 1.0, 1.1), 'whoosh')
     p(ac, batida(foto('nasa_helices', FNASA+' · 1949', 1.75, 1.95, (.52, .42)), I('real')-ac), ('impacto_leve', I('real')-ac))
@@ -30,7 +30,7 @@ def planos():
     a = I('Then came'); p(a, rotulo(filme('mapa_coreia', 'U.S. AIR FORCE FILM', z=1.1, z1=1.35, fx=.55, fy=.5), ('KOREA', I('Korea')-a, 60, 62)), 'impacto')
     a = I('On June'); p(a, rotulo(filme('tropas', 'U.S. AIR FORCE FILM', z=1.05, z1=1.15), ('JUNE 27, 1950', .05, 60, 54)), 'maquina')
     p(I('an F-82 crew'), foto('esquadrao68', FAF, 1.0, 1.12), 'whoosh')
-    a = I('first American'); p(a, batida(rotulo(foto('voo_coreia', FAF+' · KOREA, 1951', 1.05, 1.22), ('FIRST U.S. AIR-TO-AIR VICTORY', .05, 60, 42)), .02), 'impacto')
+    a = I('first American'); p(a, batida(rotulo(foto('voo_coreia', FAF+' · KOREA, 1951', 1.0, 1.05, (.2, .5), (.75, .5)), ('FIRST U.S. AIR-TO-AIR VICTORY', .05, 60, 42)), .02), 'impacto')
     a = I('But jets'); p(a, rotulo(filme('jatos2', 'U.S. AIR FORCE FILM', z=1.1, z1=1.2, fy=.7), ('F-80 JETS', .05, 60, 50)), 'whoosh')
     a = I('The Twin Mustang'); p(a, foto('producao', 'USAF PHOTO · 1948', 1.25, 1.1, (.45, .5)), 'zoom')
     a = I('the last propeller'); p(a, rotulo(foto('formacao', FAF, 1.0, 1.12), ('LAST PROPELLER FIGHTER', .05, 60, 46), ('BOUGHT IN QUANTITY', I('bought')-a, 140, 46)), ('whoosh', 0))

@@ -62,13 +62,17 @@ def tom(im, auto=True):
     g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32)
     if auto: a, b = np.percentile(g, [1, 99]); g = np.clip((g-a)/(b-a+1e-3), 0, 1)*232+8
     return np.clip(np.stack([g*.95+3, g*1.0+3, g*.97+2], -1), 0, 255).astype(np.uint8)
+CORES = {'voo_coreia', 'rasante', 'producao'}     # fotos coloridas de época: mantêm a cor
+def cor(im):
+    f = im.astype(np.float32); g = f.mean(-1, keepdims=True); a, b = np.percentile(g, [.5, 99.5]); f = g+(f-g)*.88
+    return np.clip(np.clip((f-a)/(b-a), 0, 1)**1.04*238+6, 0, 255).astype(np.uint8)
 @functools.lru_cache(None)
 def foto_(arq):
     im = cv2.imread(AQ+'fotos/'+arq+'.jpg'); assert im is not None, arq
     k = 2400/im.shape[1]
     if k < 1: im = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
     p = cv2.imread(AQ+'fotos/profundidade/'+arq+'.png', 0); p = cv2.resize(p, (im.shape[1]//4, im.shape[0]//4)).astype(np.float32)/255-.5 if p is not None else None
-    return tom(im), p
+    return (cor if arq in CORES else tom)(im), p
 @functools.lru_cache(None)
 def clipe_(arq):
     c = cv2.VideoCapture(AQ+'clipes/'+arq+'.mp4'); Q = []
