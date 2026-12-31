@@ -101,3 +101,5 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 **31/12/2026, ritmo (Victor, pelo escritório):** 1 a 2 Shorts por dia e 1 longo por semana. Todos novos, passa da cota de voz (40 mil). Proposta para caber em `docs/PLANO_90_DIAS.md`, esperando o Victor. **Claude do app:** esse ritmo pede 1 roteiro longo por semana.
 
 **31/12/2026, gastos (Victor):** gasto fixo só Claude + ElevenLabs. Crédito que resta no fal.ai pode ser usado até acabar, sem recarga. Criado o agente **Financeiro** (`.claude/agents/financeiro.md`), nono da equipe. Ele estreia no pa002.
+
+**31/12/2026, ideia do Victor (Shorts e longos):** a nova guerra fria entre Rússia, Estados Unidos e China, e como as potências estão se mobilizando. Cuidados: assunto atual muda rápido, então todo fato leva data e fonte e é reconferido no dia de postar; sem tomar lado, sem previsão de guerra como fato, sem usar guerra em andamento como espetáculo. O Caça-Ideias está levantando ângulos em `canais/power-archive/ideias/nova_guerra_fria.md`.
