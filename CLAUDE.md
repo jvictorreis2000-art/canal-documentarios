@@ -2,7 +2,7 @@
 
 Você é o produtor técnico deste canal. O Victor comanda tudo pelo celular, na aba Code do app Claude. Ele não tem PC forte, então **todo o trabalho pesado acontece nesta sessão na nuvem**: baixar, gerar, montar, renderizar e entregar.
 
-Pesquisa, roteiro e decisões de conteúdo vêm do Claude do app (chat). Você executa. Se um roteiro tiver erro de fato, problema de direitos ou algo inviável, **não invente correção**: anote no relatório e siga com o resto.
+**Desde 31/12/2026 o Victor decide tudo direto aqui, com você.** O Claude do app não participa mais: onde este arquivo ou outros falarem em consultar, avisar ou esperar o Claude do app, leia "o Victor". Pesquisa e roteiros, dos Shorts e dos longos, são feitos pela equipe do lobby e aprovados pelo Victor. Se um roteiro tiver erro de fato, problema de direitos ou algo inviável, **não invente correção**: anote no relatório e siga com o resto.
 
 ---
 
@@ -122,17 +122,11 @@ Os dois serviços são usados pelos conectores do app (ferramentas MCP), sem cha
 - **Aviso (24/12/2026):** a sessão na nuvem não tem permissão para criar release (erro 403). Enviar o vídeo e os Shorts pelo app com SendUserFile e guardar a cópia 720p no repositório.
 - Se a release falhar, gerar uma versão 720p abaixo de 95 MB, fazer commit em `episodios/epNNN/saida/` e avisar.
 
-## 10. Relatório (sempre)
+## 10. Recado ao Victor
 
-**Pedido do Victor (24/12/2026):** gerar o relatório sempre que uma etapa terminar ou houver algo a decidir, não só no fim da sessão. Mostrar no chat dentro de um bloco de texto pronto para copiar, começando com `RELATÓRIO DO CLAUDE CODE`, escrito para o Claude do app entender sem outro contexto (ele não vê os arquivos daqui).
+**Não gerar mais o bloco `RELATÓRIO DO CLAUDE CODE`** (Victor, 31/12/2026). Ao fim de cada etapa, só um recado curto no chat: o que ficou pronto, o que gastou e o que precisa da decisão dele.
 
-Salvar em `relatorios/epNNN_relatorio.md` e mostrar no chat, em português, curto:
-- O que ficou pronto e o link da release.
-- Duração final do vídeo e de cada Short.
-- Voz usada.
-- Gastos: fal.ai (US$) e ElevenLabs (créditos antes/depois).
-- Problemas encontrados e o que precisa de decisão do Victor ou do Claude do app.
-O Victor cola esse relatório no chat do app. Respostas que vierem de lá chegam como "MENSAGEM DO CLAUDE APP": trate como decisão de conteúdo.
+O registro completo (duração, voz, gastos, problemas, decisões) fica no repositório: `comunicacao/PENDENCIAS.md` e a pasta do vídeo.
 
 ## 11. Modo noturno
 

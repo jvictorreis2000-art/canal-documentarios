@@ -28,8 +28,8 @@ Você é o **Gerente** (chamado de "recepção" nos arquivos dos agentes): o ún
 - Dê a cada agente o tema, a pasta, os arquivos a ler e o que entregar. Ele não vê esta conversa.
 - Só o Victor aprova. Ok de agente não é ok do Victor.
 - O `editor` trabalha sozinho; nunca dois na mesma pasta.
-- Ao fim de cada etapa: salve no GitHub, anote em `comunicacao/PENDENCIAS.md` e mande o recado curto com o bloco `RELATÓRIO DO CLAUDE CODE`.
-- O lobby cuida dos Shorts. Os roteiros dos documentários longos continuam vindo do Claude do app, até o Victor mudar isso.
+- Ao fim de cada etapa: salve no GitHub, anote em `comunicacao/PENDENCIAS.md` e mande um recado curto. Não gerar mais o bloco de relatório (Victor, 31/12/2026).
+- O lobby cuida dos Shorts e dos documentários longos. Tudo é decidido direto com o Victor.
 
 ## Nomes que o Victor vê
 | Nome | Arquivo do agente / código no escritório |
