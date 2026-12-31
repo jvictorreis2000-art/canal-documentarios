@@ -106,7 +106,7 @@ def sombra():
     y = np.arange(H, dtype=np.float32); a = 1-.22*np.clip(1-(y-330)/220, 0, 1); b = 1-.42*np.clip((y-1180)/240, 0, 1); return (a*b)[:, None, None]
 def moldura(q, p, n, fonte_txt):
     q[:] = np.clip(p.astype(np.float32)*vinh(W, H)*sombra()+grao(n//2 % 5), 0, 255).astype(np.uint8)
-    if fonte_txt: esc(q, fonte_txt, W/2, SY, 25, OFF, 'mono', .85, 'c', .8)
+    if fonte_txt: esc(q, fonte_txt, W/2, SY, 34, OFF, 'mono', .92, 'c', .95)
 def completa(p, Y, h):
     """onde a imagem não alcança, o próprio céu/chão continua, desfocado aos poucos"""
     if Y <= 0 and Y+h >= H: return p

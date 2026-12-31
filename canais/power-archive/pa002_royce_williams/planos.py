@@ -1,6 +1,6 @@
 # lista de planos do Royce Williams (lido por montar.py). EVENTOS = sons. MUDO = trechos sem legenda (o letreiro já diz)
 LEY, OSB = 'U.S. NAVY FILM · USS LEYTE · DEC 1950', 'U.S. NAVY FILM · JAN 1951'
-BA, OKI, DV = 'U.S. NAVY F9F PANTHERS · 1950', 'U.S. NAVY FILM · OKINAWA, 1945', 'VIDEO BY AUSTIN ROONEY, VIA DVIDS'
+BA, OKI, DV = 'F9F PANTHERS (BLUE ANGELS) · 1950', 'U.S. NAVY FILM · OKINAWA, 1945', 'VIDEO BY AUSTIN ROONEY, VIA DVIDS'
 EVENTOS, MUDO = [], []
 
 # ---------- desenhos ----------
@@ -21,7 +21,7 @@ def tarjas(base, t2):
             y = 570+i*160; esc(q, s, W/2, y, 124, op=sai((t-.04*i)/.15), sombra=.8); w = tx(s, 124).shape[1]+30; k = sai((t-t2-i*.16)/.17); cx(q, W/2-w/2, y-66, W/2-w/2+w*k, y+66, (8, 8, 8), 1)
             if 0 < k < 1: cx(q, W/2-w/2+w*k-8, y-66, W/2-w/2+w*k, y+66, VERM, 1)
     d.classe = 'graf'; return d
-P7 = [(.50, .30), (.30, .40), (.70, .40), (.18, .53), (.82, .53), (.38, .56), (.62, .56)]
+P7 = [(.50, .32), (.30, .41), (.70, .41), (.18, .53), (.82, .53), (.38, .56), (.62, .56)]
 def sete(base, tm, some=None):
     """sete silhuetas aparecem uma a uma; em 'some' uma é atingida e sai da formação"""
     def d(q, t, D, n):
@@ -61,7 +61,7 @@ def furos(tc, tt):
         z = .98-.16*ease(t/D); e = max(z, W/1500); X0, Y0 = W/2-750*e+10*np.sin(t*1.3), H/2-1250*e; q[:] = np.clip(cv2.warpAffine(a, np.float32([[e, 0, X0], [0, e, Y0]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)*vinh(W, H)*sombra()+grao(n//2 % 5), 0, 255).astype(np.uint8)
         g = 1+.18*np.exp(-max(0, t-tt)*7)*(t >= tt); w = 560; esc(q, str(N_), W/2, 1215, 250, AMAR if t >= tt else OFF, sombra=.9, esca=g)
         if t >= tt: esc(q, 'HOLES', W/2, 1420, 150, op=sai((t-tt)/.12), sombra=.95)
-        esc(q, 'ILLUSTRATION', 54, 345, 32, OFF, 'mono', .8, 'e', .8)
+        tarja(q, 'ILLUSTRATION', 54, 345, 32)
     d.classe = 'graf'; return d
 def anos(base, tf):
     """os anos correm de 1952 até passar de 50 anos de silêncio"""
@@ -103,7 +103,7 @@ def citar(base, tm):
             y = Y0+40+[0, 140, 280][i]; p = lin((t-tm)/.45) if i == 1 else 0
             if p > 0: cx(q, 90, y-68, 90+(tx(s, tam).shape[1]+6)*p, y+70, AMAR, .9)
             esc(q, s, 96, y, tam, GRAF, 'b' if i == 1 else 's', k, 'e')
-        esc(q, 'Spoken at the Medal of Honor ceremony', 96, Y0+425, 32, GRAF, 'mono', .8*k, 'e')
+        esc(q, 'Hall of Heroes induction, Pentagon', 96, Y0+425, 32, GRAF, 'mono', .8*k, 'e')
     d.classe = 'doc'; return d
 def placar(base, t3, t4, tn, tq):
     """citação da medalha x filmes da Marinha: os dois números lado a lado, sem escolher um"""
@@ -155,7 +155,7 @@ def planos():
     S7 = sete(escurece(foto('mig', '', 1.18, 1.3, (.55, .5), par=0), .5, 2), -2, I('hits one')-I('By his'))
     a = I('By his'); p(a, S7, ('impacto_leve', I('hits one')-a))
     S6 = sete(escurece(foto('mig', '', 1.3, 1.45, (.55, .5), par=0), .32, 2), -2, -2)
-    f6 = d1[0]+(6.02-4.47); p(d1[0], S6); p(f6+.04, fala('w1_seis', 6.02, 1.08, 1.2, .36));
+    f6 = d1[0]+(6.02-4.47); p(d1[0], selo(S6, 'VOICE: ROYCE WILLIAMS', 0., 418, tam=56)); p(f6+.04, fala('w1_seis', 6.02, 1.08, 1.2, .36));
     # o projétil e a volta
     a = I('Then comes'); p(a, pancada(entra(A(.1, 1.5, 1.9, (.42, .46), (.4, .47), trem=8), FL), .32), ('impacto', .32))
     p(I('Heading back'), entra(A(2.0, 1.0, 1.22, (.5, .45), trem=(8, 5)), 'dir'), 'whoosh')
