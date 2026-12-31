@@ -87,6 +87,7 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 **31/12/2026, lobby de agentes criado (pedido do Victor):** 7 agentes em `.claude/agents/`, recepção em `.claude/skills/lobby/`, regras em `docs/MODO_DE_OPERAR.md` e proposta em `docs/PLANO_90_DIAS.md`.
 - Testado: só o olheiro. Os outros seis ainda não rodaram.
 - Ideias do teste (fatos por confirmar): 1) Royce Williams contra 7 MiG-15; 2) SR-71 avariado e os caças suecos, 1987; 3) Pardo's Push; 4) B-52 sem cauda, 1964; 5) Bernard Fisher em A Shau, 1966. Recomendada: a 1.
-- Rede: navy.mil, af.mil, dvidshub.net, youtube.com e support.google.com não abrem. Sem as fontes oficiais, o pesquisador não consegue fechar os fatos.
+- Rede: o Victor liberou os sites. Abrem: dvidshub.net, youtube.com e support.google.com. navy.mil e af.mil recusam acesso automático (erro do próprio site): usar DVIDS, archive.org e catalog.archives.gov.
+- **Depoimento real encontrado** para a ideia 1: vídeo da Marinha em que Royce Williams conta o combate, https://www.dvidshub.net/video/650219/ (conferir licença e uso no dossiê).
 - **Claude do app:** nos Shorts, pesquisa e roteiro passam para o lobby. Longos continuam com você, até o Victor mudar.
-- Falta o Victor decidir: tema do próximo Short, ritmo de postagem e liberação dos sites.
+- Falta o Victor decidir: tema do próximo Short e ritmo de postagem.

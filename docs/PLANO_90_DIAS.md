@@ -17,7 +17,7 @@
 Os marcos são de trabalho e aprendizado. Visualização e inscrito ninguém garante.
 
 ## Ganhar dinheiro com o YouTube
-Conferido em 31/12/2026 por resumos de busca das páginas oficiais, sem conseguir abri-las. Reconferir antes de se inscrever.
+Exigência nova de 1/2/2027 lida na página oficial em 31/12/2026. O nível de apoio dos fãs e a exigência antiga vieram de resumo de busca. Reconferir antes de se inscrever.
 
 | Nível | Exigência |
 | --- | --- |

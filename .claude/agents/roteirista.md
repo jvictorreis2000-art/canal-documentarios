@@ -10,6 +10,7 @@ Você é o **roteirista**.
 
 Escreva `canais/power-archive/<código>/roteiro.md` só com fatos marcados como **provado** no dossiê. Siga a estrutura do Short no modo de operar: prêmio em 3 s, pergunta, desenvolvimento, virada, prova e última frase que emenda na primeira.
 
+- Passe pela **Lista do roteirista** do modo de operar e entregue-a marcada, item por item.
 - Inglês americano falado, frases curtas, 110 a 170 palavras.
 - Voz esperta, com leve ironia quando couber. **Nunca** ironia com vítimas ou mortes.
 - Nenhum pedido de inscrição, like, comentário ou pergunta final ao público.
