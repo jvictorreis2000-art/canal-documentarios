@@ -81,7 +81,7 @@ O YouTube não paga conteúdo repetitivo ou feito em massa, com ou sem IA.
 - **Lacunas:** procurar o que o público pede ou reclama nos comentários de canais parecidos e ninguém explica direito.
 - **Do Short ao longo:** ligar pelo campo de vídeo relacionado, ao postar. Nunca com pedido dentro do vídeo.
 - **Conteúdo:** Shorts abrem a porta; os temas que forem melhor viram documentário longo.
-- **Frequência proposta, ainda sem ok do Victor:** 2 Shorts por semana e 1 longo por mês. Qualidade antes de quantidade.
+- **Frequência decidida pelo Victor (31/12/2026):** 1 a 2 Shorts por dia e 1 longo por semana. Qualidade antes de quantidade: sem vídeo bom, não se posta.
 - **Séries, para dar vontade de ver o próximo:** máquinas militares, operações históricas, heróis reais.
 
 ## Limites

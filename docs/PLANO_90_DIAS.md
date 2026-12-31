@@ -5,8 +5,9 @@
 **Posição:** histórias militares e investigações reais, com prova na tela e ritmo de ação.
 **Espectador:** adulto dos EUA que gosta de história, aviões e "isso aconteceu mesmo?". É hipótese até termos números.
 **Pilares:** máquinas militares, operações históricas, heróis reais, investigações (longos).
-**Ritmo:** 2 Shorts por semana e 1 documentário longo por mês. Subir para 3 Shorts só se a qualidade ficar igual.
-**Custo estimado das imagens:** cerca de US$ 5 por Short (base: F-82), perto de US$ 45 por mês, sem contar os longos.
+**Ritmo (decidido pelo Victor em 31/12/2026):** 1 a 2 Shorts por dia e 1 documentário longo por semana.
+**Conta desse ritmo, por mês:** Shorts todos novos custariam de US$ 150 a 300 em imagens (US$ 5 cada, base F-82) e de 30 a 60 mil créditos de voz. Os longos pedem mais uns 23 mil créditos (5.300 cada, base EP001) e imagens à parte. A cota é de 40 mil.
+**Como caber (proposta, sem ok do Victor):** 1 Short por dia. Por semana, 3 cortados do longo, com a mesma voz, e 4 novos com mais material real. Voz: perto de 40 mil créditos por mês, no limite. Os marcos abaixo foram feitos para o ritmo antigo e serão revistos depois da decisão.
 
 | Período | O que fazer | Marco |
 | --- | --- | --- |
