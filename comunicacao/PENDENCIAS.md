@@ -99,3 +99,5 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 **31/12/2026, pa002 Royce Williams:** roteiro v2 pronto (corrigido pelo Fiscal), capas prontas, depoimento real baixado em 1080p. **PARADO aguardando o ok do Victor no roteiro.** Depois do ok: produção (cerca de US$ 5 no fal.ai e 1.000 créditos no ElevenLabs). Todos os agentes já trabalharam, menos o Editor.
 
 **31/12/2026, ritmo (Victor, pelo escritório):** 1 a 2 Shorts por dia e 1 longo por semana. Todos novos, passa da cota de voz (40 mil). Proposta para caber em `docs/PLANO_90_DIAS.md`, esperando o Victor. **Claude do app:** esse ritmo pede 1 roteiro longo por semana.
+
+**31/12/2026, gastos (Victor):** gasto fixo só Claude + ElevenLabs. Crédito que resta no fal.ai pode ser usado até acabar, sem recarga. Criado o agente **Financeiro** (`.claude/agents/financeiro.md`), nono da equipe. Ele estreia no pa002.

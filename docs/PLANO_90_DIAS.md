@@ -7,6 +7,7 @@
 **Pilares:** máquinas militares, operações históricas, heróis reais, investigações (longos).
 **Ritmo (decidido pelo Victor em 31/12/2026):** 1 a 2 Shorts por dia e 1 documentário longo por semana.
 **Conta desse ritmo, por mês:** Shorts todos novos custariam de US$ 150 a 300 em imagens (US$ 5 cada, base F-82) e de 30 a 60 mil créditos de voz. Os longos pedem mais uns 23 mil créditos (5.300 cada, base EP001) e imagens à parte. A cota é de 40 mil.
+**Regra de gasto (Victor, 31/12/2026):** só Claude + ElevenLabs. O crédito que resta no fal.ai é usado até acabar, sem recarga. Ferramenta nova só quando o canal der retorno.
 **Como caber (proposta, sem ok do Victor):** 1 Short por dia. Por semana, 3 cortados do longo, com a mesma voz, e 4 novos com mais material real. Voz: perto de 40 mil créditos por mês, no limite. Os marcos abaixo foram feitos para o ritmo antigo e serão revistos depois da decisão.
 
 | Período | O que fazer | Marco |

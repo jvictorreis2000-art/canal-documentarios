@@ -21,7 +21,8 @@ Pesquisa, roteiro e decisões de conteúdo vêm do Claude do app (chat). Você e
 3. **Reconstituições (fal.ai):** sem rostos reconhecíveis, sem pessoas reais, sem sangue, violência ou nudez. Toda cena gerada leva a etiqueta `DRAMATIZATION` no canto inferior esquerdo enquanto estiver na tela.
 4. **Chaves de API:** não são necessárias (usamos os conectores). Se um dia existir alguma, nunca escrever chave em arquivo, commit, log ou relatório.
 5. **Gastos:**
-   - fal.ai: liberado. Limite de **US$ 10 por episódio** sem perguntar. Antes de passar disso, pare e pergunte ao Victor.
+   - **Regra do Victor (31/12/2026): o gasto fixo é só Claude + ElevenLabs.** O crédito que já está no fal.ai pode ser usado até acabar, com prioridade para material livre. Não recarregar nem assinar outra ferramenta sem o Victor pedir. Quando acabar, o fal.ai sai da produção.
+   - fal.ai, enquanto houver crédito: limite de **US$ 10 por episódio** sem perguntar. Antes de passar disso, pare e pergunte ao Victor.
    - ElevenLabs: só dentro da cota mensal. Nunca gerar cobrança extra. Confira o saldo antes de cada lote.
    - Nunca repetir uma geração paga só para "tentar de novo" sem motivo claro.
 6. **Nada de publicar no YouTube.** Quem publica é o Victor. Você entrega os arquivos prontos.
