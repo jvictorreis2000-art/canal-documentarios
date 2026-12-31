@@ -135,7 +135,7 @@ documentary.
 - Depth and slow movement on real photos; one strong effect at a time.
 
 - Source shown on screen for archive footage. AI scenes always labeled
-  DRAMATIZATION.
+  SIMULATION.
 
 What changes is the look: POWER ARCHIVE uses its own green, graphite and
 red palette, its own opening and its own thumbnails, so the two channels

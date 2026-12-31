@@ -259,3 +259,9 @@ Vem das 4 melhorias e da referência do Victor (energia do Ei Nerd, no nosso tom
 - **Tema pesado:** título, miniatura, descrição e tags sem imagem chocante, sangue ou corpo. Tratar só de forma documental.
 - **Content ID:** guardar em `licencas.csv` a fonte e a licença de todo trecho de arquivo, para contestar reivindicação indevida ("Domínio público").
 - **Depois de publicar:** conferir em Conteúdo > Restrições se houve reivindicação e avisar o Victor no relatório. O Claude Code não acessa o YouTube Studio: pedir ao Victor que olhe e conte o que aparece, e então preparar a contestação com os dados de `licencas.csv`.
+
+## Lobby de agentes e modo de operar dos Shorts (31/12/2026)
+
+- Pedido de ideia, tema novo, resultado do YouTube ou "lobby": usar a skill `lobby` (`.claude/skills/lobby/SKILL.md`).
+- Regras dos Shorts: `docs/MODO_DE_OPERAR.md`. Nos Shorts ela vale no lugar das regras antigas de tela final e de pedido de inscrição.
+- Agentes: olheiro, analista, pesquisador, roteirista, capista, editor e conferente (`.claude/agents/`).
