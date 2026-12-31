@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escritório do canal</title>
+<meta name="claude:search" content="Escritório ilustrado de uma equipe de agentes que produz vídeos. Mostra um prédio com uma sala por agente, o que cada um está fazendo agora, as decisões pendentes, a etapa de cada vídeo e o diário de trabalho, com atualização ao vivo. Painel de monitoramento, quadro de status.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--sky:#1f3fd1;--deep:#162c96;--ink:#0c1433;--wall:#fff;--sun:#ffd21f;--red:#f0452e;--dim:#9fb0ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sky);color:#fff;color-scheme:dark;font:500 16px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:28px max(16px,5vw)}.in{max-width:1080px;margin:auto}
+h1{font-size:clamp(32px,8vw,48px);line-height:1.05;margin:0}h2{font-size:26px;line-height:1.1;margin:0 0 14px}
+p{margin:0}#sinal{margin-top:8px;color:#dfe6ff}
+#voce{background:var(--sun);color:var(--ink)}#voce li{padding:12px 0;border-top:2px solid #0c143333;font-size:18px;line-height:1.35}
+ul,ol{list-style:none;margin:0;padding:0}
+#predio{background:var(--ink);padding:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border-radius:6px 6px 0 0}
+.telhado{height:34px;margin:0 8%;background:var(--red);clip-path:polygon(6% 0,94% 0,100% 100%,0 100%)}
+.rua{height:14px;background:var(--deep);margin:0 -5vw}
+.sala{appearance:none;border:0;padding:0;text-align:left;font:inherit;color:var(--ink);background:var(--wall);cursor:pointer;display:flex;flex-direction:column;border-radius:3px;overflow:hidden}
+.sala:first-child{grid-column:1/-1}.sala:first-child svg{max-height:none}
+.sala svg{display:block;width:100%;background:var(--luz)}
+.sala div{padding:10px 12px 12px}.sala b{display:block;font-size:18px;line-height:1.2}.sala .t{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.e{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:9px;margin:4px 0;background:#e3e7f5}
+.trabalhando .e{background:var(--sky);color:#fff}.esperando .e{background:var(--sun)}.problema .e{background:var(--red);color:#fff}
+.livre svg,.sem svg{filter:saturate(.25) brightness(.72)}
+.sala:focus-visible,button:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.trabalhando .mao{animation:tec .5s infinite alternate}.trabalhando .tela{animation:pis 2.4s infinite}
+@keyframes tec{to{transform:translateY(-3px)}}@keyframes pis{50%{opacity:.65}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.sala:last-child{grid-column:1/-1}.sala:last-child svg{max-height:none}
+@media(min-width:760px){#predio{grid-template-columns:repeat(4,minmax(0,1fr))}.sala:first-child,.sala:last-child{grid-column:span 1}.sala:first-child svg,.sala:last-child svg{max-height:none}}
+.video{background:#fff;color:var(--ink);padding:16px;border-radius:3px;margin-bottom:12px}.video b{font-size:20px;line-height:1.2}
+.et{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin:12px 0 6px}.et i{height:12px;background:#d5dbf0}.et .f{background:var(--sky)}.et .a{background:var(--sun);outline:2px solid var(--ink)}
+.video small{font-size:14px}
+#diario li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:10px 0;border-top:1px solid #ffffff40}#diario time{color:#cfd9ff;font-size:14px}
+.fundo{background:var(--deep)}
+dialog{border:0;padding:22px;width:min(520px,calc(100vw - 32px));max-height:85vh;overflow:auto;background:#fff;color:var(--ink);color-scheme:light;border-radius:4px}dialog::backdrop{background:#0c1433cc}
+dialog h2{margin-bottom:6px}dialog h3{font-size:16px;margin:16px 0 4px}dialog li{padding:6px 0;border-top:1px solid #d5dbf0}
+.bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.bt button{min-height:46px;padding:0 18px;border:0;border-radius:3px;font:700 16px "Familjen Grotesk",system-ui,sans-serif;background:var(--ink);color:#fff;cursor:pointer}.bt .c{background:#e3e7f5;color:var(--ink)}
+</style></head><body>
+<header class="band"><div class="in"><h1>Escritório do canal</h1><p id="sinal" role="status">Abrindo as portas…</p></div></header>
+<section id="voce" class="band" hidden><div class="in"><h2>Esperando você</h2><ul id="dec"></ul></div></section>
+<main class="band" style="padding-bottom:0"><div class="in"><div class="telhado"></div><div id="predio"></div></div><div class="rua"></div></main>
+<section class="band"><div class="in"><h2>Vídeos em produção</h2><div id="videos"><p>Nenhum vídeo registrado ainda.</p></div></div></section>
+<section class="band fundo"><div class="in"><h2>Diário da equipe</h2><ul id="diario"><li><span></span>Nada anotado ainda.</li></ul></div></section>
+<dialog id="ficha" aria-labelledby="fn"><h2 id="fn"></h2><p id="ff"></p><h3>Agora</h3><p id="fa"></p><h3>Últimas entregas</h3><ul id="fe"></ul><div class="bt"><button id="copiar">Copiar pedido</button><button class="c" id="fechar">Fechar</button></div><p id="aviso" role="status" style="margin-top:10px"></p></dialog>
+<script>{
+const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const G=[
+['recepcao','Gerente','Recebe seus pedidos, chama os agentes e fala com você.','#f0452e','#ffe4b8','lobby, em que pé está tudo?','<path d="M22 84a14 14 0 0 1 28 0z" fill="#ffd21f"/><rect x="33" y="66" width="6" height="6" fill="#0c1433"/><rect x="18" y="84" width="36" height="4" fill="#0c1433"/>'],
+['olheiro','Caça-Ideias','Procura ideias de vídeo com chance de crescer.','#2f8f9d','#bfeaf0','lobby, quero ideias para o próximo vídeo','<path d="M14 40l44-16 5 13-44 16z" fill="#0c1433"/><path d="M36 46l-14 50M38 46l12 50" stroke="#0c1433" stroke-width="4"/>'],
+['analista','Analista de Números','Estuda canais parecidos e lê os nossos números.','#7a4fd0','#ddd2ff','lobby, revisão da semana (vou mandar os prints do Studio)','<rect x="12" y="18" width="54" height="42" fill="#fff"/><path d="M20 52V40h8v12zM34 52V32h8v20zM48 52V24h8v28z" fill="#f0452e"/>'],
+['pesquisador','Pesquisador de Fatos','Confirma os fatos e acha fotos e filmes livres.','#a8552a','#ffd9bd','lobby, pesquisa o tema: ','<rect x="12" y="20" width="44" height="78" fill="#6b7694"/><path d="M12 45h44M12 71h44" stroke="#0c1433" stroke-width="3"/><path d="M29 33h10M29 58h10M29 85h10" stroke="#fff" stroke-width="4"/>'],
+['roteirista','Roteirista','Escreve o roteiro com os fatos confirmados.','#e08a00','#ffedb0','lobby, escreve o roteiro do tema: ','<path d="M14 22h22v28H14zM42 28h20v26H42z" fill="#fff"/><path d="M18 29h14M18 35h14M18 41h9M46 35h12M46 41h12" stroke="#6b7694" stroke-width="2.5"/>'],
+['capista','Criador de Capas','Cria títulos, capas e a frase de abertura.','#d63d86','#ffd0e4','lobby, quero opções de título e capa para: ','<rect x="12" y="20" width="50" height="36" fill="#0c1433"/><path d="M16 52V24h42v28z" fill="#1f3fd1"/><circle cx="48" cy="33" r="5" fill="#ffd21f"/><path d="M16 52l14-16 10 10 6-5 12 11z" fill="#fff"/>'],
+['editor','Editor de Vídeo','Faz a voz, as cenas, o som e a montagem.','#1d6f45','#cfd8ff','lobby, muda isto no vídeo: ','<rect x="10" y="20" width="58" height="36" fill="#0c1433"/><path d="M15 27h26v7H15z" fill="#ffd21f"/><path d="M28 37h34v6H28z" fill="#f0452e"/><path d="M15 46h38v5H15z" fill="#9fb0ea"/>'],
+['conferente','Fiscal de Qualidade','Procura erros antes de algo chegar em você.','#33405f','#d6f0e2','lobby, confere de novo: ','<circle cx="36" cy="38" r="17" fill="#fff" stroke="#0c1433" stroke-width="6"/><path d="M48 51l16 18" stroke="#0c1433" stroke-width="8"/><path d="M28 38l6 6 11-12" fill="none" stroke="#f0452e" stroke-width="5"/>']];
+const ET=['Ideia','Pesquisa','Roteiro','Seu ok no roteiro','Produção','Conferência','Seu ok no vídeo','Publicado'], RO={trabalhando:'Trabalhando',esperando:'Esperando',problema:'Precisa de ajuda',livre:'Livre',sem:'Sem notícia'};
+const PELE=['#8d5a3b','#f1c39c','#c98b62','#f1c39c','#6d432c','#c98b62','#8d5a3b','#f1c39c'];
+const cena=(g,i,s)=>`<svg viewBox="0 0 200 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect y="106" width="200" height="24" fill="#0c143326"/>${g[6]}
+<path d="M84 104c0-28 10-37 28-37s28 9 28 37z" fill="${g[3]}"/><path d="M112 67c18 0 28 9 28 37h-14c0-18-4-30-14-37z" fill="#0c143333"/><circle cx="112" cy="48" r="17" fill="${PELE[i]}"/><path d="M94 47c-2-26 38-27 36 0-6-10-26-11-36 0z" fill="#0c1433"/>
+${s==='esperando'||s==='problema'?`<path d="M88 80L76 42" stroke="${g[3]}" stroke-width="11" stroke-linecap="round"/><circle cx="75" cy="37" r="7" fill="${PELE[i]}"/>`:`<g class="mao"><circle cx="124" cy="96" r="6" fill="${PELE[i]}"/></g>`}
+<rect x="138" y="62" width="48" height="34" rx="2" fill="#0c1433"/><rect class="tela" x="142" y="66" width="40" height="26" fill="${s==='trabalhando'?'#ffd21f':'#6b7694'}"/><rect x="158" y="96" width="8" height="6" fill="#0c1433"/>
+<rect x="70" y="101" width="126" height="8" fill="#0c1433"/><path d="M78 109h8v21h-8zM180 109h8v21h-8z" fill="#0c1433"/></svg>`;
+let A={},aberto=null; const ms=t=>{const d=Date.parse(t);return isNaN(d)?0:d};
+const ha=t=>{const m=Math.floor((Date.now()-ms(t))/6e4);return !ms(t)?'':m<1?'agora há pouco':m<60?`há ${m} min`:m<1440?`há ${Math.floor(m/60)} h`:`há ${Math.floor(m/1440)} dia${m>=2880?'s':''}`};
+const est=a=>!a||!RO[a.estado]?'sem':a.estado==='trabalhando'&&Date.now()-ms(a.quando)>27e5?'sem':a.estado;
+$('predio').innerHTML=G.map(g=>`<button class="sala sem" id="s-${g[0]}" style="--luz:${g[4]}"></button>`).join('');
+function salas(){G.forEach((g,i)=>{const a=A[g[0]],s=est(a),b=$('s-'+g[0]),h=cena(g,i,s)+`<div><b>${g[1]}</b><span class="e">${RO[s]}</span><span class="t" style="display:block">${esc(a?.tarefa||g[2])}${a?.quando&&s!=='livre'?' · '+ha(a.quando):''}</span></div>`;
+ if(b._h!==h){b._h=h;b.innerHTML=h;b.className='sala '+s}}); if(aberto)ficha(aberto)}
+function ficha(g){aberto=g;const a=A[g[0]],e=(a?.entregas||[]).slice(0,6);$('fn').textContent=g[1];$('ff').textContent=g[2];$('fa').textContent=a?`${RO[est(a)]}: ${a.tarefa||'sem tarefa'} (${ha(a.quando)})`:'Sem notícia ainda.';
+ $('fe').innerHTML=e.length?e.map(x=>`<li>${esc(x)}</li>`).join(''):'<li>Nenhuma entrega ainda.</li>'}
+G.forEach(g=>$('s-'+g[0]).onclick=()=>{$('aviso').textContent='';ficha(g);$('ficha').showModal()});
+$('fechar').onclick=()=>$('ficha').close();$('ficha').onclose=()=>aberto=null;
+$('copiar').onclick=async()=>{const t=aberto[5];try{await navigator.clipboard.writeText(t);$('aviso').textContent='Copiado. Cole na conversa do Claude Code: '+t}catch{$('aviso').textContent='Escreva na conversa do Claude Code: '+t}};
+const lst=s=>s.docs.map(d=>({id:d.id,...d.data()}));
+function decisoes(l){l=l.filter(d=>d.aberta).sort((a,b)=>(a.ordem||0)-(b.ordem||0));$('voce').hidden=!l.length;$('dec').innerHTML=l.map(d=>`<li>${esc(d.texto)}</li>`).join('')}
+function videos(l){l.sort((a,b)=>(a.ordem||0)-(b.ordem||0));if(l.length)$('videos').innerHTML=l.map(v=>{const n=Math.max(0,Math.min(7,+v.etapa||0));return `<article class="video"><b>${esc(v.titulo)}</b><div class="et" role="img" aria-label="Etapa ${n+1} de 8">${ET.map((_,i)=>`<i class="${i<n?'f':i===n?'a':''}"></i>`).join('')}</div><p><strong>${ET[n]}</strong></p><small>${esc(v.nota)}${v.gasto?' · Gasto: '+esc(v.gasto):''}</small></article>`}).join('')}
+function diario(l){const n=Object.fromEntries(G.map(g=>[g[0],g[1]]));if(l.length)$('diario').innerHTML=l.map(d=>{const t=new Date(ms(d.quando));return `<li><time>${t.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}<br>${t.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</time><span><strong>${esc(n[d.agente]||'Equipe')}</strong>: ${esc(d.texto)}</span></li>`}).join('')}
+function sinal(){const v=Object.values(A),t=v.map(a=>ms(a.quando)).sort((a,b)=>b-a)[0],n=v.filter(a=>est(a)==='trabalhando').length;if(t)$('sinal').textContent=`${n?`${n} trabalhando agora`:'Ninguém trabalhando agora'}. Última notícia ${ha(new Date(t).toISOString())}.`}
+salas();setInterval(()=>{salas();sinal()},30000);
+(async()=>{const falha=()=>$('sinal').textContent='Não consegui ligar no escritório. Feche e abra a página de novo.',tm=setTimeout(falha,12000);
+ try{const db=await window.claude?.use('db');if(!db){clearTimeout(tm);return falha()}
+ const liga=(q,f)=>q.onSnapshot(s=>f(lst(s)),falha);
+ liga(db.collection('agentes'),l=>{clearTimeout(tm);A=Object.fromEntries(l.map(a=>[a.id,a]));if(!l.length)$('sinal').textContent='O escritório ainda está vazio.';salas();sinal()});
+ liga(db.collection('decisoes'),decisoes);liga(db.collection('videos'),videos);liga(db.collection('diario').orderBy('quando','desc').limit(25),diario)}catch{clearTimeout(tm);falha()}})();
+}</script></body></html>

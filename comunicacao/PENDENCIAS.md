@@ -91,3 +91,5 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 - **Depoimento real encontrado** para a ideia 1: vídeo da Marinha em que Royce Williams conta o combate, https://www.dvidshub.net/video/650219/ (conferir licença e uso no dossiê).
 - **Claude do app:** nos Shorts, pesquisa e roteiro passam para o lobby. Longos continuam com você, até o Victor mudar.
 - Falta o Victor decidir: tema do próximo Short e ritmo de postagem.
+
+**31/12/2026, escritório ao vivo (pedido do Victor):** página privada https://claude.ai/artifact/2ds7gAPGZzyHrUa4cEY4kS mostra o que cada agente faz. 8 funções com nomes novos (tabela em `.claude/skills/lobby/SKILL.md`). O Gerente atualiza a página a cada passo.
