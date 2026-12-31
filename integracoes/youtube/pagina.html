@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ligar o YouTube</title>
+<meta name="claude:search" content="Guia passo a passo, em português, para ligar os números de um canal do YouTube a uma planilha do Google com um script próprio, só de leitura. Tem botões para copiar o código e as permissões. Tutorial de Apps Script para YouTube Analytics.">
+<style>*{box-sizing:border-box;min-width:0}body{margin:0;background:#221d2e;color:#fff;color-scheme:dark;font:17px/1.5 system-ui,sans-serif}header{background:#e0352b;padding:28px 16px}header div,ol{max-width:680px;margin:auto}h1{font-size:34px;line-height:1.05;margin:0 0 8px}header p{margin:0}ol{padding:8px 16px 40px;list-style:none;counter-reset:n}li{counter-increment:n;padding:20px 0;border-bottom:1px solid #57506b}h2{font-size:21px;line-height:1.2;margin:0 0 6px}h2::before{content:counter(n) ". ";color:#ffd21f}p{margin:0}a{color:#ffd21f}button{margin-top:14px;min-height:50px;padding:0 20px;border:0;background:#ffd21f;color:#1a1420;font:700 17px system-ui,sans-serif;cursor:pointer}:focus-visible{outline:3px solid #fff;outline-offset:2px}span{margin-left:12px;font-weight:700}summary{min-height:44px;padding-top:12px;cursor:pointer;color:#c9c0dc}textarea{width:100%;font:13px/1.4 ui-monospace,monospace;background:#1a1420;color:#fff;border:1px solid #57506b;padding:10px}</style></head><body>
+<header><div><h1>Ligar o YouTube</h1><p>Um leitor seu, dentro da sua conta. Ele só lê os números do canal e grava numa planilha do seu Drive, uma vez por dia. Leva uns minutos e é uma vez só. No computador é mais fácil.</p></div></header><ol><li><h2>Abra o Google Apps Script</h2><p>No navegador, entre com a <b>conta Google do canal</b> e abra <a href="https://script.google.com/home/projects/create">script.google.com</a>. No celular, ligue a opção <b>Site para computador</b> no menu do navegador.</p></li><li><h2>Troque o código</h2><p>Copie o código, apague tudo o que estiver no arquivo <b>Código.gs</b> e cole.</p><button data-c="codigo">Copiar o código</button><span role="status"></span><details><summary>Ver o texto</summary><textarea id="codigo" readonly rows="10">/**
+ * Leitor do canal Has Anyone Told You This?
+ * Só LÊ os números do canal e grava numa planilha sua. Não publica, não edita e não apaga nada no YouTube.
+ * Para começar: escolha a função &quot;ligar&quot; e toque em Executar. Para parar: execute &quot;desligar&quot;.
+ */
+const CANAL = &#x27;UCc8-E2wsEmOX2nkgBbqKqnA&#x27;;
+const INICIO = &#x27;2026-12-01&#x27;;
+const NOME = &#x27;Numeros do canal - Has Anyone Told You This&#x27;;
+
+function ligar() {
+  conferirCanal_();
+  desligar();
+  ScriptApp.newTrigger(&#x27;atualizar&#x27;).timeBased().everyDays(1).atHour(8).create();
+  atualizar();
+}
+
+function desligar() {
+  ScriptApp.getProjectTriggers().forEach(t =&gt; { if (t.getHandlerFunction() === &#x27;atualizar&#x27;) ScriptApp.deleteTrigger(t); });
+}
+
+function atualizar() {
+  const canal = conferirCanal_(), erros = [], hoje = Utilities.formatDate(new Date(), &#x27;America/Manaus&#x27;, &#x27;yyyy-MM-dd&#x27;);
+  const s = canal.statistics;
+  grava_(&#x27;canal&#x27;, [[&#x27;atualizado&#x27;, &#x27;inscritos&#x27;, &#x27;visualizacoes&#x27;, &#x27;videos&#x27;], [new Date().toISOString(), s.subscriberCount, s.viewCount, s.videoCount]]);
+
+  const itens = videos_(canal.contentDetails.relatedPlaylists.uploads);
+  grava_(&#x27;videos&#x27;, [[&#x27;id&#x27;, &#x27;titulo&#x27;, &#x27;publicado&#x27;, &#x27;duracao&#x27;, &#x27;visibilidade&#x27;, &#x27;visualizacoes&#x27;, &#x27;curtidas&#x27;, &#x27;comentarios&#x27;]].concat(itens.map(v =&gt;
+    [v.id, v.snippet.title, v.snippet.publishedAt, v.contentDetails.duration, v.status.privacyStatus, v.statistics.viewCount || 0, v.statistics.likeCount || 0, v.statistics.commentCount || 0])));
+
+  const base = { ids: &#x27;channel==MINE&#x27;, startDate: INICIO, endDate: hoje };
+  const M = &#x27;views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained,likes,comments,shares&#x27;;
+  relatorio_(&#x27;por_video&#x27;, { ...base, dimensions: &#x27;video&#x27;, metrics: M, sort: &#x27;-views&#x27;, maxResults: 200 }, erros);
+  relatorio_(&#x27;por_dia&#x27;, { ...base, dimensions: &#x27;day&#x27;, metrics: &#x27;views,estimatedMinutesWatched,averageViewDuration,subscribersGained,subscribersLost&#x27;, sort: &#x27;day&#x27; }, erros);
+  relatorio_(&#x27;origem&#x27;, { ...base, dimensions: &#x27;insightTrafficSourceType&#x27;, metrics: &#x27;views,estimatedMinutesWatched&#x27;, sort: &#x27;-views&#x27; }, erros);
+  relatorio_(&#x27;buscas&#x27;, { ...base, dimensions: &#x27;insightTrafficSourceDetail&#x27;, metrics: &#x27;views&#x27;, filters: &#x27;insightTrafficSourceType==YT_SEARCH&#x27;, sort: &#x27;-views&#x27;, maxResults: 25 }, erros);
+  relatorio_(&#x27;paises&#x27;, { ...base, dimensions: &#x27;country&#x27;, metrics: &#x27;views,averageViewDuration&#x27;, sort: &#x27;-views&#x27;, maxResults: 25 }, erros);
+
+  // onde as pessoas param de assistir: 100 pontos por vídeo, nos 10 mais novos
+  const ret = [[&#x27;video&#x27;, &#x27;parte_do_video&#x27;, &#x27;assistindo&#x27;, &#x27;comparado_com_parecidos&#x27;]];
+  itens.filter(v =&gt; v.status.privacyStatus === &#x27;public&#x27;).slice(0, 10).forEach(v =&gt; {
+    try {
+      const r = YouTubeAnalytics.Reports.query({ ...base, dimensions: &#x27;elapsedVideoTimeRatio&#x27;, metrics: &#x27;audienceWatchRatio,relativeRetentionPerformance&#x27;, filters: &#x27;video==&#x27; + v.id });
+      (r.rows || []).forEach(l =&gt; ret.push([v.id].concat(l)));
+    } catch (e) { erros.push([&#x27;retencao &#x27; + v.id, String(e)]); }
+  });
+  grava_(&#x27;retencao&#x27;, ret);
+  grava_(&#x27;erros&#x27;, [[&#x27;onde&#x27;, &#x27;mensagem&#x27;]].concat(erros));
+}
+
+function conferirCanal_() {
+  const c = (YouTube.Channels.list(&#x27;id,snippet,statistics,contentDetails&#x27;, { mine: true }).items || [])[0];
+  if (!c) throw new Error(&#x27;Esta conta do Google não tem canal. Entre com a conta do canal.&#x27;);
+  if (c.id !== CANAL) throw new Error(&#x27;Conta errada: abriu o canal &quot;&#x27; + c.snippet.title + &#x27;&quot;. Entre com a conta do Has Anyone Told You This?&#x27;);
+  return c;
+}
+
+function videos_(lista) {
+  const ids = []; let pagina;
+  try {
+    do {
+      const r = YouTube.PlaylistItems.list(&#x27;contentDetails&#x27;, { playlistId: lista, maxResults: 50, pageToken: pagina });
+      r.items.forEach(i =&gt; ids.push(i.contentDetails.videoId)); pagina = r.nextPageToken;
+    } while (pagina &amp;&amp; ids.length &lt; 200);
+  } catch (e) { return []; }
+  let out = [];
+  for (let i = 0; i &lt; ids.length; i += 50) out = out.concat(YouTube.Videos.list(&#x27;snippet,contentDetails,status,statistics&#x27;, { id: ids.slice(i, i + 50).join(&#x27;,&#x27;) }).items);
+  return out;
+}
+
+function relatorio_(aba, pedido, erros) {
+  try {
+    const r = YouTubeAnalytics.Reports.query(pedido);
+    grava_(aba, [r.columnHeaders.map(c =&gt; c.name)].concat(r.rows || []));
+  } catch (e) { erros.push([aba, String(e)]); }
+}
+
+function grava_(aba, linhas) {
+  const p = planilha_(), f = p.getSheetByName(aba) || p.insertSheet(aba);
+  f.clearContents();
+  // texto que começa com = + - @ não pode virar fórmula
+  const limpa = linhas.map(l =&gt; l.map(x =&gt; typeof x === &#x27;string&#x27; &amp;&amp; /^[=+\-@]/.test(x) ? &quot;&#x27;&quot; + x : x));
+  f.getRange(1, 1, limpa.length, limpa[0].length).setValues(limpa);
+}
+
+function planilha_() {
+  const g = PropertiesService.getScriptProperties(), id = g.getProperty(&#x27;planilha&#x27;);
+  if (id) return SpreadsheetApp.openById(id);
+  const p = SpreadsheetApp.create(NOME); g.setProperty(&#x27;planilha&#x27;, p.getId()); return p;
+}
+</textarea></details></li><li><h2>Mostre o arquivo de permissões</h2><p>Na engrenagem <b>Configurações do projeto</b>, marque <b>Mostrar arquivo de manifesto "appsscript.json" no editor</b>.</p></li><li><h2>Troque as permissões</h2><p>Volte ao editor, abra <b>appsscript.json</b>, apague tudo e cole. É isto que limita o robô a só ler o YouTube.</p><button data-c="manifesto">Copiar as permissões</button><span role="status"></span><details><summary>Ver o texto</summary><textarea id="manifesto" readonly rows="10">{
+  &quot;timeZone&quot;: &quot;America/Manaus&quot;,
+  &quot;exceptionLogging&quot;: &quot;STACKDRIVER&quot;,
+  &quot;runtimeVersion&quot;: &quot;V8&quot;,
+  &quot;dependencies&quot;: {
+    &quot;enabledAdvancedServices&quot;: [
+      { &quot;userSymbol&quot;: &quot;YouTube&quot;, &quot;serviceId&quot;: &quot;youtube&quot;, &quot;version&quot;: &quot;v3&quot; },
+      { &quot;userSymbol&quot;: &quot;YouTubeAnalytics&quot;, &quot;serviceId&quot;: &quot;youtubeAnalytics&quot;, &quot;version&quot;: &quot;v2&quot; }
+    ]
+  },
+  &quot;oauthScopes&quot;: [
+    &quot;https://www.googleapis.com/auth/youtube.readonly&quot;,
+    &quot;https://www.googleapis.com/auth/yt-analytics.readonly&quot;,
+    &quot;https://www.googleapis.com/auth/spreadsheets&quot;,
+    &quot;https://www.googleapis.com/auth/script.scriptapp&quot;
+  ]
+}
+</textarea></details></li><li><h2>Salve e ligue</h2><p>Toque em <b>Salvar</b>. Abra o <b>Código.gs</b>, escolha a função <b>ligar</b> na barra de cima e toque em <b>Executar</b>.</p></li><li><h2>Autorize</h2><p>O Google vai avisar que não verificou o app. É esperado, porque o app é seu e acabou de nascer: toque em <b>Avançado</b> e continue. Nas permissões do YouTube deve aparecer só <b>ver</b>. O Google também pede acesso às suas <b>planilhas</b>, para criar a dos números, e permissão para <b>rodar sozinho</b> uma vez por dia. Se o YouTube pedir para <b>gerenciar</b>, pare e mande um print ao Claude.</p></li><li><h2>Avise o Claude</h2><p>Quando terminar, uma planilha chamada <b>Numeros do canal</b> aparece no seu Drive. Escreva "liguei" na conversa.</p></li></ol>
+<script>{document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const t=document.getElementById(b.dataset.c),s=b.nextElementSibling;try{await navigator.clipboard.writeText(t.value);s.textContent='Copiado'}catch{t.closest('details').open=true;t.focus();t.select();s.textContent='Texto selecionado: copie'}})}</script></body></html>
