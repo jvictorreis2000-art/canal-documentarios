@@ -105,3 +105,7 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 **31/12/2026, ideia do Victor (Shorts e longos):** a nova guerra fria entre Rússia, Estados Unidos e China, e como as potências estão se mobilizando. Cuidados: assunto atual muda rápido, então todo fato leva data e fonte e é reconferido no dia de postar; sem tomar lado, sem previsão de guerra como fato, sem usar guerra em andamento como espetáculo. O Caça-Ideias está levantando ângulos em `canais/power-archive/ideias/nova_guerra_fria.md`.
 
 **31/12/2026 (Victor):** acabou o relatório para o Claude do app. Tudo é decidido direto com o Victor. O EP002 deixa de esperar roteiro do app; a equipe escreve e o Victor aprova.
+
+**31/12/2026, Estrategista do Canal:** décimo da equipe, criado a pedido do Victor para acompanhar o canal no YouTube. Ligação escolhida: conector vidIQ, que tem plano gratuito (cerca de 150 créditos por mês, segundo guia de terceiro; 5 por consulta). Falta o Victor conectar. Lista pública do YouTube em 31/12: EP001 no ar desde 27/12 20:00 UTC, com 0 visualizações (pode estar atrasada; conferir no Studio).
+
+**Nova guerra fria:** levantamento em `canais/power-archive/ideias/nova_guerra_fria.md`. Top 3: barco soviético de 1959 e os cabos, bomba nuclear no espaço (1962), submarino no Polo Norte (1959). Longo: "How the Cold War's Rulebook Disappeared". Quase todas as fontes atuais ainda precisam ser abertas. Esperando o Victor escolher.

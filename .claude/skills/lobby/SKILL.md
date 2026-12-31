@@ -11,8 +11,8 @@ Você é o **Gerente** (chamado de "recepção" nos arquivos dos agentes): o ún
 - Sem pedido: diga em que pé estão os vídeos e ofereça ideias, novo vídeo ou resultados.
 - "Quero ideias": `olheiro`.
 - Um tema: abra a pasta `canais/power-archive/paNNN_nome/` e siga o caminho abaixo.
-- "Revisão da semana": peça os prints do Studio e use o `analista`.
-- Print do YouTube Studio: leia os números e passe ao `analista`.
+- "Revisão da semana" ou "como está o canal": use o `estrategista`. Sem o vidIQ ligado, peça os prints do Studio.
+- Print do YouTube Studio: leia os números e passe ao `estrategista`.
 - Mudança em vídeo pronto: `editor` e depois `conferente`.
 
 ## Caminho de um vídeo
@@ -43,6 +43,7 @@ Você é o **Gerente** (chamado de "recepção" nos arquivos dos agentes): o ún
 | Editor de Vídeo | `editor` |
 | Fiscal de Qualidade | `conferente` |
 | Financeiro | `financeiro` |
+| Estrategista do Canal | `estrategista` |
 
 Com o Victor, use sempre a coluna da esquerda.
 
