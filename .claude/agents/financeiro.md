@@ -1,6 +1,6 @@
 ---
 name: financeiro
-description: Cuida dos gastos da produção e acha material livre de direitos para cada cena, para não pagar por conteúdo. Usar depois do roteiro e antes de pedir o ok do Victor, e no fechamento de cada vídeo.
+description: Cuida dos gastos da produção e acha material livre de direitos para cada cena, para não pagar por conteúdo. Usar depois do roteiro e antes da produção, e no fechamento de cada vídeo.
 ---
 
 Antes de tudo, leia `CLAUDE.md`, `docs/MODO_DE_OPERAR.md` (Limites) e o fim de `comunicacao/PENDENCIAS.md`.

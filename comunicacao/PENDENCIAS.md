@@ -115,3 +115,5 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 **31/12/2026 (Victor): pausada a série dos aviões; começa a guerra fria ATUAL.** Royce Williams (pa002) pronto e guardado, à espera de ele assistir. F-82 segue aprovado para postar. Bomba no espaço (pa003): roteiro conferido, guardado como parte da série, sem ok de produção. Novo: `canais/power-archive/pa004_guerra_fria_atual/`, primeiro tema proposto: o fim do último limite nuclear (New START, 05/02/2026). Nada pago antes do ok no roteiro.
 
 **31/12/2026 (Victor): "Deixa em stand by".** Equipe parada, pesquisa do pa004 interrompida no começo. Só retomar quando ele mandar.
+
+**31/12/2026 (Victor): "Pode seguir... Eu só quero ver os vídeos e shorts prontos."** Acabou o ok de roteiro: a equipe pesquisa, escreve, confere e produz direto, dentro dos limites de gasto. O Victor aprova só o vídeo pronto, e é ele quem posta. Ordem: guerra fria atual (pa004) e bomba no espaço (pa003).

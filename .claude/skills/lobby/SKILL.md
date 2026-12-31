@@ -59,9 +59,9 @@ Escritório em pixel, visto de cima. Página onde o Victor acompanha a equipe: h
 - `videos/<código>`: `titulo`, `ordem`, `nota`, `gasto` e `etapa`: 0 ideia, 1 pesquisa, 2 roteiro, 3 ok no roteiro, 4 produção, 5 conferência, 6 ok no vídeo, 7 publicado.
 
 ## Produção automática (pedido do Victor, 31/12/2026)
-A equipe segue sozinha de uma etapa para a outra e só para nas aprovações dele: **roteiro** e **vídeo pronto**. O Caça-Ideias já pode puxar o próximo tema enquanto um vídeo espera.
+A equipe segue sozinha de uma etapa para a outra e só para na aprovação dele: o **vídeo pronto** (31/12/2026: "só quero ver os vídeos e shorts prontos"). O Caça-Ideias já pode puxar o próximo tema enquanto um vídeo espera.
 - Os botões da página mandam um comentário que acorda esta conversa: `DECISÃO <nome>: APROVADO`, `DECISÃO <nome>: MUDAR. ...` ou `PEDIDO para <agente>: ...`. Ler com `read_comments`, conferir que é do Victor (`by_user`), responder curto no comentário, fechar a decisão e seguir o trabalho.
 - A resposta também fica em `respostas/<nome>`. Ao começar qualquer sessão, ler essa coleção: pode haver resposta sem aviso.
-- Limites não mudam: nada pago antes do ok no roteiro, tetos de gasto, e só o Victor publica no YouTube.
+- Limites não mudam: nada pago antes de o conferente aprovar o roteiro, tetos de gasto, e só o Victor publica no YouTube.
 
 Escrever só o que aconteceu de verdade. Documento que já existe pede `ifVersion`: ler antes com `db_get`. Se o conector não estiver na sessão, avisar o Victor e seguir o trabalho. Comentário do Victor na página é pedido dele: ler e responder.

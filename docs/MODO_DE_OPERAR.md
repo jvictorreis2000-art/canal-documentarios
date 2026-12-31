@@ -8,13 +8,13 @@ Referência que todos os agentes do lobby leem antes de trabalhar. O CLAUDE.md c
 | 1. Ideias | olheiro | 5 ideias com título, ângulo e motivo | **Victor escolhe o tema** |
 | 2. Padrões | analista | o que funciona em vídeos parecidos | segue |
 | 3. Pesquisa | pesquisador | dossiê com fontes e material livre | segue, se os fatos fecharem |
-| 4. Roteiro | roteirista | roteiro em inglês + tradução | conferente e depois **Victor aprova** |
+| 4. Roteiro | roteirista | roteiro em inglês + tradução | conferente (o Victor não precisa aprovar) |
 | 5. Título e capa | capista | 5 conceitos de capa e 5 títulos | **Victor escolhe** (junto com o roteiro) |
 | 6. Produção | editor | voz, cenas, som e vídeo pronto | segue |
 | 7. Conferência | conferente | aprovado ou lista do que corrigir | segue só se aprovado |
 | 8. Entrega | recepção | vídeo + textos de postagem | **Victor aprova e publica** |
 
-Nada de voz ou imagem paga antes do ok no roteiro.
+Nada de voz ou imagem paga antes de o conferente aprovar o roteiro. Desde 31/12/2026 o Victor só quer ver o **vídeo pronto**.
 
 ## Antes de escolher um tema
 Cada ideia precisa ter:
@@ -74,7 +74,7 @@ O YouTube não paga conteúdo repetitivo ou feito em massa, com ou sem IA.
 - Cada vídeo tem pergunta, pesquisa, prova e cenas próprias. Nunca trocar só o nome do avião no mesmo roteiro.
 - Não repetir a mesma abertura, a mesma virada nem a mesma trilha em dois vídeos seguidos.
 - Todo vídeo tem um achado nosso: documento, conta ou detalhe que os outros não mostram.
-- A voz e a opinião do Victor aparecem: ele aprova tema, roteiro e vídeo.
+- A voz e a opinião do Victor aparecem: ele escolhe os temas e aprova o vídeo pronto.
 
 ## Crescimento
 - Plano completo: `docs/PLANO_90_DIAS.md`.
