@@ -113,3 +113,5 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 **31/12/2026, YouTube por dentro (Victor):** preferiu acesso direto da conta. Criado um leitor próprio em `integracoes/youtube/` (Google Apps Script, só leitura), que grava numa planilha do Drive dele. Falta ele instalar. vidIQ ficou como opção. **Aprovados pelo Victor no escritório:** F-82 v5 para postar e roteiro do pa002. Narração do pa002 gravada (469 créditos).
 
 **31/12/2026 (Victor): pausada a série dos aviões; começa a guerra fria ATUAL.** Royce Williams (pa002) pronto e guardado, à espera de ele assistir. F-82 segue aprovado para postar. Bomba no espaço (pa003): roteiro conferido, guardado como parte da série, sem ok de produção. Novo: `canais/power-archive/pa004_guerra_fria_atual/`, primeiro tema proposto: o fim do último limite nuclear (New START, 05/02/2026). Nada pago antes do ok no roteiro.
+
+**31/12/2026 (Victor): "Deixa em stand by".** Equipe parada, pesquisa do pa004 interrompida no começo. Só retomar quando ele mandar.
