@@ -93,3 +93,5 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 - Falta o Victor decidir: tema do próximo Short e ritmo de postagem.
 
 **31/12/2026, escritório ao vivo (pedido do Victor):** página privada https://claude.ai/artifact/2ds7gAPGZzyHrUa4cEY4kS mostra o que cada agente faz. 8 funções com nomes novos (tabela em `.claude/skills/lobby/SKILL.md`). O Gerente atualiza a página a cada passo.
+
+**31/12/2026:** escritório refeito em pixel, visto de cima, com botões de aprovar que avisam a equipe. Produção automática até as aprovações (roteiro e vídeo). Royce Williams em pesquisa: `canais/power-archive/pa002_royce_williams/`.
