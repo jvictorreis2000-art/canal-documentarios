@@ -95,3 +95,5 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 **31/12/2026, escritório ao vivo (pedido do Victor):** página privada https://claude.ai/artifact/2ds7gAPGZzyHrUa4cEY4kS mostra o que cada agente faz. 8 funções com nomes novos (tabela em `.claude/skills/lobby/SKILL.md`). O Gerente atualiza a página a cada passo.
 
 **31/12/2026:** escritório refeito em pixel, visto de cima, com botões de aprovar que avisam a equipe. Produção automática até as aprovações (roteiro e vídeo). Royce Williams em pesquisa: `canais/power-archive/pa002_royce_williams/`.
+
+**31/12/2026, pa002 Royce Williams:** roteiro v2 pronto (corrigido pelo Fiscal), capas prontas, depoimento real baixado em 1080p. **PARADO aguardando o ok do Victor no roteiro.** Depois do ok: produção (cerca de US$ 5 no fal.ai e 1.000 créditos no ElevenLabs). Todos os agentes já trabalharam, menos o Editor.

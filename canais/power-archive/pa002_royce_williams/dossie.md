@@ -16,7 +16,7 @@ Como ler a situação:
 5. Segundo ele e a Marinha, a luta dura cerca de 35 minutos.
 6. Um tiro de 37 mm atinge o Panther e tira o sistema hidráulico. Ele foge para dentro das nuvens.
 7. Os próprios navios americanos atiram nele por engano. Mesmo assim ele pousa. Contam 263 furos no avião.
-8. Um almirante manda que ele nunca conte a ninguém. Ele se cala por mais de 50 anos.
+8. Um almirante o manda a uma reunião com a inteligência, onde ouve que nunca poderá contar a ninguém. Ele se cala por mais de 50 anos.
 9. Na época recebe só a Estrela de Prata. Em janeiro de 2023 ela vira Navy Cross.
 10. Em 24/02/2026, aos 100 anos, recebe a Medalha de Honra. A citação oficial fala em 3 MiGs destruídos e um 4º muito danificado.
 
@@ -55,7 +55,7 @@ Fontes que só apareceram no resumo da busca (**não abertas**):
 | 263 furos no avião | V1 (06:35): "263 holes in the aircraft" | **Provado** como número da Marinha |
 | Foram 263 balas | V2 e V3 dizem "bullets" e "rounds" | **Disputado**: N1 fala em um tiro de 37 mm e mais de 250 furos de estilhaço. Dizer "263 holes" |
 | Navios americanos atiraram nele por engano | V1 (06:08 a 06:23) | **Provado** como relato dele |
-| Um almirante o chamou, com alguém da inteligência (hoje NSA), e o mandou calar | V1 (07:04 a 07:22) | **Provado** |
+| Um almirante o mandou a uma reunião com um funcionário da inteligência (hoje NSA); ali ouviu que nunca poderia contar. Não se sabe qual dos dois disse a frase | V1 (07:04 a 07:22) | **Provado** |
 | O almirante era Robert P. Briscoe | Imprensa, no resumo da busca | **Não confirmado** |
 | Motivo 1: a NSA escutava o rádio soviético de um navio, o USS Helena, e isso não podia vazar | N4, imprensa | **Não confirmado** |
 | Motivo 2: medo de a guerra crescer | Imprensa. V2 (11:16) só diz "strategic realities of the Cold War demanded his silence" | **Não confirmado** em detalhe |

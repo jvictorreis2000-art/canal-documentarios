@@ -1,9 +1,9 @@
-# PA002 · Royce Williams · roteiro (v1, 31/12/2026, aguardando conferente e Victor)
+# PA002 · Royce Williams · roteiro (v2, 31/12/2026, corrigido pelo Fiscal, aguardando o Victor)
 
 Vertical 9:16. **Pergunta única:** se muito daquele dia ficou em segredo, como sabemos o que aconteceu?
 
-- **Versão A, com a voz dele:** 148 palavras do narrador + 22 de Williams = **170**. Cerca de 64 s.
-- **Plano B, sem a voz dele:** **161 palavras**. Cerca de 62 s.
+- **Versão A, com a voz dele:** 153 palavras do narrador + 22 de Williams = **175**. Cerca de 66 s.
+- **Plano B, sem a voz dele:** **164 palavras**. Cerca de 64 s.
 - Tempo estimado a 160 palavras por minuto, com pausas curtas. Só a voz gravada dá o número certo.
 - **Tom:** neutro e contido. Nada de ironia, comemoração ou bandeira nas cenas 4, 9 e 10.
 
@@ -26,9 +26,9 @@ Seven MiG-15s appear. By his account, he hits one.
 
 Then comes that shell. Heading back, he says, American ships fire on him by mistake.
 
-He lands anyway. The Navy counts two hundred sixty-three holes in the aircraft.
+He lands anyway. The next day, his crew finds two hundred sixty-three holes in the aircraft.
 
-Surviving wasn't the strangest part. An admiral calls him in.
+Surviving wasn't the strangest part. An admiral orders him into a meeting.
 
 **[WILLIAMS, 07:19]** "now what I'm about to tell you you're not gonna be able to tell anybody ever."
 
@@ -54,9 +54,9 @@ Aparecem sete MiG-15. Pelo relato dele, ele acerta um.
 
 Aí vem aquele projétil. Na volta, conta ele, navios americanos atiram nele por engano.
 
-Mesmo assim, ele pousa. A Marinha conta 263 furos no avião.
+Mesmo assim, ele pousa. No dia seguinte, a equipe dele acha 263 furos no avião.
 
-Sobreviver não foi a parte mais estranha. Um almirante o chama.
+Sobreviver não foi a parte mais estranha. Um almirante o manda para uma reunião.
 
 **[WILLIAMS, 07:19]** "agora, o que vou te dizer você não vai poder contar a ninguém, nunca."
 
@@ -78,8 +78,8 @@ O número é disputado. O combate está no registro. E ele pôde, enfim, descrev
 | 4 | Seven MiG-15s appear. By his account, he hits one. | Aparecem sete MiG-15. Pelo relato dele, ele acerta um. | Real: três MiG-15 em curva (Commons, c. 1951, com origem na tela). Depois Cena SIMULATION: sete pontos no céu, um sai da formação | Batida leve por ponto; silêncio antes da fala | V1, 01:30 e 02:24 a 02:34; V3 |
 | D1 | **Voz real:** "So I'm now alone with six." | Então agora estou sozinho com seis. | Real: Williams falando, vídeo da Marinha. Etiqueta: "Royce Williams" e "Video by Austin Rooney, via DVIDS" | Só a voz dele | V1, 02:31 |
 | 5 | Then comes that shell. Heading back, he says, American ships fire on him by mistake. | Aí vem aquele projétil. Na volta, conta ele, navios americanos atiram nele por engano. | Cena SIMULATION: o jato avariado sobre o mar; traços sobem de navios distantes | Vento; estouros distantes e abafados | V1, 04:02 a 04:23 e 06:08 a 06:23 |
-| 6 | He lands anyway. The Navy counts two hundred sixty-three holes in the aircraft. | Mesmo assim, ele pousa. A Marinha conta 263 furos no avião. | Cena SIMULATION: luz atravessa furos no metal; contador para em **263 HOLES**. Nunca "bullets" | Cliques do contador; nota grave no fim | V1, 06:35 |
-| 7 | Surviving wasn't the strangest part. An admiral calls him in. | Sobreviver não foi a parte mais estranha. Um almirante o chama. | Cena SIMULATION: corredor de navio, uma porta se fecha. Sem rosto e sem nome do almirante | A trilha some; porta de metal | V1, 07:04 a 07:22 |
+| 6 | He lands anyway. The next day, his crew finds two hundred sixty-three holes in the aircraft. | Mesmo assim, ele pousa. No dia seguinte, a equipe dele acha 263 furos no avião. | Cena SIMULATION: luz atravessa furos no metal; contador para em **263 HOLES**. Nunca "bullets" | Cliques do contador; nota grave no fim | V1, 06:35 |
+| 7 | Surviving wasn't the strangest part. An admiral orders him into a meeting. | Sobreviver não foi a parte mais estranha. Um almirante o manda para uma reunião. | Cena SIMULATION: corredor de navio, uma porta se fecha. Sem rosto e sem nome do almirante | A trilha some; porta de metal | V1, 07:04 a 07:22 |
 | D2 | **Voz real:** "now what I'm about to tell you you're not gonna be able to tell anybody ever." | agora, o que vou te dizer você não vai poder contar a ninguém, nunca. | Real: Williams falando, vídeo da Marinha | Só a voz dele, com meio segundo de silêncio depois | V1, 07:19 |
 | 8 | He stays silent for more than fifty years. The first person he tells: his wife. | Ele fica calado por mais de 50 anos. A primeira pessoa a quem conta é a esposa. | Contador de anos: 1952, +10, +20, +50. Depois Cena SIMULATION: duas xícaras numa mesa de cozinha, sem pessoas | Relógio bem baixo, que para em "wife" | V1, 00:12 e 08:41; V3 |
 | 9 | In 2026, the Navy secretary cites confirmation that Soviet pilots were involved. | Em 2026, o secretário da Marinha cita a confirmação de que havia pilotos soviéticos. | Citação na tela: "confirmation that Soviet pilots were involved", Secretary of the Navy, 2026 | Trilha volta; clique leve | V2, 15:24 |
@@ -90,7 +90,7 @@ V1, V2 e V3 são os vídeos oficiais listados no dossiê. Toda SIMULATION leva a
 
 ## Depoimento real
 - **D1, V1 02:31:** "So I'm now alone with six."
-- **D2, V1 07:19:** "now what I'm about to tell you you're not gonna be able to tell anybody ever." É Williams repetindo a fala do almirante. A legenda oficial tem erro em "tell", corrigido no dossiê entre colchetes: **ouvir o áudio antes de pôr a legenda**.
+- **D2, V1 07:19:** "now what I'm about to tell you you're not gonna be able to tell anybody ever." É Williams repetindo o que ouviu na reunião, em que estavam o almirante e um funcionário da inteligência. As fontes não provam qual dos dois disse: não atribuir. Palavras conferidas no áudio, com o rosto dele na tela.
 - Usar o som original, sem clonar, emendar palavras ou mudar a ordem. Sem música ou imagem de terceiros do vídeo.
 - Na descrição: crédito *Video by Austin Rooney, via DVIDS* e o aviso de que não há apoio do governo (texto no dossiê).
 
@@ -107,9 +107,9 @@ Seven MiG-15s appear. By his account, he hits one, and is left alone with six.
 
 Then comes that shell. Heading back, he says, American ships fire on him by mistake.
 
-He lands anyway. The Navy counts two hundred sixty-three holes in the aircraft.
+He lands anyway. The next day, his crew finds two hundred sixty-three holes in the aircraft.
 
-Surviving wasn't the strangest part. An admiral calls him in, and orders him never to tell anyone.
+Surviving wasn't the strangest part. An admiral orders him into a meeting. The order: never tell anyone.
 
 He stays silent for more than fifty years. The first person he tells: his wife.
 
@@ -119,7 +119,7 @@ His Medal of Honor citation: three MiGs destroyed, a fourth severely damaged. Th
 
 The count is disputed. The fight is on record. And he finally got to describe the moment...
 
-**Trechos trocados, tradução:** (4) Aparecem sete MiG-15. Pelo relato dele, ele acerta um e fica sozinho com seis. (7) Sobreviver não foi a parte mais estranha. Um almirante o chama e ordena que nunca conte a ninguém.
+**Trechos trocados, tradução:** (4) Aparecem sete MiG-15. Pelo relato dele, ele acerta um e fica sozinho com seis. (7) Sobreviver não foi a parte mais estranha. Um almirante o manda para uma reunião. A ordem: nunca contar a ninguém.
 
 ## Emenda
 Fim: *"And he finally got to describe the moment..."*
@@ -136,7 +136,7 @@ Em sequência: **"...finally got to describe the moment / a shell hits his Navy 
 | Onde | Risco | Como segura |
 |---|---|---|
 | Cena 3, perto de 10 s | Data e nome esfriam a ação | Avião em movimento e, logo depois, os sete MiGs |
-| Cena 6, perto de 30 s | Ele pousou: parece o fim | A cena 7 promete algo mais estranho e a ordem do almirante cumpre |
+| Cena 6, perto de 30 s | Ele pousou: parece o fim | A cena 7 promete algo mais estranho e a ordem de silêncio cumpre |
 | Cena 10, perto de 55 s | Muitos números | Tela dividida, um número por lado, e a resposta logo em seguida |
 
 ## O achado do nosso vídeo
@@ -158,7 +158,7 @@ As fontes oficiais não batem: a citação da medalha diz 3 destruídos e 1 muit
 - [x] Cena antes da explicação
 - [x] Números concretos: 7, 6, 263, mais de 50 anos, 3 + 1, 4
 - [x] Fato raro: os próprios navios atiraram nele, segundo ele
-- [x] Virada: a ordem do almirante
+- [x] Virada: a ordem de silêncio
 - [x] Nova promessa perto da metade (cena 7), cumprida em seguida
 
 **Adversário, fala e fim**
@@ -172,7 +172,7 @@ As fontes oficiais não batem: a citação da medalha diz 3 destruídos e 1 muit
 ## Dúvidas e cuidados
 1. **"Apagado do registro" ficou fora.** O dossiê prova que muito ficou em segredo por décadas, não que tudo foi apagado; aponta até crédito e medalha na época. A pergunta foi ajustada para "classified".
 2. **Texto da citação:** veio da legenda automática da cerimônia. Conferir com o texto escrito (cmohs.org) antes de pôr na tela.
-3. **Vídeo da cerimônia (V2):** o dossiê não registra a licença. Por isso só usamos a frase em texto, não a imagem.
-4. **Depoimento:** ninguém ouviu nem assistiu; só a legenda foi lida. Conferir palavras, tempos e duração. Sem o download, usar o plano B.
+3. **Vídeo da cerimônia (V2):** a página marca domínio público, mas é "Courtesy Video, War.gov". Por cautela, usamos só a frase em texto.
+4. **Depoimento:** baixado em 1080p e conferido no áudio (`clipes/w1_seis.mp4` e `clipes/w2_ordem.mp4`). Vale a versão A.
 5. **"Confirmation":** o secretário fala em confirmação, mas o dossiê não prova de onde ela veio. O roteiro não explica a origem nem cita a escuta de rádio ou registros russos.
 6. **Motivo do silêncio, nome do almirante e nomes dos pilotos soviéticos:** não confirmados, fora do roteiro.
