@@ -52,6 +52,7 @@ Escritório em pixel, visto de cima. Página onde o Victor acompanha a equipe: h
 - Tarefa longa: atualizar `quando` pelo menos a cada 30 min. Depois de 45 min a sala mostra "Sem notícia".
 - `diario/<data-hora>`: `quando`, `agente`, `texto`, a cada entrega ou decisão.
 - `decisoes/<nome>`: `texto`, `ordem`, `aberta`, `quando` e, para roteiro e capas, `titulo_detalhe` e `detalhe` (texto inteiro com a tradução). Fechar (`aberta: false`) assim que o Victor responder.
+- **Vídeo para assistir na página:** cópia 720p (até 30 MB) e capa .jpg do mesmo nome em `escritorio/videos/`, enviadas com `publish_files`. Depois `video: {arquivo: "videos/nome.mp4", larga: true se for deitado}` na decisão e em `videos/<código>`. Nunca pedir aprovação de vídeo sem ele ali. Versão velha sai com `remove`.
 - `videos/<código>`: `titulo`, `ordem`, `nota`, `gasto` e `etapa`: 0 ideia, 1 pesquisa, 2 roteiro, 3 ok no roteiro, 4 produção, 5 conferência, 6 ok no vídeo, 7 publicado.
 
 ## Produção automática (pedido do Victor, 31/12/2026)
