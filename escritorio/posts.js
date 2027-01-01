@@ -46,5 +46,45 @@ const POSTS={
   "selo": "Ligar. A voz é clonada e as pessoas foram criadas por IA.",
   "quando": "Teste dos primeiros dias: 18h de Manaus, 19h de Brasília.",
   "antes": "Ouça a voz inteira uma vez. Ninguém da equipe ouviu, só medimos."
+ },
+ "tk002": {
+  "tiktok": 1,
+  "legenda": "O número era do banco. Quem ligou, não. Você desligaria? (História encenada.) #golpe #falsacentral #golpedopix #segurancadigital #vocecairia",
+  "capa": "Arraste até aparecer \"O número na tela\", no segundo 1, com a ligação tocando.",
+  "selo": "Ligar. A voz é clonada e as pessoas foram criadas por IA.",
+  "quando": "Um por dia. 18h de Manaus, 19h de Brasília.",
+  "antes": "Ouça a voz inteira uma vez. Ninguém da equipe ouviu, só medimos."
+ },
+ "tk003": {
+  "tiktok": 1,
+  "legenda": "O valor é baixo de propósito. Tá esperando encomenda? Olha isso antes de pagar. (História encenada.) #golpe #encomenda #sms #segurancadigital #vocecairia",
+  "capa": "Arraste até aparecer \"Dezoito reais\", no segundo 1, com a mensagem no topo.",
+  "selo": "Ligar. A voz é clonada e as pessoas foram criadas por IA.",
+  "quando": "Um por dia. 18h de Manaus, 19h de Brasília.",
+  "antes": "Ouça a voz inteira uma vez. Ninguém da equipe ouviu, só medimos."
+ },
+ "tk004": {
+  "tiktok": 1,
+  "legenda": "A ou B? A resposta não está no valor. (Mensagens de exemplo.) #realoufalso #golpe #sms #segurancadigital #vocecairia",
+  "capa": "Arraste até aparecer \"Uma dessas duas\", no segundo 1, com as mensagens A e B.",
+  "selo": "Ligar. A voz é clonada e as pessoas foram criadas por IA.",
+  "quando": "Um por dia. 18h de Manaus, 19h de Brasília.",
+  "antes": "Ouça a voz inteira uma vez. Ninguém da equipe ouviu, só medimos."
+ },
+ "tk005": {
+  "tiktok": 1,
+  "legenda": "Quatro lugares pra olhar antes de pagar. (Loja inventada, história encenada.) #golpe #lojafalsa #comprasonline #pix #vocecairia",
+  "capa": "Arraste até aparecer \"vinte e nove\", no segundo 3, com o preço circulado.",
+  "selo": "Ligar. A voz é clonada e as pessoas foram criadas por IA.",
+  "quando": "Um por dia. 18h de Manaus, 19h de Brasília.",
+  "antes": "Ouça a voz inteira uma vez. Ninguém da equipe ouviu, só medimos."
+ },
+ "tk007": {
+  "tiktok": 1,
+  "legenda": "Chegou um código que você não pediu? Não passa pra ninguém. (História encenada.) #golpe #whatsapp #whatsappclonado #segurancadigital #vocecairia",
+  "capa": "Arraste até aparecer \"Seis números\", no segundo 1, com as seis casinhas.",
+  "selo": "Ligar. A voz é clonada e as pessoas foram criadas por IA.",
+  "quando": "Um por dia. 18h de Manaus, 19h de Brasília.",
+  "antes": "Ouça a voz inteira uma vez. Ninguém da equipe ouviu, só medimos."
  }
 };
