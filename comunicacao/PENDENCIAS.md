@@ -143,3 +143,4 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 - Roteiro 6 (Ponzi) reprovado pelo Fiscal: trocar de tema.
 - **Lote 1 do TikTok (01/01/2027):** v001 aprovado pelo Victor. v002, v003, v004, v005 e v007 prontos, esperando o ok dele. Voz: 5.325 créditos no lote; conta em 36.747 de 40.000 (renova dia 10). Ninguém ouviu a voz ainda, só medimos. Ordem de postagem: v001, v002, v004, v003, v005, v007.
 - Produção em lote: `motor/lote.sh PASTA:saida.mp4 ...`; telas prontas em `motor/telas.js` (ligação, SMS, Pix, MED, cartão, loja).
+- **Conta do TikTok:** o Victor vai reaproveitar a conta vazia @costmortemhq (0 seguidores, 0 vídeos). Trocar nome, usuário, bio e foto.
