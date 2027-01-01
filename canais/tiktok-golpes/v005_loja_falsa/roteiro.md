@@ -1,4 +1,4 @@
-# V005 · "Revistando uma loja falsa" · roteiro v1 (pt-BR, 163 palavras, 912 caracteres de voz)
+# V005 · "Revistando uma loja falsa" · roteiro v2, com as trocas do Fiscal (pt-BR, 191 palavras, 1052 caracteres de voz)
 
 Série: Golpe de compra e loja falsa. Tudo na tela é SIMULAÇÃO, com nomes e números inventados. Sem marca de app, loja ou banco.
 
@@ -6,17 +6,17 @@ Série: Golpe de compra e loja falsa. Tudo na tela é SIMULAÇÃO, com nomes e n
 
 | # | Voz | Tela |
 | --- | --- | --- |
-| 1 | Fritadeira de quinhentos reais por cento e vinte e nove. Não compra ainda. Vem revistar essa loja comigo. | Página de loja inventada "Casa Lumi". Preço riscado R$ 500, R$ 129. Lanterna acende |
-| 2 | Primeira gaveta: o preço. Promoção existe. Mas muito abaixo de todo mundo, liga o alerta. | Cinco etiquetas de outras lojas perto de R$ 480. Medidor sobe a 1 |
-| 3 | Segunda: quem é o dono? Procura o CNPJ no rodapé e consulta na Receita. Tem que estar ativo, e o nome tem que bater. | Lupa no rodapé, CNPJ 00.000.000/0000-00. Consulta desenhada: NOME NÃO BATE. Medidor 2 |
+| 1 | Fritadeira de quinhentos reais por cento e vinte e nove. Não compra ainda. Vem revistar essa loja comigo. | Página de loja inventada "Loja Exemplo". Preço riscado R$ 500, R$ 129. Lanterna acende |
+| 2 | Primeira gaveta: o preço. Promoção existe. Mas se tá muito abaixo de todo mundo, desconfia. | Cinco etiquetas de outras lojas perto de R$ 480. Medidor sobe a 1 |
+| 3 | Segunda: quem é o dono? Procura o CNPJ no rodapé e consulta no site da Receita. Tem que estar ativo. E, na hora de pagar, confere se quem recebe é essa mesma empresa. | Lupa no rodapé, CNPJ 00.000.000/0000-00. Consulta desenhada: CNPJ NÃO ENCONTRADO. Ao lado, QUEM RECEBE: OUTRO NOME. Medidor 2 |
 | 4 | Terceira: endereço e atendimento. Aqui não tem nenhum dos dois. Se der problema, você reclama com quem? | Página "Contato" vazia, teia de aranha. Medidor 3 |
-| 5 | E a última gaveta é o caixa. Cartão? Indisponível. Só aceita Pix. Coincidência? O Pix é mais difícil de recuperar. | Botão de cartão apagado, Pix aceso. Medidor no vermelho |
-| 6 | No cartão, dá pra contestar a compra. Por isso a loja falsa não gosta dele. | Cartão com escudo: DÁ PRA CONTESTAR |
-| 7 | Só no primeiro semestre de 2025, os bancos receberam cento e setenta e quatro mil relatos de falsa venda. | Contador sobe até 174.000. Legenda: Febraban, 1º semestre de 2025 |
-| 8 | Já pagou? Foi Pix, pede o MED no banco. Foi cartão, contesta. Guarda os prints da loja antes que ela suma, e faz boletim de ocorrência. | Caminho se divide: PIX → MED, CARTÃO → CONTESTAR. Depois PRINTS e BOLETIM |
-| 9 | Vistoria encerrada, loja fechada. Opa... abriu outra, do lado: | Porta desce. Ao lado acende outra loja, "Casa Lumo", com a mesma fritadeira |
+| 5 | E a última gaveta é o caixa. Cartão? Indisponível. Só aceita Pix. Sinal vermelho: se for golpe, esse dinheiro é mais difícil de recuperar. | Botão de cartão apagado, Pix aceso. Medidor no vermelho |
+| 6 | No cartão de crédito, dá pra contestar a compra. Por isso o golpista prefere o Pix. | Cartão com escudo: DÁ PRA CONTESTAR |
+| 7 | E não é coisa rara. Só no primeiro semestre de dois mil e vinte e cinco, os bancos receberam cento e setenta e quatro mil relatos de falsa venda. | Contador sobe até 174.000. Legenda: Febraban, 1º semestre de 2025 |
+| 8 | Já pagou? Se foi Pix, pede a devolução no banco, o MED. Se foi cartão, contesta. Salva os prints da loja antes que ela suma, e faz boletim de ocorrência. | Caminho se divide: PIX → MED, CARTÃO → CONTESTAR. Depois PRINTS e BOLETIM |
+| 9 | Vistoria encerrada, loja fechada. Opa... abriu outra, do lado… | Porta desce. Ao lado acende outra loja, "Loja Exemplo 2", com a mesma fritadeira |
 
-**Emenda do fim com o começo:** "Vistoria encerrada, loja fechada. Opa... abriu outra, do lado:" → "Fritadeira de quinhentos reais por cento e vinte e nove. Não compra ainda. Vem revistar essa loja comigo."
+**Emenda do fim com o começo:** "Vistoria encerrada, loja fechada. Opa... abriu outra, do lado…" → "Fritadeira de quinhentos reais por cento e vinte e nove. Não compra ainda. Vem revistar essa loja comigo."
 
 **Título/legenda:** Quatro lugares para olhar antes de pagar.
 
@@ -31,6 +31,6 @@ Lidas em 01/01/2027.
 | https://www.gov.br/governodigital/pt-br/privacidade-e-seguranca/centro-de-excelencia-em-privacidade-e-seguranca/cert.br/fascilucos/fasciculo-golpes-evite-fraudes-digital-govbr.pdf | CERT.br no gov.br, sem data na parte lida | ABERTA | sites com preço muito abaixo somem depois do pagamento; conferir nome e CNPJ de quem recebe |
 | https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Guia_MED.pdf | Banco Central, Guia do MED, versão 4.4 (sem data na parte lida) | ABERTA | MED vale para golpe, a transação precisa ter no máximo 80 dias, depende de haver saldo na conta de quem recebeu, e abrir rápido aumenta a chance |
 | https://portal.febraban.org.br/noticia/4471/pt-br/ | Febraban, 01/07/2026 | ABERTA | boletim de ocorrência |
-| https://www.gov.br/mj/pt-br/assuntos/arquivos-imprensa/senacon/cartilha-black-friday-senacon-2025 | Senacon, cartilha de 2025 | SÓ VISTA NA BUSCA | reforço: consultar o CNPJ na Receita e ver se o nome bate |
+| https://www.gov.br/mj/pt-br/assuntos/arquivos-imprensa/senacon/cartilha-black-friday-senacon-2025 | Senacon, cartilha de 2025 | ABERTA | CNPJ ativo; desconfiar de loja que só aceita Pix ou transferência; cartão de crédito permite contestar |
 
-**Notas para o Fiscal:** "Por isso a loja falsa não gosta dele" é leitura nossa a partir da Senacon. O MED vale para golpe, não para briga comercial com loja de verdade. Conferir antes de gravar se não existe loja real chamada "Casa Lumi" ou "Casa Lumo"; não conferi. CNPJ sempre zerado.
+**Conferência:** ver `conferencia_roteiro.md` nesta pasta.

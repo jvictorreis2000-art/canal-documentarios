@@ -13,7 +13,7 @@ def vibra(): t = T(.42); return np.tanh(2*np.sin(2*np.pi*165*t))*(.6+.4*np.sin(2
 def junta(*l): n = max(int(t*SR)+len(x) for t, x in l); m = np.zeros(n); [soma(m, x, t) for t, x in l]; return m
 S = dict(vibra=(vibra(), -17), notif=(junta((0, nota(880, .5)), (.11, nota(1318, .6))), -19), chega=(junta((0, nota(740, .16, 24)), (.05, nota(990, .18, 24))), -23), envia=(nota(520, .14, 28), -25), abre=(sopro(.3, 0, 0), -21), pop=(nota(620, .12, 34), -20),
          bate=(junta((0, grave()), (0, nota(196, .25, 16))), -11), marca=(junta((0, grave(95, .2)), (.03, nota(1046, .22, 18))), -15), errado=(junta((0, nota(233, .2, 9, ((1, 1), (2, .5), (3, .4)))), (.16, nota(185, .35, 8, ((1, 1), (2, .5), (3, .4))))), -17),
-         certo=(junta((0, nota(784, .3)), (.1, nota(1046, .5))), -18), liga=(junta((0, nota(425, .8, 1.2, ((1, 1),)))), -25), para=(nota(110, .6, 6), -14))
+         foto=(junta((0, sopro(.06, 0, 0)), (.05, sopro(.09, 0, 0))), -19), ocupado=(junta((0, nota(425, .22, 1, ((1, 1),))), (.34, nota(425, .22, 1, ((1, 1),)))), -25), certo=(junta((0, nota(784, .3)), (.1, nota(1046, .5))), -18), liga=(junta((0, nota(425, .8, 1.2, ((1, 1),)))), -25), para=(nota(110, .6, 6), -14))
 fx = np.zeros(N)
 for t, s in json.load(open(P+'/render/eventos.json')): x, g = S[s]; soma(fx, x/np.abs(x).max()*db(g), max(0, t))
 # base: baixo dedilhado e estalo leve, 104 bpm, some nas paradas

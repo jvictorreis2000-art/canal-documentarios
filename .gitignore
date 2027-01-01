@@ -7,3 +7,4 @@ episodios/*/saida/*.mp4
 __pycache__/
 canais/*/*/render/
 canais/*/*/saida/*.mp4
+canais/*/elenco/quadros/
