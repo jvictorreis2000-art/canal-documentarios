@@ -138,3 +138,6 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 - tk001 pronto: 63,9 s, -13,8 LUFS, 946 créditos de voz, nada do fal. Roteiro com as trocas do Fiscal. Vídeo conferido só por quadros; voz em português ainda não ouvida por ninguém.
 - Roteiros 2 a 7 escritos, com o Fiscal. Voz só depois do ok dele.
 - Vídeos em inglês (pa001 a pa006) guardados, sem prazo.
+- **Padrão visual do TikTok (pedido do Victor, 01/01/2027):** nada de moldura, desenho, ícone ou "SIMULAÇÃO" na tela. Tela cheia, gente realista gerada, conversa com cara de WhatsApp, Instagram ou Telegram. Rosto borrado só se for pessoa real. Motor: `motor/imersivo.html`; elenco fixo em `elenco/` (`motor/elenco.py` gera os quadros). O aviso de IA do TikTok fica ligado.
+- Crédito do fal acabou em 01/01/2027. Não recarregar sem ele pedir.
+- Roteiro 6 (Ponzi) reprovado pelo Fiscal: trocar de tema.
