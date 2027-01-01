@@ -1,25 +1,32 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ligar o YouTube</title>
-<meta name="claude:search" content="Guia passo a passo, em português, para ligar os números de um canal do YouTube a uma planilha do Google com um script próprio, só de leitura. Tem botões para copiar o código e as permissões. Tutorial de Apps Script para YouTube Analytics.">
+<meta name="claude:search" content="Guia passo a passo, em português, para ligar os números de um canal do YouTube a uma planilha do Google com um script próprio, que também posta vídeos aprovados. Tem botões para copiar o código e as permissões. Tutorial de Apps Script para YouTube Analytics.">
 <style>*{box-sizing:border-box;min-width:0}body{margin:0;background:#221d2e;color:#fff;color-scheme:dark;font:17px/1.5 system-ui,sans-serif}header{background:#e0352b;padding:28px 16px}header div,ol{max-width:680px;margin:auto}h1{font-size:34px;line-height:1.05;margin:0 0 8px}header p{margin:0}ol{padding:8px 16px 40px;list-style:none;counter-reset:n}li{counter-increment:n;padding:20px 0;border-bottom:1px solid #57506b}h2{font-size:21px;line-height:1.2;margin:0 0 6px}h2::before{content:counter(n) ". ";color:#ffd21f}p{margin:0}a{color:#ffd21f}button{margin-top:14px;min-height:50px;padding:0 20px;border:0;background:#ffd21f;color:#1a1420;font:700 17px system-ui,sans-serif;cursor:pointer}:focus-visible{outline:3px solid #fff;outline-offset:2px}span{margin-left:12px;font-weight:700}summary{min-height:44px;padding-top:12px;cursor:pointer;color:#c9c0dc}textarea{width:100%;font:13px/1.4 ui-monospace,monospace;background:#1a1420;color:#fff;border:1px solid #57506b;padding:10px}</style></head><body>
-<header><div><h1>Ligar o YouTube</h1><p>Um leitor seu, dentro da sua conta. Ele só lê os números do canal e grava numa planilha do seu Drive, uma vez por dia. Leva uns minutos e é uma vez só. No computador é mais fácil.</p></div></header><ol><li><h2>Abra o Google Apps Script</h2><p>No navegador, entre com a <b>conta Google do canal</b> e abra <a href="https://script.google.com/home/projects/create">script.google.com</a>. No celular, ligue a opção <b>Site para computador</b> no menu do navegador.</p></li><li><h2>Troque o código</h2><p>Copie o código, apague tudo o que estiver no arquivo <b>Código.gs</b> e cole.</p><button data-c="codigo">Copiar o código</button><span role="status"></span><details><summary>Ver o texto</summary><textarea id="codigo" readonly rows="10">/**
- * Leitor do canal Has Anyone Told You This?
- * Só LÊ os números do canal e grava numa planilha sua. Não publica, não edita e não apaga nada no YouTube.
+<header><div><h1>Ligar o YouTube</h1><p>Um robô seu, grátis, dentro da sua conta Google. Ele posta os vídeos que você aprovou e lê os números do canal. Leva uns minutos e é uma vez só. No computador é mais fácil.</p></div></header><ol><li><h2>Abra o Google Apps Script</h2><p>No navegador, entre com a <b>conta Google do canal</b> e abra <a href="https://script.google.com/home/projects/create">script.google.com</a>. No celular, ligue a opção <b>Site para computador</b> no menu do navegador.</p></li><li><h2>Troque o código</h2><p>Copie o código, apague tudo o que estiver no arquivo <b>Código.gs</b> e cole.</p><button data-c="codigo">Copiar o código</button><span role="status"></span><details><summary>Ver o texto</summary><textarea id="codigo" readonly rows="10">/**
+ * Robô do canal Has Anyone Told You This?
+ * 1. Lê os números do canal e grava numa planilha sua, uma vez por dia.
+ * 2. Posta os vídeos que estiverem na pasta &quot;Fila do YouTube&quot; do seu Drive, com título, descrição, tags, selo de IA e horário.
+ * Não edita e não apaga nada no YouTube. Só confia em pedidos da pasta que ele mesmo criou.
  * Para começar: escolha a função &quot;ligar&quot; e toque em Executar. Para parar: execute &quot;desligar&quot;.
  */
 const CANAL = &#x27;UCc8-E2wsEmOX2nkgBbqKqnA&#x27;;
 const INICIO = &#x27;2026-12-01&#x27;;
 const NOME = &#x27;Numeros do canal - Has Anyone Told You This&#x27;;
+const PASTA = &#x27;Fila do YouTube&#x27;;
+const ORIGEM = /^https:\/\/v3b\.fal\.media\/files\/[\w\/.-]+\.mp4$/; // único lugar de onde baixa vídeo
+const POR_DIA = 2;
 
 function ligar() {
   conferirCanal_();
   desligar();
   ScriptApp.newTrigger(&#x27;atualizar&#x27;).timeBased().everyDays(1).atHour(8).create();
+  ScriptApp.newTrigger(&#x27;postar&#x27;).timeBased().everyHours(1).create();
+  pasta_();
   atualizar();
 }
 
 function desligar() {
-  ScriptApp.getProjectTriggers().forEach(t =&gt; { if (t.getHandlerFunction() === &#x27;atualizar&#x27;) ScriptApp.deleteTrigger(t); });
+  ScriptApp.getProjectTriggers().forEach(t =&gt; { if ([&#x27;atualizar&#x27;, &#x27;postar&#x27;].includes(t.getHandlerFunction())) ScriptApp.deleteTrigger(t); });
 }
 
 function atualizar() {
@@ -49,6 +56,59 @@ function atualizar() {
   });
   grava_(&#x27;retencao&#x27;, ret);
   grava_(&#x27;erros&#x27;, [[&#x27;onde&#x27;, &#x27;mensagem&#x27;]].concat(erros));
+}
+
+function postar() {
+  const trava = LockService.getScriptLock(); if (!trava.tryLock(1000)) return;
+  try {
+    conferirCanal_();
+    const g = PropertiesService.getScriptProperties(), hoje = Utilities.formatDate(new Date(), &#x27;America/Manaus&#x27;, &#x27;yyyy-MM-dd&#x27;);
+    const r = Drive.Files.list({ q: &quot;&#x27;&quot; + pasta_() + &quot;&#x27; in parents and trashed = false and name contains &#x27;postar&#x27;&quot;, fields: &#x27;files(id,name)&#x27;, orderBy: &#x27;name&#x27;, pageSize: 50 });
+    for (const f of r.files || []) {
+      const marca = &#x27;post_&#x27; + f.id, n = Number(g.getProperty(&#x27;dia_&#x27; + hoje) || 0);
+      if (g.getProperty(marca)) continue; // cada pedido é tentado uma vez só, para nunca postar repetido
+      if (n &gt;= POR_DIA) break;
+      g.setProperty(marca, &#x27;enviando&#x27;);
+      try {
+        const p = pedido_(UrlFetchApp.fetch(&#x27;https://www.googleapis.com/drive/v3/files/&#x27; + f.id + &#x27;?alt=media&#x27;, { headers: { Authorization: &#x27;Bearer &#x27; + ScriptApp.getOAuthToken() } }).getContentText());
+        const blob = UrlFetchApp.fetch(p.url).getBlob().setContentType(&#x27;video/mp4&#x27;), tam = blob.getBytes().length;
+        if (tam !== p.bytes) throw new Error(&#x27;O vídeo chegou com tamanho errado: &#x27; + tam);
+        g.setProperty(&#x27;dia_&#x27; + hoje, String(n + 1));
+        const v = YouTube.Videos.insert(p.corpo, &#x27;snippet,status&#x27;, blob);
+        g.setProperty(marca, v.id); anota_([new Date().toISOString(), f.name, &#x27;enviado&#x27;, v.id, v.status.privacyStatus, v.status.publishAt || &#x27;&#x27;, String(v.status.containsSyntheticMedia), &#x27;&#x27;]);
+      } catch (e) { g.setProperty(marca, &#x27;erro&#x27;); anota_([new Date().toISOString(), f.name, &#x27;erro&#x27;, &#x27;&#x27;, &#x27;&#x27;, &#x27;&#x27;, &#x27;&#x27;, String(e)]); }
+    }
+  } finally { trava.releaseLock(); }
+}
+
+// confere o pedido inteiro antes de enviar
+function pedido_(texto) {
+  const p = JSON.parse(texto), erro = m =&gt; { throw new Error(&#x27;Pedido recusado: &#x27; + m); };
+  if (p.canal !== CANAL) erro(&#x27;canal errado&#x27;);
+  if (!ORIGEM.test(p.url || &#x27;&#x27;)) erro(&#x27;endereço do vídeo&#x27;);
+  if (!(p.bytes &gt; 0 &amp;&amp; p.bytes &lt; 48e6)) erro(&#x27;tamanho do vídeo&#x27;);
+  if (!p.titulo || p.titulo.length &gt; 100 || /[&lt;&gt;]/.test(p.titulo)) erro(&#x27;título&#x27;);
+  if (!p.descricao || p.descricao.length &gt; 4900 || /[&lt;&gt;]/.test(p.descricao)) erro(&#x27;descrição&#x27;);
+  if (!Array.isArray(p.tags) || p.tags.join(&#x27;,&#x27;).length &gt; 450) erro(&#x27;tags&#x27;);
+  if (typeof p.selo_ia !== &#x27;boolean&#x27;) erro(&#x27;selo de IA&#x27;);
+  const status = { privacyStatus: &#x27;private&#x27;, selfDeclaredMadeForKids: false, containsSyntheticMedia: p.selo_ia };
+  if (p.publicar_em) { // sem data, fica privado (teste)
+    const t = Date.parse(p.publicar_em); if (isNaN(t) || t &lt; Date.now() + 9e5) erro(&#x27;horário já passou&#x27;);
+    status.publishAt = new Date(t).toISOString();
+  }
+  return { url: p.url, bytes: p.bytes, corpo: { snippet: { title: p.titulo, description: p.descricao, tags: p.tags, categoryId: p.categoria || &#x27;27&#x27;, defaultLanguage: &#x27;en&#x27;, defaultAudioLanguage: &#x27;en&#x27; }, status } };
+}
+
+function pasta_() {
+  const g = PropertiesService.getScriptProperties(), id = g.getProperty(&#x27;pasta&#x27;);
+  if (id) return id;
+  const f = Drive.Files.create({ name: PASTA, mimeType: &#x27;application/vnd.google-apps.folder&#x27; }); g.setProperty(&#x27;pasta&#x27;, f.id); return f.id;
+}
+
+function anota_(linha) {
+  const p = planilha_(); let f = p.getSheetByName(&#x27;postagens&#x27;);
+  if (!f) { f = p.insertSheet(&#x27;postagens&#x27;); f.appendRow([&#x27;quando&#x27;, &#x27;pedido&#x27;, &#x27;resultado&#x27;, &#x27;video&#x27;, &#x27;visibilidade&#x27;, &#x27;publica_em&#x27;, &#x27;selo_ia&#x27;, &#x27;erro&#x27;]); }
+  f.appendRow(linha.map(x =&gt; /^[=+\-@]/.test(x) ? &quot;&#x27;&quot; + x : x));
 }
 
 function conferirCanal_() {
@@ -91,22 +151,38 @@ function planilha_() {
   if (id) return SpreadsheetApp.openById(id);
   const p = SpreadsheetApp.create(NOME); g.setProperty(&#x27;planilha&#x27;, p.getId()); return p;
 }
-</textarea></details></li><li><h2>Mostre o arquivo de permissões</h2><p>Na engrenagem <b>Configurações do projeto</b>, marque <b>Mostrar arquivo de manifesto "appsscript.json" no editor</b>.</p></li><li><h2>Troque as permissões</h2><p>Volte ao editor, abra <b>appsscript.json</b>, apague tudo e cole. É isto que limita o robô a só ler o YouTube.</p><button data-c="manifesto">Copiar as permissões</button><span role="status"></span><details><summary>Ver o texto</summary><textarea id="manifesto" readonly rows="10">{
+</textarea></details></li><li><h2>Mostre o arquivo de permissões</h2><p>Na engrenagem <b>Configurações do projeto</b>, marque <b>Mostrar arquivo de manifesto "appsscript.json" no editor</b>.</p></li><li><h2>Troque as permissões</h2><p>Volte ao editor, abra <b>appsscript.json</b>, apague tudo e cole. É isto que limita o que o robô pode fazer.</p><button data-c="manifesto">Copiar as permissões</button><span role="status"></span><details><summary>Ver o texto</summary><textarea id="manifesto" readonly rows="10">{
   &quot;timeZone&quot;: &quot;America/Manaus&quot;,
   &quot;exceptionLogging&quot;: &quot;STACKDRIVER&quot;,
   &quot;runtimeVersion&quot;: &quot;V8&quot;,
   &quot;dependencies&quot;: {
     &quot;enabledAdvancedServices&quot;: [
-      { &quot;userSymbol&quot;: &quot;YouTube&quot;, &quot;serviceId&quot;: &quot;youtube&quot;, &quot;version&quot;: &quot;v3&quot; },
-      { &quot;userSymbol&quot;: &quot;YouTubeAnalytics&quot;, &quot;serviceId&quot;: &quot;youtubeAnalytics&quot;, &quot;version&quot;: &quot;v2&quot; }
+      {
+        &quot;userSymbol&quot;: &quot;YouTube&quot;,
+        &quot;serviceId&quot;: &quot;youtube&quot;,
+        &quot;version&quot;: &quot;v3&quot;
+      },
+      {
+        &quot;userSymbol&quot;: &quot;YouTubeAnalytics&quot;,
+        &quot;serviceId&quot;: &quot;youtubeAnalytics&quot;,
+        &quot;version&quot;: &quot;v2&quot;
+      },
+      {
+        &quot;userSymbol&quot;: &quot;Drive&quot;,
+        &quot;serviceId&quot;: &quot;drive&quot;,
+        &quot;version&quot;: &quot;v3&quot;
+      }
     ]
   },
   &quot;oauthScopes&quot;: [
     &quot;https://www.googleapis.com/auth/youtube.readonly&quot;,
+    &quot;https://www.googleapis.com/auth/youtube.upload&quot;,
     &quot;https://www.googleapis.com/auth/yt-analytics.readonly&quot;,
     &quot;https://www.googleapis.com/auth/spreadsheets&quot;,
+    &quot;https://www.googleapis.com/auth/drive.readonly&quot;,
+    &quot;https://www.googleapis.com/auth/drive.file&quot;,
+    &quot;https://www.googleapis.com/auth/script.external_request&quot;,
     &quot;https://www.googleapis.com/auth/script.scriptapp&quot;
   ]
-}
-</textarea></details></li><li><h2>Salve e ligue</h2><p>Toque em <b>Salvar</b>. Abra o <b>Código.gs</b>, escolha a função <b>ligar</b> na barra de cima e toque em <b>Executar</b>.</p></li><li><h2>Autorize</h2><p>O Google vai avisar que não verificou o app. É esperado, porque o app é seu e acabou de nascer: toque em <b>Avançado</b> e continue. Nas permissões do YouTube deve aparecer só <b>ver</b>. O Google também pede acesso às suas <b>planilhas</b>, para criar a dos números, e permissão para <b>rodar sozinho</b> uma vez por dia. Se o YouTube pedir para <b>gerenciar</b>, pare e mande um print ao Claude.</p></li><li><h2>Avise o Claude</h2><p>Quando terminar, uma planilha chamada <b>Numeros do canal</b> aparece no seu Drive. Escreva "liguei" na conversa.</p></li></ol>
+}</textarea></details></li><li><h2>Salve e ligue</h2><p>Toque em <b>Salvar</b>. Abra o <b>Código.gs</b>, escolha a função <b>ligar</b> na barra de cima e toque em <b>Executar</b>.</p></li><li><h2>Autorize</h2><p>O Google vai avisar que não verificou o app. É esperado, porque o app é seu e acabou de nascer: toque em <b>Avançado</b> e continue. Ele vai pedir para <b>ver</b> o canal e os números, <b>enviar vídeos</b> ao YouTube (o Google pode escrever "gerenciar seus vídeos"), <b>ler o Drive</b>, mexer nas <b>planilhas</b>, <b>baixar o vídeo</b> e <b>rodar sozinho</b>. O código usa o Drive só para a pasta da fila. Se aparecer outra coisa, pare e mande um print ao Claude.</p></li><li><h2>Avise o Claude</h2><p>Quando terminar, uma planilha chamada <b>Numeros do canal</b> e uma pasta chamada <b>Fila do YouTube</b> aparecem no seu Drive. Escreva "liguei" na conversa.</p></li></ol>
 <script>{document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const t=document.getElementById(b.dataset.c),s=b.nextElementSibling;try{await navigator.clipboard.writeText(t.value);s.textContent='Copiado'}catch{t.closest('details').open=true;t.focus();t.select();s.textContent='Texto selecionado: copie'}})}</script></body></html>
