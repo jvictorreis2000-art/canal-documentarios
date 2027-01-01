@@ -117,3 +117,11 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 **31/12/2026 (Victor): "Deixa em stand by".** Equipe parada, pesquisa do pa004 interrompida no começo. Só retomar quando ele mandar.
 
 **31/12/2026 (Victor): "Pode seguir... Eu só quero ver os vídeos e shorts prontos."** Acabou o ok de roteiro: a equipe pesquisa, escreve, confere e produz direto, dentro dos limites de gasto. O Victor aprova só o vídeo pronto, e é ele quem posta. Ordem: guerra fria atual (pa004) e bomba no espaço (pa003).
+
+**01/01/2027, postagem automática (pedido do Victor):** ele quer que os vídeos aprovados sejam postados por aqui, sem ele ter de postar. Regra: só sai vídeo que o Victor aprovou, depois de o Fiscal conferir. Caminho proposto: conector Buffer (Shorts, com marca de IA). Falta o Victor conectar e falta conferir se o plano grátis e a marca de IA funcionam pelo conector. Vídeo longo continua à mão por enquanto. Até ligar, entregar cada vídeo com título, descrição, tags, selo de IA e horário.
+
+**01/01/2027, Short dos cabos (pa005) v1 pronto:** o Fiscal reprovou a primeira montagem por dois pontos (crédito do filme da OTAN e um grifo incompleto); os dois e as sete sugestões foram corrigidos. Gasto: 1.172 créditos de voz e cerca de US$ 1,56 no fal.ai. Foto do Fitburg e do USS Roy O. Hale ficaram de fora: o Wikimedia recusou os downloads; entrou filme de arquivo e desenho.
+
+**01/01/2027, Buffer:** pela documentação deles, vista só nos resultados de busca (o site está bloqueado aqui), existe o campo de marca de IA (`isAiGenerated`, desde 24/11/2026) e só aceita Shorts. Guias de terceiros dizem que o plano grátis inclui a conexão, com 3 canais e 10 posts na fila. Não achei campo de tags. Confirmar tudo depois que o Victor conectar, e testar com um vídeo só.
+
+**01/01/2027, escritório:** cada vídeo pronto ganhou "Detalhes para postar", com botão de copiar. Os textos saem dos `publicacao.txt` por `scripts/posts_escritorio.py`.
