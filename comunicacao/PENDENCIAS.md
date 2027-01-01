@@ -144,3 +144,6 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 - **Lote 1 do TikTok (01/01/2027):** v001 aprovado pelo Victor. v002, v003, v004, v005 e v007 prontos, esperando o ok dele. Voz: 5.325 créditos no lote; conta em 36.747 de 40.000 (renova dia 10). Ninguém ouviu a voz ainda, só medimos. Ordem de postagem: v001, v002, v004, v003, v005, v007.
 - Produção em lote: `motor/lote.sh PASTA:saida.mp4 ...`; telas prontas em `motor/telas.js` (ligação, SMS, Pix, MED, cartão, loja).
 - **Conta do TikTok:** o Victor vai reaproveitar a conta vazia @costmortemhq (0 seguidores, 0 vídeos). Trocar nome, usuário, bio e foto.
+- **Lote 1 aprovado pelo Victor (01/01/2027).** Calendário, 18h de Manaus: v001 01/01, v002 02/01, v004 03/01, v003 04/01, v005 05/01, v007 06/01. Falta ter pronto: 07, 08 e 09/01 (3 vídeos, cabem nos 3.253 créditos de voz). Renova dia 10.
+- Entrega no formato que ele pediu: **um vídeo por vez**, já com legenda, capa, aviso de IA e dia. Ele responde "próximo".
+- Perfil do TikTok configurado (nome, foto, bio, segurança). O @ continua costmortemhq porque o TikTok ainda não deixa trocar; depois usar voce.cairia ou vocecairia.br.
