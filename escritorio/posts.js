@@ -38,5 +38,13 @@ const POSTS={
   "selo": "Marcar SIM.",
   "quando": "5º da fila. Às 16h de Manaus.",
   "antes": ""
+ },
+ "tk001": {
+  "tiktok": 1,
+  "legenda": "Você cairia nesse golpe? São 3 armadilhas. Manda pra sua mãe. #golpe #golpedopix #whatsapp #segurancadigital #vocecairia",
+  "capa": "Arraste até aparecer \"VOCÊ CAIRIA?\", no segundo 2.",
+  "selo": "Ligar. A voz é clonada.",
+  "quando": "Teste dos primeiros dias: 18h de Manaus, 19h de Brasília.",
+  "antes": "Ouça a voz inteira uma vez. Ninguém da equipe ouviu, só medimos."
  }
 };

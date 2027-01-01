@@ -131,3 +131,10 @@ O Claude Code escreve aqui as decisões tomadas sozinho (modo noturno) e as dúv
 **01/01/2027 (Victor): robô de postagem deixado de lado, "muito complicado".** Código guardado em `integracoes/youtube/`; só voltar ao assunto se ele pedir. O Victor posta à mão com os detalhes do escritório. A equipe segue produzindo a guerra fria atual (pa006).
 
 **01/01/2027 (Victor): mudança de rumo.** Parar os conteúdos do canal em inglês e ir para o TikTok, em português, 1 vídeo por dia por 3 meses, com checagem diária do segmento. A pesquisa da Groenlândia (pa006) foi interrompida. Nicho proposto: golpes em forma de jogo, `canais/tiktok-golpes/PLANO.md`. Falta o ok dele no nicho.
+
+## 01/01/2027, TikTok: nicho aprovado e vídeo 1 pronto
+- Victor aprovou o nicho "Você cairia?" e mandou produzir em massa com a equipe. Perfil novo, sem configuração: kit em `canais/tiktok-golpes/perfil/PERFIL.md` e no escritório.
+- Motor comum: `canais/tiktok-golpes/motor/` (voz.py corta e cronometra, motor.html + cenas.js de cada vídeo desenham, render.js monta, som.py faz o som). `node motor/render.js PASTA folha|completo`, depois `python3 motor/som.py PASTA SAIDA.mp4`.
+- tk001 pronto: 63,9 s, -13,8 LUFS, 946 créditos de voz, nada do fal. Roteiro com as trocas do Fiscal. Vídeo conferido só por quadros; voz em português ainda não ouvida por ninguém.
+- Roteiros 2 a 7 escritos, com o Fiscal. Voz só depois do ok dele.
+- Vídeos em inglês (pa001 a pa006) guardados, sem prazo.
