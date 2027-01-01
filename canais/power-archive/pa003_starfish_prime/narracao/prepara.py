@@ -1,0 +1,13 @@
+"""tempos das palavras pelas pausas da narração; corta o fim em "the moment" (o vídeo repete). Gera narracao.wav + palavras.json"""
+import os, json, subprocess, numpy as np, soundfile as sf
+A = os.path.dirname(os.path.abspath(__file__))+'/'; SR = 48000; FIM = 63.25
+TR = [("A nuclear bomb goes off in space.", .03, 1.88), ("The sky lights up from Hawaii to Tonga.", 2.09, 4.29), ("The glow fades.", 4.79, 5.82), ("The problem doesn't.", 6.09, 7.01), ("So what did they leave up there?", 7.46, 8.56), ("July 1962.", 8.99, 10.53), ("The Soviets have resumed testing.", 11.0, 12.63), ("The U.S. military wants to know what a blast this high does to radar and radio.", 12.97, 16.92), ("A Thor rocket carries 1.4 megatons about 250 miles up.", 17.32, 21.48), ("Scientists expected it to leave radiation around Earth.", 21.96, 24.54), ("Just not this much.", 25.03, 26.05), ("NASA's report says \"considerably higher\" than expected.", 26.43, 29.57), ("NASA's own history says the blast was timed to one satellite's approach.", 29.98, 33.9), ("Weeks later,", 34.26, 34.9), ("that satellite goes silent.", 35.06, 36.38), ("Several satellites are damaged.", 36.68, 38.11), ("But the most famous victim hadn't even launched yet.", 38.49, 40.87), ("Telstar goes up one day after the bomb.", 41.33, 43.44), ("Its engineers had planned for natural radiation.", 43.78, 46.04), ("Its command system takes about a hundred times that.", 46.42, 48.93), ("Seven months later,", 49.32, 50.25), ("Telstar is dead.", 50.49, 51.51), ("The bomb helped kill it.", 51.89, 52.96), ("Another test, even higher, gets canceled.", 53.41, 55.67), ("The official reason?", 56.1, 56.9), ("\"To avoid further damage to satellites.\"", 57.19, 59.22), ("The radiation lingers for years.", 59.59, 61.6), ("And it all starts the moment", 61.96, 63.24)]
+PESO = {'1962.': 14, '1.4': 13, '250': 16, 'U.S.': 5, 'NASA\'s': 6}
+if __name__ == '__main__':
+    x = np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',A+'bruto.mp3','-ac','1','-ar',str(SR),'-f','f32le','-'], capture_output=True, check=True).stdout, np.float32).copy()
+    rms = lambda y: np.sqrt((y[np.abs(y) > .02]**2).mean()); med = np.median([rms(x[int(a*SR):int(b*SR)]) for _, a, b in TR]); W = []
+    for t, a, b in TR:
+        g = min(1., 1.3*med/rms(x[int(a*SR):int(b*SR)])); x[int(a*SR):int(b*SR)] *= g
+        P = t.split(); p = [PESO.get(w, len(w.strip('.,:?"'))+1.2) for w in P]; T = sum(p); c = a
+        for w, k in zip(P, p): d = (b-a)*k/T; W.append([w, round(c, 3), round(c+d, 3), 'n']); c += d
+    v = x[:int(FIM*SR)]; k = int(.012*SR); v[-k:] *= np.linspace(1, 0, k); sf.write(A+'narracao.wav', v, SR); json.dump(dict(duracao=len(v)/SR, palavras=W), open(A+'palavras.json', 'w'), indent=0); print(len(v)/SR, len(W))
