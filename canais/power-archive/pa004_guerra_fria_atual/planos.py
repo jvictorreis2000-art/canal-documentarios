@@ -1,5 +1,5 @@
 # lista de planos "quem conta as ogivas?" (lido por montar.py, depois de pa003/planos.py: usa a Terra, as páginas e o satélite de lá)
-AF, AF26, NV = 'U.S. AIR FORCE FILM, 2017', 'FILE FOOTAGE: U.S. MISSILE TEST', 'U.S. NAVY TEST LAUNCH FILM'; EVENTOS, MUDO = [], []
+AF, AF26, NV = 'U.S. AIR FORCE FILM, 2017', 'FILE FOOTAGE: U.S. MISSILE TEST, NOV 2026', 'U.S. NAVY TEST LAUNCH FILM'; EVENTOS, MUDO = [], []
 RUS, EUA, CHN = hx('#C8452F'), hx('#5FA8C8'), hx('#E0A92E'); MOS, WDC, PEQ = (55.7, 37.6), (38.9, -77.4), (39.9, 116.4); CAM = {'RUSSIA': (RUS, 'Russia'), 'U.S.': (EUA, 'United States of America'), 'CHINA': (CHN, 'China')}
 DEST = (); mapa_base = mapa_
 @functools.lru_cache(8)
@@ -53,10 +53,10 @@ def campo1550(tc, tn):
     def d(q, t, D, n):
         q[:] = grade(); k = sai(t/tc); m = int(round(1550*k)); z = 15.2
         for j, (nm, c) in enumerate((('U.S.', EUA), ('RUSSIA', RUS))):
-            X, Y = 54+j*506, 560; esc(q, nm, X+233, 490, 92, c, sombra=.9)
+            X, Y = 54+j*506, 560; on = (t-tc)*1700-150; esc(q, nm, X+233, 490, 92, c, sombra=.9)
             i = np.arange(m); xs, ys = X+(i % 31)*z, Y+(i//31)*z*.86
-            for x, y, i_ in zip(xs, ys, i): a = i_ > m-60 and k < 1; cv2.rectangle(q, (int(x), int(y)), (int(x+9), int(y+8)), OFF if a else c, -1)
-        nota(q); esc(q, 'ONE SQUARE = ONE DEPLOYED WARHEAD', W/2, SY, 34, OFF, 'mono', .9, sombra=.9); esc(q, f'{m:,}' if t < tn else '1,550', W/2, 1340, 250, AMAR, sombra=.95, esca=1+.15*np.exp(-max(0, t-tc)*9)*(t > tc)); esc(q, 'WARHEADS EACH', W/2, 1510, 110, sombra=.95, op=sai((t-tn)/.15)); ilus(q)
+            for x, y, i_ in zip(xs, ys, i): a = (i_ > m-60 and k < 1) or (t > tc and abs(x+y-600-on) < 55); cv2.rectangle(q, (int(x), int(y)), (int(x+9), int(y+8)), OFF if a else c, -1)
+        nota(q); esc(q, 'ONE SQUARE = ONE DEPLOYED WARHEAD', W/2, SY, 34, OFF, 'mono', .9, sombra=.9); esc(q, f'{m:,}' if t < tn else '1,550', W/2, 1325, 250, AMAR, sombra=.95, esca=1+.15*np.exp(-max(0, t-tc)*9)*(t > tc)); esc(q, 'WARHEADS EACH', W/2, 1535, 110, sombra=.95, op=sai((t-tn)/.15)); ilus(q)
     d.classe = 'graf'; return d
 BASES = [(47.5, -111.2), (48.4, -101.4), (41.1, -104.9), (32.5, -93.7), (38.7, -93.5), (30.8, -81.5), (47.7, -122.7)]
 def qual(tl, te):
@@ -128,7 +128,7 @@ def apoio(ta):
             m = p0+u*L*.5; a = tx(nm, 84); g = np.degrees(-ang)+(90 if ang > 0 else -90); h_, w_ = a.shape; o = int(np.hypot(h_, w_))+4; M_ = cv2.getRotationMatrix2D((w_/2, h_/2), g, 1)+np.float32([[0, 0, o/2-w_/2], [0, 0, o/2-h_/2]]); mist(q, cv2.warpAffine(a, M_, (o, o)), m[0]-o/2, m[1]-o/2, OFF)
         esc(q, 'OLD LIMITS', W/2, 395, 84, OFF, sombra=.9); esc(q, 'RUSSIAN STATEMENT, FEB 11, 2026', W/2, SY, 34, OFF, 'mono', .95, sombra=.9); ilus(q)
     d.classe = 'graf'; return d
-def selo_est(q, a): k = sai(a/.15); w = tx('ESTIMATE', 92).shape[1]+50; X = W/2-w/2-700*(1-k); cx(q, X, 1555, X+w, 1685, VERM, .95); esc(q, 'ESTIMATE', X+w/2, 1620, 92, OFF)
+def selo_est(q, a): k = sai(a/.15); w = tx('ESTIMATE, 2026', 84).shape[1]+50; X = W/2-w/2-700*(1-k); cx(q, X, 1555, X+w, 1685, VERM, .95); esc(q, 'ESTIMATE, 2026', X+w/2, 1620, 84, OFF)
 def china(tp, tf):
     """mergulho até a China; 620 pontos, um por ogiva"""
     def d(q, t, D, n):
@@ -165,9 +165,9 @@ def folha_(tn):
     def d(q, t, D, n):
         q[:] = grade(); nota(q); k = sai(t/.28); y0 = 430+700*(1-k); cx(q, 148, y0+14, 952, y0+674, (0, 0, 0), .5); cx(q, 138, y0, 942, y0+660, OFF, 1); esc(q, 'SHENZHEN, NOV 19, 2026', 540, y0+80, 46, GRAF, 'mono')
         for i, w in enumerate((640, 560, 610)): cx(q, 220, y0+160+i*44, 220+w, y0+172+i*44, (170, 175, 176), 1)
-        esc(q, 'NEW LIMIT:', 220, y0+400, 104, GRAF, al='e'); cx(q, 220, y0+560, 860, y0+566, GRAF, 1)
+        esc(q, 'NEW LIMIT:', 220, y0+365, 100, GRAF, al='e'); cx(q, 220, y0+560, 860, y0+566, GRAF, 1)
         if t < tn: cx(q, 226, y0+470, 234, y0+548, GRAF, float(np.sin(t*16) > 0))
-        else: esc(q, 'NONE', 540, y0+500, 150, VERM, op=sai((t-tn)/.1), esca=1+1.0*np.exp(-(t-tn)*14))
+        else: esc(q, 'NONE', 540, y0+492, 128, VERM, op=sai((t-tn)/.1), esca=1+1.0*np.exp(-(t-tn)*14))
         ilus(q)
     d.classe = 'graf'; return d
 def orbita(D0):
@@ -198,9 +198,9 @@ def planos():
     a = I('The deal'); n_ = I('New START'); l = I('The limit'); p(a, bate(entra(foto('praga', 'WHITE HOUSE PHOTO, PRAGUE, 2010', 1.0, 1.06, (.17, .4), (.72, .4), alt=1480, cy=770), Z), n_-a, [('NEW START', 200, AMAR)], 1290), 'zoom', ('impacto', n_-a)); m(n_, l)
     p(l, entra(campo1550(I('deployed')-l, I('deployed')-l), 'cima'), ('contagem', .1), ('impacto_leve', I('deployed')-l)); m(l, I('The rules'))
     # as regras
-    a = I('The rules'); b = I('But the'); h = I("32 hours'")-a; p(a, pagina('p-078', 'NEW START PROTOCOL, 2010 · P. 78', (850, 1000), (1215, 900), 1.55, [(1290, 866, 1552, 909)], h, .45, h-.35), ('papel', .05), ('impacto_leve', h))
+    a = I('The rules'); b = I('But the'); h = I("32 hours'")-a; p(a, pagina('p-078', 'NEW START PROTOCOL, 2010 · P. 78', (850, 1000), (1265, 900), 1.45, [(1249, 866, 1552, 909)], h, .45, h-.35), ('papel', .05), ('impacto_leve', h))
     la = I('landed'); p(b, entra(qual(la-b, la-b+.12), Z), 'whoosh', ('impacto', la-b+.12)); a = I('The hosts'); m(la+.1, a)
-    c = I('every'); p(a, pagina('p-095', 'NEW START PROTOCOL, 2010 · P. 95', (850, 1400), (1225, 1665), 1.6, [(1290, 1614, 1552, 1657), (1118, 1672, 1440, 1715)], I('could cover')-a, .35, .5), ('papel', .05)); h = I('hide the'); p(c, entra(ogivas(.32, h-c), Z), ('pop', .35), ('impacto', h-c)); 
+    c = I('every'); p(a, pagina('p-095', 'NEW START PROTOCOL, 2010 · P. 95', (850, 1400), (1225, 1665), 1.6, [(1290, 1614, 1552, 1657), (1118, 1672, 1440, 1715)], I('could cover')-a-.45, .33, .5), ('papel', .05)); h = I('hide the'); p(c, entra(ogivas(.32, h-c), Z), ('pop', .35), ('impacto', h-c)); 
     # a contagem para
     a = I('Then 2020'); y = I('2020'); e = I('The pandemic'); s = I('stops the'); p(a, bate(pancada(entra(rotas(s-a), Z), s-a), y-a, [('2020', 420, AMAR)], 1180, e-a-.02), ('impacto', y-a), ('impacto', s-a)); m(a, e+.06)
     a = I('They never'); p(a, F('vazio', .9, z=1.0, z1=1.12, fx=.62, fx1=.45, alt=1500, cy=760), 'whoosh')
