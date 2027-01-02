@@ -1,0 +1,20 @@
+{
+ "curioso": {
+  "arquivo": "v003_taxa_encomenda/narracao/narracao.wav",
+  "de": 0,
+  "ate": 8.34,
+  "texto": "Dezoito reais e noventa. Parece barato demais pra ser golpe. E é aí que pega: nesse golpe, o valor costuma ser baixo mesmo."
+ },
+ "serio": {
+  "arquivo": "v002_falsa_central/narracao/narracao.wav",
+  "de": 19.55,
+  "ate": 29.65,
+  "texto": "Congela aqui. Essa conta segura é do golpista. Nenhum banco pede pra você transferir dinheiro pra resolver problema na conta. E banco também não trabalha na base da pressa."
+ },
+ "tenso": {
+  "arquivo": "v002_falsa_central/narracao/narracao.wav",
+  "de": 0,
+  "ate": 8.03,
+  "texto": "O número na tela é do seu banco. Quem tá falando, não. Do outro lado, uma moça educada. Tem até musiquinha de espera."
+ }
+}
