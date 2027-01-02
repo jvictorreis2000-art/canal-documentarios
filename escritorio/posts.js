@@ -94,5 +94,21 @@ const POSTS={
   "selo": "Ligar. A voz é clonada e as pessoas foram criadas por IA.",
   "quando": "Dia 07/01, quinta. 18h de Manaus, 19h de Brasília.",
   "antes": "Ouça a voz inteira uma vez. Ninguém da equipe ouviu, só medimos."
+ },
+ "tk009": {
+  "tiktok": 1,
+  "legenda": "O nome e o CPF estavam certos. A cobrança, não. Não existe taxa do governo sobre Pix. (História encenada.) #pix #receitafederal #golpe #cpf #vocecairia",
+  "capa": "Arraste até o segundo 19, quando aparece \"TAXA DO PIX NÃO EXISTE\".",
+  "selo": "Ligar. A voz é clonada e as pessoas foram criadas por IA.",
+  "quando": "Dia 08/01, sexta. 18h de Manaus, 19h de Brasília.",
+  "antes": "Ouça a voz inteira uma vez. Ninguém da equipe ouviu, só medimos."
+ },
+ "tk010": {
+  "tiktok": 1,
+  "legenda": "A casa existe. O dono, não. Antes do Pix, confere quem está anunciando. (História encenada.) #aluguelportemporada #ferias #golpe #pix #vocecairia",
+  "capa": "Arraste até o segundo 0, com a casa e a piscina.",
+  "selo": "Ligar. A voz é clonada e as pessoas e a casa foram criadas por IA.",
+  "quando": "Dia 09/01, sábado. 18h de Manaus, 19h de Brasília.",
+  "antes": "Ouça a voz inteira uma vez. Ninguém da equipe ouviu, só medimos."
  }
 };
