@@ -86,5 +86,13 @@ const POSTS={
   "selo": "Ligar. A voz é clonada e as pessoas foram criadas por IA.",
   "quando": "Um por dia. 18h de Manaus, 19h de Brasília.",
   "antes": "Ouça a voz inteira uma vez. Ninguém da equipe ouviu, só medimos."
+ },
+ "tk008": {
+  "tiktok": 1,
+  "legenda": "O primeiro resultado da busca nem sempre é o site do governo. Confere o endereço e quem recebe o Pix. (História encenada.) #ipva #ipva2027 #golpe #pix #vocecairia",
+  "capa": "Arraste até o segundo 4, quando aparece o site com o \"descontão\".",
+  "selo": "Ligar. A voz é clonada e as pessoas foram criadas por IA.",
+  "quando": "Dia 07/01, quinta. 18h de Manaus, 19h de Brasília.",
+  "antes": "Ouça a voz inteira uma vez. Ninguém da equipe ouviu, só medimos."
  }
 };
