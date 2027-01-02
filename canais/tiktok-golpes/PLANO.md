@@ -1,4 +1,4 @@
-# TikTok em português: "Você cairia?" (proposta de 01/01/2027, esperando o ok do Victor no nicho)
+# TikTok em português: "Você cairia?" (proposta de 01/01/2027, nicho aprovado pelo Victor no mesmo dia)
 
 **Pedido do Victor:** largar os conteúdos atuais, ir para o TikTok, áudio em português do Brasil, 1 vídeo por dia por 3 meses, checagem diária do segmento.
 
@@ -39,7 +39,7 @@
 
 **Cuidados**
 - Mostrar como reconhecer, nunca como aplicar: sem passo a passo, ferramenta ou texto pronto para copiar.
-- Telas nossas, com nomes e números inventados. Sem logotipo de banco ou empresa como se fosse mensagem real. Etiqueta "SIMULAÇÃO".
+- Nomes e números inventados, sem logotipo de banco ou empresa como golpista. Estilo imersivo: gente em tela cheia e cara de WhatsApp, sem etiqueta na tela (pedido do Victor). Dizer na legenda que é história encenada e ligar o aviso de IA.
 - Nunca zombar da vítima. Nunca acusar pessoa ou empresa sem decisão da Justiça.
 - Fato com fonte aberta (Banco Central, Febraban, polícia, Procon, Justiça). O Fiscal confere antes.
 - Marcar o aviso de IA do TikTok: a voz é clonada.
@@ -48,3 +48,5 @@
 **Custo:** cerca de 1.000 créditos de voz por vídeo (estimativa), uns 30 mil por mês, dentro dos 40 mil. Até 10/01 sobram uns 9.500.
 
 **Ganhar dinheiro** (guias de terceiros, conferir nas regras do TikTok): 18 anos, conta pessoal, 10 mil seguidores, 100 mil views em 30 dias, vídeo original acima de 1 minuto.
+
+**Próximos da fila (02/01/2027):** 07/01 IPVA 2027 falso (v008); 08/01 "imposto do Pix"; 09/01 aluguel de temporada; depois Pix MEI falso, falso emprego, Pix por engano, falso advogado.
